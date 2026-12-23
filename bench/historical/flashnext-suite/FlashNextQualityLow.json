@@ -1,0 +1,460 @@
+[
+  {
+    "case": "arithmetic1",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 91,
+    "output": 102,
+    "cached": 0,
+    "wall": 2.4181,
+    "ttft": 2.2605,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":30,\"leftover\":10}",
+    "decode": 52.181,
+    "prefill": 202.076,
+    "draft": 163.0,
+    "accepted": 75.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 17 crates of 24 apples each. Remove 38 spoiled apples. Repack in boxes of 12. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 10
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic2",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 89,
+    "output": 130,
+    "cached": 0,
+    "wall": 2.5163,
+    "ttft": 2.4348,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":11,\"leftover\":4}",
+    "decode": 63.291,
+    "prefill": 197.42,
+    "draft": 178.0,
+    "accepted": 102.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 8 crates of 15 apples each. Remove 6 spoiled apples. Repack in boxes of 10. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 11,
+      "leftover": 4
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic3",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 89,
+    "output": 95,
+    "cached": 0,
+    "wall": 2.0277,
+    "ttft": 1.9485,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":30,\"leftover\":0}",
+    "decode": 60.679,
+    "prefill": 197.281,
+    "draft": 131.0,
+    "accepted": 73.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 13 crates of 19 apples each. Remove 7 spoiled apples. Repack in boxes of 8. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic4",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 90,
+    "output": 106,
+    "cached": 0,
+    "wall": 2.0965,
+    "ttft": 2.0153,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":60,\"leftover\":0}",
+    "decode": 64.876,
+    "prefill": 198.888,
+    "draft": 139.0,
+    "accepted": 83.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 27 crates of 16 apples each. Remove 12 spoiled apples. Repack in boxes of 7. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 60,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic5",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 90,
+    "output": 105,
+    "cached": 0,
+    "wall": 2.4175,
+    "ttft": 2.3377,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":22,\"leftover\":3}",
+    "decode": 53.746,
+    "prefill": 198.76,
+    "draft": 172.0,
+    "accepted": 78.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 9 crates of 42 apples each. Remove 23 spoiled apples. Repack in boxes of 16. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 22,
+      "leftover": 3
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic6",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 89,
+    "output": 116,
+    "cached": 0,
+    "wall": 2.048,
+    "ttft": 1.9691,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":24,\"leftover\":0}",
+    "decode": 73.094,
+    "prefill": 197.566,
+    "draft": 135.0,
+    "accepted": 94.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 12 crates of 12 apples each. Remove 0 spoiled apples. Repack in boxes of 6. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 24,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace7",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 80,
+    "output": 153,
+    "cached": 0,
+    "wall": 2.8536,
+    "ttft": 2.8531,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 35}",
+    "decode": 63.847,
+    "prefill": 179.875,
+    "draft": 215.0,
+    "accepted": 121.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(i*i for i in range(6) if i%2)",
+    "expected": {
+      "result": 35
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace8",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 80,
+    "output": 145,
+    "cached": 0,
+    "wall": 2.9475,
+    "ttft": 2.9469,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 3}",
+    "decode": 58.19,
+    "prefill": 181.248,
+    "draft": 229.0,
+    "accepted": 112.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len(set([1,2,2,4,4,4]))",
+    "expected": {
+      "result": 3
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace9",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 82,
+    "output": 180,
+    "cached": 0,
+    "wall": 3.4485,
+    "ttft": 3.4478,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 14}",
+    "decode": 60.562,
+    "prefill": 177.629,
+    "draft": 264.0,
+    "accepted": 140.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum([3,5,7,9,11][1::2])",
+    "expected": {
+      "result": 14
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace10",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 75,
+    "output": 231,
+    "cached": 0,
+    "wall": 4.3488,
+    "ttft": 4.2725,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 21}",
+    "decode": 59.218,
+    "prefill": 173.738,
+    "draft": 356.0,
+    "accepted": 179.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(range(10,1,-3))",
+    "expected": {
+      "result": 21
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace11",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 74,
+    "output": 144,
+    "cached": 0,
+    "wall": 2.7836,
+    "ttft": 2.7832,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 4}",
+    "decode": 61.626,
+    "prefill": 170.996,
+    "draft": 210.0,
+    "accepted": 112.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len('kagerou'[::-2])",
+    "expected": {
+      "result": 4
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace12",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 78,
+    "output": 206,
+    "cached": 0,
+    "wall": 4.2579,
+    "ttft": 4.174,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": -2}",
+    "decode": 54.161,
+    "prefill": 178.227,
+    "draft": 340.0,
+    "accepted": 156.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: (-7 // 3) + (7 % 3)",
+    "expected": {
+      "result": -2
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records13",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 357,
+    "output": 99,
+    "cached": 0,
+    "wall": 2.7845,
+    "ttft": 2.6305,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":102,\"second\":16}",
+    "decode": 66.087,
+    "prefill": 283.264,
+    "draft": 124.0,
+    "accepted": 81.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P06 and qty of P07 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":0,\"available\":true},{\"part\":\"P01\",\"qty\":17,\"available\":false},{\"part\":\"P02\",\"qty\":34,\"available\":true},{\"part\":\"P03\",\"qty\":51,\"available\":true},{\"part\":\"P04\",\"qty\":68,\"available\":false},{\"part\":\"P05\",\"qty\":85,\"available\":true},{\"part\":\"P06\",\"qty\":102,\"available\":true},{\"part\":\"P07\",\"qty\":16,\"available\":false},{\"part\":\"P08\",\"qty\":33,\"available\":true},{\"part\":\"P09\",\"qty\":50,\"available\":true},{\"part\":\"P10\",\"qty\":67,\"available\":false},{\"part\":\"P11\",\"qty\":84,\"available\":true},{\"part\":\"P12\",\"qty\":101,\"available\":true},{\"part\":\"P13\",\"qty\":15,\"available\":false},{\"part\":\"P14\",\"qty\":32,\"available\":true},{\"part\":\"P15\",\"qty\":49,\"available\":true},{\"part\":\"P16\",\"qty\":66,\"available\":false},{\"part\":\"P17\",\"qty\":83,\"available\":true}]",
+    "expected": {
+      "first": 102,
+      "second": 16
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records14",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 353,
+    "output": 97,
+    "cached": 0,
+    "wall": 2.7321,
+    "ttft": 2.6525,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":40,\"second\":57}",
+    "decode": 65.718,
+    "prefill": 283.136,
+    "draft": 122.0,
+    "accepted": 79.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P08 and qty of P09 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":7,\"available\":true},{\"part\":\"P01\",\"qty\":24,\"available\":false},{\"part\":\"P02\",\"qty\":41,\"available\":true},{\"part\":\"P03\",\"qty\":58,\"available\":true},{\"part\":\"P04\",\"qty\":75,\"available\":false},{\"part\":\"P05\",\"qty\":92,\"available\":true},{\"part\":\"P06\",\"qty\":6,\"available\":true},{\"part\":\"P07\",\"qty\":23,\"available\":false},{\"part\":\"P08\",\"qty\":40,\"available\":true},{\"part\":\"P09\",\"qty\":57,\"available\":true},{\"part\":\"P10\",\"qty\":74,\"available\":false},{\"part\":\"P11\",\"qty\":91,\"available\":true},{\"part\":\"P12\",\"qty\":5,\"available\":true},{\"part\":\"P13\",\"qty\":22,\"available\":false},{\"part\":\"P14\",\"qty\":39,\"available\":true},{\"part\":\"P15\",\"qty\":56,\"available\":true},{\"part\":\"P16\",\"qty\":73,\"available\":false},{\"part\":\"P17\",\"qty\":90,\"available\":true}]",
+    "expected": {
+      "first": 40,
+      "second": 57
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records15",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 356,
+    "output": 100,
+    "cached": 0,
+    "wall": 2.6677,
+    "ttft": 2.5101,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\": 81, \"second\": 98}",
+    "decode": 70.936,
+    "prefill": 285.045,
+    "draft": 123.0,
+    "accepted": 82.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P10 and qty of P11 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":14,\"available\":true},{\"part\":\"P01\",\"qty\":31,\"available\":false},{\"part\":\"P02\",\"qty\":48,\"available\":true},{\"part\":\"P03\",\"qty\":65,\"available\":true},{\"part\":\"P04\",\"qty\":82,\"available\":false},{\"part\":\"P05\",\"qty\":99,\"available\":true},{\"part\":\"P06\",\"qty\":13,\"available\":true},{\"part\":\"P07\",\"qty\":30,\"available\":false},{\"part\":\"P08\",\"qty\":47,\"available\":true},{\"part\":\"P09\",\"qty\":64,\"available\":true},{\"part\":\"P10\",\"qty\":81,\"available\":false},{\"part\":\"P11\",\"qty\":98,\"available\":true},{\"part\":\"P12\",\"qty\":12,\"available\":true},{\"part\":\"P13\",\"qty\":29,\"available\":false},{\"part\":\"P14\",\"qty\":46,\"available\":true},{\"part\":\"P15\",\"qty\":63,\"available\":true},{\"part\":\"P16\",\"qty\":80,\"available\":false},{\"part\":\"P17\",\"qty\":97,\"available\":true}]",
+    "expected": {
+      "first": 81,
+      "second": 98
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records16",
+    "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0",
+    "prompt": 353,
+    "output": 97,
+    "cached": 0,
+    "wall": 2.5856,
+    "ttft": 2.5061,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":19,\"second\":36}",
+    "decode": 72.641,
+    "prefill": 284.371,
+    "draft": 124.0,
+    "accepted": 80.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P12 and qty of P13 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":21,\"available\":true},{\"part\":\"P01\",\"qty\":38,\"available\":false},{\"part\":\"P02\",\"qty\":55,\"available\":true},{\"part\":\"P03\",\"qty\":72,\"available\":true},{\"part\":\"P04\",\"qty\":89,\"available\":false},{\"part\":\"P05\",\"qty\":3,\"available\":true},{\"part\":\"P06\",\"qty\":20,\"available\":true},{\"part\":\"P07\",\"qty\":37,\"available\":false},{\"part\":\"P08\",\"qty\":54,\"available\":true},{\"part\":\"P09\",\"qty\":71,\"available\":true},{\"part\":\"P10\",\"qty\":88,\"available\":false},{\"part\":\"P11\",\"qty\":2,\"available\":true},{\"part\":\"P12\",\"qty\":19,\"available\":true},{\"part\":\"P13\",\"qty\":36,\"available\":false},{\"part\":\"P14\",\"qty\":53,\"available\":true},{\"part\":\"P15\",\"qty\":70,\"available\":true},{\"part\":\"P16\",\"qty\":87,\"available\":false},{\"part\":\"P17\",\"qty\":1,\"available\":true}]",
+    "expected": {
+      "first": 19,
+      "second": 36
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  }
+]

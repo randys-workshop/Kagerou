@@ -1,0 +1,406 @@
+[
+  {
+    "case": "warmup",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 19,
+    "output": 2,
+    "cached": 0,
+    "wall": 0.1525,
+    "ttft": 0.1092,
+    "finish": "stop",
+    "check": true,
+    "answer": "ready",
+    "decode": 47.052,
+    "prefill": 184.038,
+    "draft": 7.0,
+    "accepted": 0.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 1.1868,
+    "ttft": 0.0932,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 176.705,
+    "prefill": 336.925,
+    "draft": 169.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 44,
+    "output": 284,
+    "cached": 0,
+    "wall": 2.2577,
+    "ttft": 0.1447,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List\n\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n    \n    for current in sorted_intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            last[1] = max(last[1], current[1])\n        else:\n            merged.append(current)\n    \n    return merged\n\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 4], [2, 3]]) == [[1, 4]]\nassert merge_intervals([[1, 2], [3, 5], [4, 7], [8, 10]]) == [[1, 2], [3, 7], [8, 10]]\n```",
+    "decode": 135.238,
+    "prefill": 314.953,
+    "draft": 321.0,
+    "accepted": 237.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 4.1473,
+    "ttft": 0.13,
+    "finish": "length",
+    "check": true,
+    "answer": "A database index accelerates read operations by creating a sorted, searchable structure, typically a B-tree or hash map, that allows the engine to locate data without scanning entire tables. However, this performance gain comes at a cost during write operations. Every time data is inserted, updated, or deleted, the database must not only modify the table but also update every associated index to maintain its sorted order and integrity. This additional overhead consumes CPU cycles, increases I/O operations, and can lead to higher lock contention, thereby slowing down write performance.\n\nConsider a high-frequency trading platform where millions of transactions are recorded per second. If a unique index is placed on the transaction ID column, each new entry requires the system to verify uniqueness and potentially rebalance the index tree. This constant maintenance can become a bottleneck, delaying transaction confirmation. Similarly, in a social media application, updating a user\u2019s profile involves modifying multiple fields. If indexes exist on frequently updated columns like \"last_login_time\" or \"status,\" each update triggers index recalculations. During peak hours, this cumulative overhead can significantly degrade write throughput, causing latency spikes.\n\nThe tradeoff analysis reveals a fundamental balance between read efficiency and write cost. Indexes are beneficial when read operations vastly outnumber writes, such as in analytical reporting",
+    "decode": 63.982,
+    "prefill": 301.434,
+    "draft": 682.0,
+    "accepted": 156.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 41,
+    "output": 16,
+    "cached": 0,
+    "wall": 0.2777,
+    "ttft": 0.1436,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 120.702,
+    "prefill": 295.144,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 1.1814,
+    "ttft": 0.0939,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 177.523,
+    "prefill": 333.495,
+    "draft": 169.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 44,
+    "output": 284,
+    "cached": 32,
+    "wall": 2.1652,
+    "ttft": 0.0542,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List\n\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n    \n    for current in sorted_intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            last[1] = max(last[1], current[1])\n        else:\n            merged.append(current)\n    \n    return merged\n\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 4], [2, 3]]) == [[1, 4]]\nassert merge_intervals([[1, 2], [3, 5], [4, 7], [8, 10]]) == [[1, 2], [3, 7], [8, 10]]\n```",
+    "decode": 135.07,
+    "prefill": 238.056,
+    "draft": 334.0,
+    "accepted": 237.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 4.046,
+    "ttft": 0.132,
+    "finish": "length",
+    "check": true,
+    "answer": "A database index accelerates read operations by creating a sorted, searchable structure, typically a B-tree or hash map, that allows the engine to locate data without scanning entire tables. However, this efficiency comes at a cost during write operations. Every time data is inserted, updated, or deleted, the database must not only modify the table but also update every associated index to maintain its sorted state. This additional overhead consumes CPU cycles, increases I/O operations, and can lead to higher lock contention, thereby slowing down write performance.\n\nConsider a high-frequency trading platform where millions of transactions occur per second. If a unique index is applied to the transaction ID column, each new trade requires the system to verify uniqueness and restructure the index tree. This extra processing can introduce latency, potentially causing missed market opportunities. Similarly, in a social media application, when a user updates their profile picture, the system must update the user record and potentially adjust indexes on frequently queried fields like \"last_login\" or \"friend_count.\" If these indexes are heavily maintained, the write operation becomes sluggish, delaying the immediate reflection of changes across the platform.\n\nThe tradeoff analysis hinges on the workload type. For read-heavy applications, such as analytics dashboards or archival systems, the speedup in query retrieval vastly",
+    "decode": 65.702,
+    "prefill": 297.639,
+    "draft": 655.0,
+    "accepted": 157.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 41,
+    "output": 16,
+    "cached": 32,
+    "wall": 0.1898,
+    "ttft": 0.0507,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 116.347,
+    "prefill": 193.331,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence2",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 1.2012,
+    "ttft": 0.0963,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 175.453,
+    "prefill": 327.93,
+    "draft": 169.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code2",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 44,
+    "output": 264,
+    "cached": 32,
+    "wall": 1.9474,
+    "ttft": 0.0545,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List\n\n\ndef merge_intervals(intervals: List[List[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    \n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [sorted_intervals[0]]\n    \n    for current in sorted_intervals[1:]:\n        last = merged[-1]\n        if current[0] <= last[1]:\n            last[1] = max(last[1], current[1])\n        else:\n            merged.append(current)\n    \n    return merged\n\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 5], [2, 3]]) == [[1, 5]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 4], [2, 3], [4, 5]]) == [[1, 5]]\n```",
+    "decode": 140.011,
+    "prefill": 235.981,
+    "draft": 301.0,
+    "accepted": 222.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose2",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 4.0487,
+    "ttft": 0.1331,
+    "finish": "length",
+    "check": true,
+    "answer": "A database index accelerates read operations by creating a sorted, searchable structure, typically a B-tree or hash map, that allows the engine to locate data without scanning entire tables. However, this efficiency comes at a cost during write operations. Every time data is inserted, updated, or deleted, the database must not only modify the table but also update every associated index to maintain its sorted state. This additional overhead consumes CPU cycles, increases I/O operations, and can lead to higher lock contention, thereby slowing down write performance.\n\nConsider a high-frequency trading platform where millions of transactions occur per second. If a unique index is applied to the transaction ID column, each new trade requires the system to verify uniqueness and restructure the index tree. This extra processing can introduce latency, potentially causing missed market opportunities. Similarly, in a social media application, when a user updates their profile picture, the system must update the user record and potentially adjust indexes on frequently queried fields like \"last_login\" or \"friend_count.\" If these indexes are heavily maintained, the write operation becomes sluggish, delaying the immediate reflection of changes across the platform.\n\nThe tradeoff analysis hinges on the workload type. For read-heavy applications, such as analytics dashboards or archival systems, the speedup in query retrieval vastly",
+    "decode": 65.698,
+    "prefill": 293.894,
+    "draft": 653.0,
+    "accepted": 157.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json2",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 41,
+    "output": 16,
+    "cached": 32,
+    "wall": 0.184,
+    "ttft": 0.049,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 119.226,
+    "prefill": 198.98,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "tool",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 277,
+    "output": 27,
+    "cached": 0,
+    "wall": 0.6802,
+    "ttft": 0.5633,
+    "finish": "tool_calls",
+    "check": true,
+    "answer": "get_temp{\"city\":\"Osaka\"}",
+    "decode": 109.378,
+    "prefill": 652.075,
+    "draft": 41.0,
+    "accepted": 21.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "alias",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 18,
+    "output": 4,
+    "cached": 0,
+    "wall": 0.1137,
+    "ttft": 0.0724,
+    "finish": "stop",
+    "check": true,
+    "answer": "KAGEROU",
+    "decode": 100.044,
+    "prefill": 260.683,
+    "draft": 7.0,
+    "accepted": 2.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 0,
+    "wall": 9.4817,
+    "ttft": 9.393,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 68.244,
+    "prefill": 878.386,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 8224,
+    "wall": 0.1622,
+    "ttft": 0.0735,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 68.344,
+    "prefill": 129.658,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 4096,
+    "wall": 46.7816,
+    "ttft": 46.6773,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 57.965,
+    "prefill": 615.894,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 32800,
+    "wall": 0.1934,
+    "ttft": 0.0882,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 57.37,
+    "prefill": 108.142,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "pair0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 26,
+    "output": 63,
+    "cached": 0,
+    "wall": 1.5119,
+    "ttft": 0.258,
+    "finish": "stop",
+    "check": null,
+    "answer": "apple, air, art, age, act, aim, ace, acid, add, ago, aid, air, all, allow, alone, along, also, always, amazing, among, amount, amuse, anchor, angel, angry, animal, ankle, answer, antenna, anxiety, apart"
+  },
+  {
+    "case": "pair1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 26,
+    "output": 60,
+    "cached": 0,
+    "wall": 1.2406,
+    "ttft": 0.0883,
+    "finish": "stop",
+    "check": null,
+    "answer": "ball, bat, bag, box, bed, book, bus, boat, bird, bear, bread, butter, banana, blue, black, brown, big, small, boy, girl, baby, brother, sister, brother, brother, brother, brother, brother, brother, brother"
+  }
+]

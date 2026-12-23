@@ -1,0 +1,29 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,19,2,0,0.4897,0.3228,stop,12.005,59.881,7.0,0.0,Pattern found,normal nominal
+sequence0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,30,192,0,4.2104,0.3981,length,50.501,76.33,168.0,168.0,Pattern found,normal nominal
+code0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,44,384,0,10.1567,0.614,length,40.324,72.307,419.0,325.0,Does not parse,normal nominal
+prose0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,38,256,0,13.9421,0.5462,length,19.177,70.245,546.0,176.0,Pattern found,normal nominal
+json0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,41,16,0,1.1395,0.6435,stop,32.439,64.303,21.0,12.0,Exact JSON,normal nominal
+sequence1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,30,192,0,4.4649,0.4049,length,47.386,74.878,168.0,168.0,Pattern found,normal nominal
+code1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,44,384,32,10.358,0.2375,length,38.003,51.466,411.0,326.0,Does not parse,normal nominal
+prose1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,38,256,0,13.9185,0.5492,length,19.184,69.889,547.0,177.0,Pattern found,normal nominal
+json1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,41,16,32,0.7433,0.2361,stop,31.622,38.799,21.0,12.0,Exact JSON,normal nominal
+sequence2,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,30,192,0,4.4857,0.4018,length,47.089,75.465,168.0,168.0,Pattern found,normal nominal
+code2,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,44,384,32,10.1743,0.2402,length,38.74,50.952,420.0,327.0,Does not parse,normal nominal
+prose2,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,38,256,0,13.9674,0.5471,length,19.107,70.059,547.0,177.0,Pattern found,normal nominal
+json2,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,41,16,32,0.7501,0.2407,stop,31.467,38.036,21.0,12.0,Exact JSON,normal nominal
+tool,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,277,27,0,3.3038,2.9059,tool_calls,37.823,107.4,36.0,22.0,Osaka call,normal nominal
+alias,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,18,4,0,0.4573,0.2994,stop,25.664,61.121,7.0,2.0,Pattern found,normal nominal
+lookup8192_0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,8233,6,0,44.7284,44.3978,stop,18.196,185.58,14.0,3.0,Exact,normal nominal
+lookup8192_1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,8233,6,8224,0.6123,0.2793,stop,18.056,32.832,14.0,3.0,Exact,normal nominal
+lookup32768_0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,32809,6,4096,195.1375,194.7767,stop,16.675,147.495,14.0,3.0,Exact,normal nominal
+lookup32768_1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,32809,6,32800,0.6687,0.3093,stop,16.726,29.636,14.0,3.0,Exact,normal nominal
+pair0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,26,63,0,4.1017,1.1044,stop,,,,,Returned,
+pair1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,26,60,0,5.4338,0.3866,stop,,,,,Returned,
+history,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,54,7,0,0.8249,0.6692,stop,45.199,81.309,7.0,5.0,Pattern found,normal nominal
+debug,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,49,320,0,11.9611,0.668,length,28.384,73.895,501.0,252.0,Pattern found,normal nominal
+logic,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,57,22,0,1.2926,0.6675,stop,35.383,86.195,28.0,17.0,Wrong value,normal nominal
+sustained,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,44,1024,0,52.7686,0.6072,length,19.66,73.34,2190.0,720.0,Pattern found,normal nominal
+longcode,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,48,1188,0,31.8529,0.6124,stop,38.091,79.044,1486.0,1018.0,"Parses, 10 tests found",normal nominal
+archive0,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,78255,37,0,699.7937,698.6312,stop,31.937,112.059,35.0,31.0,Exact JSON,normal nominal
+archive1,unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS,78255,37,78240,1.5845,0.3965,stop,31.268,38.526,35.0,31.0,Exact JSON,normal nominal

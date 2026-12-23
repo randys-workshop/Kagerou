@@ -1,0 +1,29 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,19,2,0,0.3818,0.2642,stop,17.072,73.379,7.0,0.0,Pattern found,normal nominal
+sequence0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,30,192,0,3.0799,0.3501,length,70.591,86.778,168.0,168.0,Pattern found,normal nominal
+code0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,44,384,0,7.3375,0.527,length,56.528,84.452,409.0,324.0,Does not parse,normal nominal
+prose0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,38,256,0,10.7332,0.4526,length,24.959,85.065,623.0,165.0,Pattern found,normal nominal
+json0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,41,22,0,0.8645,0.5238,stop,65.085,79.029,21.0,18.0,Exact JSON,normal nominal
+sequence1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,30,192,0,3.1165,0.3504,length,69.62,86.8,168.0,168.0,Pattern found,normal nominal
+code1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,44,384,32,7.2489,0.1839,length,54.486,67.264,412.0,324.0,Does not parse,normal nominal
+prose1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,38,256,0,11.0105,0.4515,length,24.289,85.079,623.0,165.0,Pattern found,normal nominal
+json1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,41,22,32,0.5317,0.1838,stop,63.508,50.121,21.0,18.0,Exact JSON,normal nominal
+sequence2,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,30,192,0,3.1646,0.3511,length,68.388,86.572,168.0,168.0,Pattern found,normal nominal
+code2,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,44,384,32,7.5812,0.1839,length,52.013,66.954,413.0,324.0,Does not parse,normal nominal
+prose2,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,38,256,0,12.2128,0.4857,length,21.879,79.157,623.0,165.0,Pattern found,normal nominal
+json2,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,41,22,32,0.5703,0.1932,stop,58.578,47.909,21.0,18.0,Exact JSON,normal nominal
+tool,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,277,27,0,3.0056,2.6585,tool_calls,58.56,109.428,28.0,22.0,Osaka call,normal nominal
+alias,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,18,4,0,0.3697,0.2523,stop,34.852,72.868,7.0,2.0,Pattern found,normal nominal
+lookup8192_0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,8233,6,0,73.537,73.2837,stop,23.752,112.418,14.0,3.0,Exact,normal nominal
+lookup8192_1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,8233,6,8224,0.4809,0.2356,stop,24.549,38.998,14.0,3.0,Exact,normal nominal
+lookup32768_0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,32809,6,4096,289.5217,289.2101,stop,19.31,99.316,14.0,3.0,Exact,normal nominal
+lookup32768_1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,32809,6,32800,0.5879,0.287,stop,19.994,32.041,14.0,3.0,Exact,normal nominal
+pair0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,26,20,0,2.0416,0.3662,stop,,,,,Returned,
+pair1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,26,128,0,4.9262,0.9804,length,,,,,Returned,
+history,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,54,7,0,0.76,0.6446,stop,61.743,84.474,7.0,5.0,Pattern found,normal nominal
+debug,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,49,320,0,9.4574,0.6371,length,36.368,77.494,489.0,248.0,Pattern found,normal nominal
+logic,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,57,22,0,1.1274,0.6451,stop,45.945,89.078,28.0,17.0,Wrong value,normal nominal
+sustained,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,44,1024,0,44.8741,0.5586,length,23.154,80.042,2413.0,678.0,Pattern found,normal nominal
+longcode,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,48,909,0,18.8499,0.5515,stop,49.783,87.836,1009.0,763.0,"Parses, 10 tests found",normal nominal
+archive0,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,78255,45,0,1024.0559,1022.1032,stop,23.16,76.582,63.0,35.0,Exact JSON,normal fair
+archive1,prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0,78255,45,78240,2.334,0.4031,stop,23.336,37.796,63.0,35.0,Exact JSON,normal fair

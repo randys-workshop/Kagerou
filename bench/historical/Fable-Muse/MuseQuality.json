@@ -1,0 +1,444 @@
+[
+  {
+    "case": "arithmetic1",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2691,
+    "ttft": 0.8908,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 33, \"leftover\": 4}",
+    "decode": 39.853,
+    "prefill": 85.105,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 17 crates of 24 apples each. Remove 38 spoiled apples. Repack in boxes of 12. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 10
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic2",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2407,
+    "ttft": 0.8631,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 11, \"leftover\": 4}",
+    "decode": 39.89,
+    "prefill": 87.407,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 8 crates of 15 apples each. Remove 6 spoiled apples. Repack in boxes of 10. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 11,
+      "leftover": 4
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic3",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2412,
+    "ttft": 0.864,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 29, \"leftover\": 3}",
+    "decode": 39.906,
+    "prefill": 87.621,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 13 crates of 19 apples each. Remove 7 spoiled apples. Repack in boxes of 8. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic4",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2437,
+    "ttft": 0.8646,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 60, \"leftover\": 2}",
+    "decode": 39.773,
+    "prefill": 87.329,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 27 crates of 16 apples each. Remove 12 spoiled apples. Repack in boxes of 7. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 60,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic5",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2408,
+    "ttft": 0.8624,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 22, \"leftover\": 6}",
+    "decode": 39.779,
+    "prefill": 87.548,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 9 crates of 42 apples each. Remove 23 spoiled apples. Repack in boxes of 16. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 22,
+      "leftover": 3
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic6",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 203,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.2468,
+    "ttft": 0.8682,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 24, \"leftover\": 0}",
+    "decode": 39.866,
+    "prefill": 87.297,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 12 crates of 12 apples each. Remove 0 spoiled apples. Repack in boxes of 6. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 24,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace7",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 195,
+    "output": 7,
+    "cached": 128,
+    "wall": 1.1732,
+    "ttft": 0.7939,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 20}",
+    "decode": 18.496,
+    "prefill": 85.136,
+    "draft": 21.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(i*i for i in range(6) if i%2)",
+    "expected": {
+      "result": 35
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace8",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 195,
+    "output": 7,
+    "cached": 128,
+    "wall": 1.0432,
+    "ttft": 0.7913,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 3}",
+    "decode": 27.882,
+    "prefill": 85.507,
+    "draft": 14.0,
+    "accepted": 4.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len(set([1,2,2,4,4,4]))",
+    "expected": {
+      "result": 3
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace9",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 196,
+    "output": 7,
+    "cached": 128,
+    "wall": 1.17,
+    "ttft": 0.7917,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 16}",
+    "decode": 18.587,
+    "prefill": 86.757,
+    "draft": 21.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum([3,5,7,9,11][1::2])",
+    "expected": {
+      "result": 14
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace10",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 189,
+    "output": 7,
+    "cached": 128,
+    "wall": 1.0667,
+    "ttft": 0.6889,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 22}",
+    "decode": 18.641,
+    "prefill": 89.286,
+    "draft": 21.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(range(10,1,-3))",
+    "expected": {
+      "result": 21
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace11",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 189,
+    "output": 15,
+    "cached": 128,
+    "wall": 1.0643,
+    "ttft": 0.6856,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"len('kagerou'[::-2])\": 3}",
+    "decode": 39.828,
+    "prefill": 89.539,
+    "draft": 21.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len('kagerou'[::-2])",
+    "expected": {
+      "result": 4
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace12",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 193,
+    "output": 7,
+    "cached": 128,
+    "wall": 1.0194,
+    "ttft": 0.7655,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": -1}",
+    "decode": 27.77,
+    "prefill": 85.507,
+    "draft": 14.0,
+    "accepted": 4.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: (-7 // 3) + (7 % 3)",
+    "expected": {
+      "result": -2
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records13",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 433,
+    "output": 15,
+    "cached": 128,
+    "wall": 2.9317,
+    "ttft": 2.6771,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P06\": 102, \"P07\": 16}",
+    "decode": 59.364,
+    "prefill": 114.173,
+    "draft": 14.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P06 and qty of P07 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":0,\"available\":true},{\"part\":\"P01\",\"qty\":17,\"available\":false},{\"part\":\"P02\",\"qty\":34,\"available\":true},{\"part\":\"P03\",\"qty\":51,\"available\":true},{\"part\":\"P04\",\"qty\":68,\"available\":false},{\"part\":\"P05\",\"qty\":85,\"available\":true},{\"part\":\"P06\",\"qty\":102,\"available\":true},{\"part\":\"P07\",\"qty\":16,\"available\":false},{\"part\":\"P08\",\"qty\":33,\"available\":true},{\"part\":\"P09\",\"qty\":50,\"available\":true},{\"part\":\"P10\",\"qty\":67,\"available\":false},{\"part\":\"P11\",\"qty\":84,\"available\":true},{\"part\":\"P12\",\"qty\":101,\"available\":true},{\"part\":\"P13\",\"qty\":15,\"available\":false},{\"part\":\"P14\",\"qty\":32,\"available\":true},{\"part\":\"P15\",\"qty\":49,\"available\":true},{\"part\":\"P16\",\"qty\":66,\"available\":false},{\"part\":\"P17\",\"qty\":83,\"available\":true}]",
+    "expected": {
+      "first": 102,
+      "second": 16
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records14",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 433,
+    "output": 15,
+    "cached": 128,
+    "wall": 2.9076,
+    "ttft": 2.641,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P08\": 40, \"P09\": 57}",
+    "decode": 59.216,
+    "prefill": 115.695,
+    "draft": 14.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P08 and qty of P09 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":7,\"available\":true},{\"part\":\"P01\",\"qty\":24,\"available\":false},{\"part\":\"P02\",\"qty\":41,\"available\":true},{\"part\":\"P03\",\"qty\":58,\"available\":true},{\"part\":\"P04\",\"qty\":75,\"available\":false},{\"part\":\"P05\",\"qty\":92,\"available\":true},{\"part\":\"P06\",\"qty\":6,\"available\":true},{\"part\":\"P07\",\"qty\":23,\"available\":false},{\"part\":\"P08\",\"qty\":40,\"available\":true},{\"part\":\"P09\",\"qty\":57,\"available\":true},{\"part\":\"P10\",\"qty\":74,\"available\":false},{\"part\":\"P11\",\"qty\":91,\"available\":true},{\"part\":\"P12\",\"qty\":5,\"available\":true},{\"part\":\"P13\",\"qty\":22,\"available\":false},{\"part\":\"P14\",\"qty\":39,\"available\":true},{\"part\":\"P15\",\"qty\":56,\"available\":true},{\"part\":\"P16\",\"qty\":73,\"available\":false},{\"part\":\"P17\",\"qty\":90,\"available\":true}]",
+    "expected": {
+      "first": 40,
+      "second": 57
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records15",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 433,
+    "output": 15,
+    "cached": 128,
+    "wall": 2.8931,
+    "ttft": 2.6387,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P10\": 81, \"P11\": 98}",
+    "decode": 59.421,
+    "prefill": 115.778,
+    "draft": 14.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P10 and qty of P11 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":14,\"available\":true},{\"part\":\"P01\",\"qty\":31,\"available\":false},{\"part\":\"P02\",\"qty\":48,\"available\":true},{\"part\":\"P03\",\"qty\":65,\"available\":true},{\"part\":\"P04\",\"qty\":82,\"available\":false},{\"part\":\"P05\",\"qty\":99,\"available\":true},{\"part\":\"P06\",\"qty\":13,\"available\":true},{\"part\":\"P07\",\"qty\":30,\"available\":false},{\"part\":\"P08\",\"qty\":47,\"available\":true},{\"part\":\"P09\",\"qty\":64,\"available\":true},{\"part\":\"P10\",\"qty\":81,\"available\":false},{\"part\":\"P11\",\"qty\":98,\"available\":true},{\"part\":\"P12\",\"qty\":12,\"available\":true},{\"part\":\"P13\",\"qty\":29,\"available\":false},{\"part\":\"P14\",\"qty\":46,\"available\":true},{\"part\":\"P15\",\"qty\":63,\"available\":true},{\"part\":\"P16\",\"qty\":80,\"available\":false},{\"part\":\"P17\",\"qty\":97,\"available\":true}]",
+    "expected": {
+      "first": 81,
+      "second": 98
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records16",
+    "model": "local/muse-glimmer-1.5-30b",
+    "prompt": 433,
+    "output": 15,
+    "cached": 128,
+    "wall": 2.9,
+    "ttft": 2.6453,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P12\": 19, \"P13\": 36}",
+    "decode": 59.3,
+    "prefill": 115.582,
+    "draft": 14.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P12 and qty of P13 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":21,\"available\":true},{\"part\":\"P01\",\"qty\":38,\"available\":false},{\"part\":\"P02\",\"qty\":55,\"available\":true},{\"part\":\"P03\",\"qty\":72,\"available\":true},{\"part\":\"P04\",\"qty\":89,\"available\":false},{\"part\":\"P05\",\"qty\":3,\"available\":true},{\"part\":\"P06\",\"qty\":20,\"available\":true},{\"part\":\"P07\",\"qty\":37,\"available\":false},{\"part\":\"P08\",\"qty\":54,\"available\":true},{\"part\":\"P09\",\"qty\":71,\"available\":true},{\"part\":\"P10\",\"qty\":88,\"available\":false},{\"part\":\"P11\",\"qty\":2,\"available\":true},{\"part\":\"P12\",\"qty\":19,\"available\":true},{\"part\":\"P13\",\"qty\":36,\"available\":false},{\"part\":\"P14\",\"qty\":53,\"available\":true},{\"part\":\"P15\",\"qty\":70,\"available\":true},{\"part\":\"P16\",\"qty\":87,\"available\":false},{\"part\":\"P17\",\"qty\":1,\"available\":true}]",
+    "expected": {
+      "first": 19,
+      "second": 36
+    },
+    "strict": true,
+    "correct": false
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "case": "warmup",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 19,
+    "output": 2,
+    "cached": 0,
+    "wall": 0.4897,
+    "ttft": 0.3228,
+    "finish": "stop",
+    "check": true,
+    "answer": "ready",
+    "decode": 12.005,
+    "prefill": 59.881,
+    "draft": 7.0,
+    "accepted": 0.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 4.2104,
+    "ttft": 0.3981,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 50.501,
+    "prefill": 76.33,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 44,
+    "output": 384,
+    "cached": 0,
+    "wall": 10.1567,
+    "ttft": 0.614,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals as (start, end).\n        \n    Returns:\n        A list of merged non-overlapping intervals sorted by start value.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start value\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping or touching intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping interval, add current to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(5, 7), (1, 3), (2, 6), (8, 10)]) == [(1, 7), (8, 1",
+    "decode": 40.324,
+    "prefill": 72.307,
+    "draft": 419.0,
+    "accepted": 325.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 13.9421,
+    "ttft": 0.5462,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes significantly accelerate read operations by creating sorted data structures, such as B-trees, that allow for rapid lookups. However, this optimization comes at a substantial cost to write performance. Every time data is inserted, updated, or deleted, the database engine must not only modify the primary table but also maintain the integrity of every associated index. This dual maintenance requirement introduces significant overhead, as the system must calculate new positions, update pointers, and potentially reorganize the index structure to keep it sorted and balanced.\n\nConsider a high-frequency e-commerce platform. When a user places an order, the system inserts a new record into the `orders` table. If this table has indexes on `customer_id`, `order_date`, and `status`, the database must update three separate B-tree structures simultaneously. Each update involves traversing the tree to find the correct leaf node and inserting the new key-value pair. If the tree becomes unbalanced, it may trigger a page split, which is an expensive I/O operation.\n\nA second example involves a real-time analytics dashboard tracking server metrics. If the `metrics` table is indexed by `timestamp` and `server_id`, every second, thousands of new data points are ingested. The constant stream of inserts forces the index to",
+    "decode": 19.177,
+    "prefill": 70.245,
+    "draft": 546.0,
+    "accepted": 176.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 41,
+    "output": 16,
+    "cached": 0,
+    "wall": 1.1395,
+    "ttft": 0.6435,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 32.439,
+    "prefill": 64.303,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 4.4649,
+    "ttft": 0.4049,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 47.386,
+    "prefill": 74.878,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 44,
+    "output": 384,
+    "cached": 32,
+    "wall": 10.358,
+    "ttft": 0.2375,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals as (start, end).\n        \n    Returns:\n        A list of merged non-overlapping intervals sorted by start value.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start value\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping or touching intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping interval, add current to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(5, 7), (1, 3), (2, 6), (8, 10)]) == [(1, 7), (8, 1",
+    "decode": 38.003,
+    "prefill": 51.466,
+    "draft": 411.0,
+    "accepted": 326.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 13.9185,
+    "ttft": 0.5492,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes significantly accelerate read operations by creating sorted data structures, such as B-trees, that allow for rapid lookups. However, this optimization comes at a substantial cost to write performance. Every time data is inserted, updated, or deleted, the database engine must not only modify the primary table but also maintain the integrity of every associated index. This dual maintenance requirement introduces significant overhead, as the system must calculate new positions, update pointers, and potentially reorganize the index structure to keep it sorted and balanced.\n\nConsider a high-frequency e-commerce platform. When a user places an order, the system inserts a new record into the `orders` table. If this table has indexes on `customer_id`, `order_date`, and `status`, the database must update three separate B-tree structures simultaneously. Each update involves traversing the tree to find the correct leaf node and inserting the new key-value pair. If the tree becomes unbalanced, it may trigger a page split, which is an expensive I/O operation.\n\nA second example involves a real-time analytics dashboard tracking server metrics. If the `metrics` table is indexed by `timestamp` and `server_id`, every second, thousands of new data points are ingested. The constant stream of inserts forces the index to",
+    "decode": 19.184,
+    "prefill": 69.889,
+    "draft": 547.0,
+    "accepted": 177.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 41,
+    "output": 16,
+    "cached": 32,
+    "wall": 0.7433,
+    "ttft": 0.2361,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 31.622,
+    "prefill": 38.799,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence2",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 4.4857,
+    "ttft": 0.4018,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 47.089,
+    "prefill": 75.465,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code2",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 44,
+    "output": 384,
+    "cached": 32,
+    "wall": 10.1743,
+    "ttft": 0.2402,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals as (start, end).\n        \n    Returns:\n        A list of merged non-overlapping intervals sorted by start value.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start value\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping or touching intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping interval, add current to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(5, 7), (1, 3), (2, 6), (8, 10)]) == [(1, 7), (8, 1",
+    "decode": 38.74,
+    "prefill": 50.952,
+    "draft": 420.0,
+    "accepted": 327.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose2",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 13.9674,
+    "ttft": 0.5471,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes significantly accelerate read operations by creating sorted data structures, such as B-trees, that allow for rapid lookups. However, this optimization comes at a substantial cost to write performance. Every time data is inserted, updated, or deleted, the database engine must not only modify the primary table but also maintain the integrity of every associated index. This dual maintenance requirement introduces significant overhead, as the system must calculate new positions, update pointers, and potentially reorganize the index structure to keep it sorted and balanced.\n\nConsider a high-frequency e-commerce platform. When a user places an order, the system inserts a new record into the `orders` table. If this table has indexes on `customer_id`, `order_date`, and `status`, the database must update three separate B-tree structures simultaneously. Each update involves traversing the tree to find the correct leaf node and inserting the new key-value pair. If the tree becomes unbalanced, it may trigger a page split, which is an expensive I/O operation.\n\nA second example involves a real-time analytics dashboard tracking server metrics. If the `metrics` table is indexed by `timestamp` and `server_id`, every second, thousands of new data points are ingested. The constant stream of inserts forces the index to",
+    "decode": 19.107,
+    "prefill": 70.059,
+    "draft": 547.0,
+    "accepted": 177.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json2",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 41,
+    "output": 16,
+    "cached": 32,
+    "wall": 0.7501,
+    "ttft": 0.2407,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\": 81, \"largest\": 34}",
+    "decode": 31.467,
+    "prefill": 38.036,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "tool",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 277,
+    "output": 27,
+    "cached": 0,
+    "wall": 3.3038,
+    "ttft": 2.9059,
+    "finish": "tool_calls",
+    "check": true,
+    "answer": "get_temp{\"city\":\"Osaka\"}",
+    "decode": 37.823,
+    "prefill": 107.4,
+    "draft": 36.0,
+    "accepted": 22.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "alias",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 18,
+    "output": 4,
+    "cached": 0,
+    "wall": 0.4573,
+    "ttft": 0.2994,
+    "finish": "stop",
+    "check": true,
+    "answer": "KAGEROU",
+    "decode": 25.664,
+    "prefill": 61.121,
+    "draft": 7.0,
+    "accepted": 2.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 0,
+    "wall": 44.7284,
+    "ttft": 44.3978,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 18.196,
+    "prefill": 185.58,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 8224,
+    "wall": 0.6123,
+    "ttft": 0.2793,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 18.056,
+    "prefill": 32.832,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 4096,
+    "wall": 195.1375,
+    "ttft": 194.7767,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 16.675,
+    "prefill": 147.495,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 32800,
+    "wall": 0.6687,
+    "ttft": 0.3093,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 16.726,
+    "prefill": 29.636,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "pair0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 26,
+    "output": 63,
+    "cached": 0,
+    "wall": 4.1017,
+    "ttft": 1.1044,
+    "finish": "stop",
+    "check": null,
+    "answer": "Apple, Ant, Arrow, Atom, Aurora, Anchor, Angel, Artist, Atlas, Axis, Acorn, Amber, Anchor, Angel, Artist, Atlas, Axis, Acorn, Amber, Anchor, Angel, Artist, Atlas, Axis, Acorn, Amber, Anchor, Angel, Artist, Atlas"
+  },
+  {
+    "case": "pair1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 26,
+    "output": 60,
+    "cached": 0,
+    "wall": 5.4338,
+    "ttft": 0.3866,
+    "finish": "stop",
+    "check": null,
+    "answer": "banana, blue, bird, book, ball, box, bear, boat, bread, butter, baby, bell, bed, belt, bench, berry, best, big, bill, bird, bit, black, block, blow, blue, board, bone, book, boot, born"
+  }
+]

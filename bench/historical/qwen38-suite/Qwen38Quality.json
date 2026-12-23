@@ -1,0 +1,444 @@
+[
+  {
+    "case": "arithmetic1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 63,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.4603,
+    "ttft": 0.67,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 33,\n  \"leftover\": 6\n}",
+    "decode": 28.031,
+    "prefill": 94.759,
+    "draft": 35.0,
+    "accepted": 16.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 17 crates of 24 apples each. Remove 38 spoiled apples. Repack in boxes of 12. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 10
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic2",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 61,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.3039,
+    "ttft": 0.6698,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 11,\n  \"leftover\": 4\n}",
+    "decode": 34.911,
+    "prefill": 91.701,
+    "draft": 28.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 8 crates of 15 apples each. Remove 6 spoiled apples. Repack in boxes of 10. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 11,
+      "leftover": 4
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic3",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 61,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.3902,
+    "ttft": 0.6744,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 30,\n  \"leftover\": 5\n}",
+    "decode": 30.891,
+    "prefill": 91.91,
+    "draft": 36.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 13 crates of 19 apples each. Remove 7 spoiled apples. Repack in boxes of 8. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic4",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 62,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.4626,
+    "ttft": 0.6732,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 61,\n  \"leftover\": 1\n}",
+    "decode": 28.058,
+    "prefill": 93.291,
+    "draft": 35.0,
+    "accepted": 16.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 27 crates of 16 apples each. Remove 12 spoiled apples. Repack in boxes of 7. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 60,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic5",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 62,
+    "output": 23,
+    "cached": 0,
+    "wall": 1.4583,
+    "ttft": 0.6693,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 24,\n  \"leftover\": 13\n}",
+    "decode": 29.346,
+    "prefill": 93.486,
+    "draft": 35.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 9 crates of 42 apples each. Remove 23 spoiled apples. Repack in boxes of 16. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 22,
+      "leftover": 3
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "arithmetic6",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 61,
+    "output": 16,
+    "cached": 0,
+    "wall": 1.1456,
+    "ttft": 0.6697,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\": 24, \"leftover\": 0}",
+    "decode": 33.881,
+    "prefill": 91.726,
+    "draft": 21.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 12 crates of 12 apples each. Remove 0 spoiled apples. Repack in boxes of 6. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 24,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace7",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 52,
+    "output": 8,
+    "cached": 0,
+    "wall": 0.9915,
+    "ttft": 0.6746,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 14}",
+    "decode": 25.495,
+    "prefill": 77.856,
+    "draft": 14.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(i*i for i in range(6) if i%2)",
+    "expected": {
+      "result": 35
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace8",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 52,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.9937,
+    "ttft": 0.6774,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 3}",
+    "decode": 22.336,
+    "prefill": 77.424,
+    "draft": 14.0,
+    "accepted": 4.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len(set([1,2,2,4,4,4]))",
+    "expected": {
+      "result": 3
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace9",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 54,
+    "output": 8,
+    "cached": 0,
+    "wall": 0.9895,
+    "ttft": 0.6739,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 16}",
+    "decode": 25.578,
+    "prefill": 80.638,
+    "draft": 14.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum([3,5,7,9,11][1::2])",
+    "expected": {
+      "result": 14
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace10",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 47,
+    "output": 8,
+    "cached": 0,
+    "wall": 0.93,
+    "ttft": 0.6153,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 12}",
+    "decode": 25.638,
+    "prefill": 77.1,
+    "draft": 14.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(range(10,1,-3))",
+    "expected": {
+      "result": 21
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "trace11",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 46,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.9293,
+    "ttft": 0.6141,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 4}",
+    "decode": 22.274,
+    "prefill": 75.663,
+    "draft": 14.0,
+    "accepted": 4.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len('kagerou'[::-2])",
+    "expected": {
+      "result": 4
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace12",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 50,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.9908,
+    "ttft": 0.6733,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": -1}",
+    "decode": 22.21,
+    "prefill": 75.083,
+    "draft": 14.0,
+    "accepted": 4.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: (-7 // 3) + (7 % 3)",
+    "expected": {
+      "result": -2
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records13",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 329,
+    "output": 17,
+    "cached": 0,
+    "wall": 3.4498,
+    "ttft": 2.8198,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P06\":102,\"P07\":16}",
+    "decode": 27.109,
+    "prefill": 116.991,
+    "draft": 28.0,
+    "accepted": 12.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P06 and qty of P07 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":0,\"available\":true},{\"part\":\"P01\",\"qty\":17,\"available\":false},{\"part\":\"P02\",\"qty\":34,\"available\":true},{\"part\":\"P03\",\"qty\":51,\"available\":true},{\"part\":\"P04\",\"qty\":68,\"available\":false},{\"part\":\"P05\",\"qty\":85,\"available\":true},{\"part\":\"P06\",\"qty\":102,\"available\":true},{\"part\":\"P07\",\"qty\":16,\"available\":false},{\"part\":\"P08\",\"qty\":33,\"available\":true},{\"part\":\"P09\",\"qty\":50,\"available\":true},{\"part\":\"P10\",\"qty\":67,\"available\":false},{\"part\":\"P11\",\"qty\":84,\"available\":true},{\"part\":\"P12\",\"qty\":101,\"available\":true},{\"part\":\"P13\",\"qty\":15,\"available\":false},{\"part\":\"P14\",\"qty\":32,\"available\":true},{\"part\":\"P15\",\"qty\":49,\"available\":true},{\"part\":\"P16\",\"qty\":66,\"available\":false},{\"part\":\"P17\",\"qty\":83,\"available\":true}]",
+    "expected": {
+      "first": 102,
+      "second": 16
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records14",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 325,
+    "output": 19,
+    "cached": 0,
+    "wall": 3.4104,
+    "ttft": 2.7803,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P08\": 40, \"P09\": 57}",
+    "decode": 30.294,
+    "prefill": 117.119,
+    "draft": 28.0,
+    "accepted": 14.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P08 and qty of P09 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":7,\"available\":true},{\"part\":\"P01\",\"qty\":24,\"available\":false},{\"part\":\"P02\",\"qty\":41,\"available\":true},{\"part\":\"P03\",\"qty\":58,\"available\":true},{\"part\":\"P04\",\"qty\":75,\"available\":false},{\"part\":\"P05\",\"qty\":92,\"available\":true},{\"part\":\"P06\",\"qty\":6,\"available\":true},{\"part\":\"P07\",\"qty\":23,\"available\":false},{\"part\":\"P08\",\"qty\":40,\"available\":true},{\"part\":\"P09\",\"qty\":57,\"available\":true},{\"part\":\"P10\",\"qty\":74,\"available\":false},{\"part\":\"P11\",\"qty\":91,\"available\":true},{\"part\":\"P12\",\"qty\":5,\"available\":true},{\"part\":\"P13\",\"qty\":22,\"available\":false},{\"part\":\"P14\",\"qty\":39,\"available\":true},{\"part\":\"P15\",\"qty\":56,\"available\":true},{\"part\":\"P16\",\"qty\":73,\"available\":false},{\"part\":\"P17\",\"qty\":90,\"available\":true}]",
+    "expected": {
+      "first": 40,
+      "second": 57
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records15",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 328,
+    "output": 16,
+    "cached": 0,
+    "wall": 3.4364,
+    "ttft": 2.8058,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P10\":81,\"P11\":98}",
+    "decode": 25.49,
+    "prefill": 117.175,
+    "draft": 28.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P10 and qty of P11 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":14,\"available\":true},{\"part\":\"P01\",\"qty\":31,\"available\":false},{\"part\":\"P02\",\"qty\":48,\"available\":true},{\"part\":\"P03\",\"qty\":65,\"available\":true},{\"part\":\"P04\",\"qty\":82,\"available\":false},{\"part\":\"P05\",\"qty\":99,\"available\":true},{\"part\":\"P06\",\"qty\":13,\"available\":true},{\"part\":\"P07\",\"qty\":30,\"available\":false},{\"part\":\"P08\",\"qty\":47,\"available\":true},{\"part\":\"P09\",\"qty\":64,\"available\":true},{\"part\":\"P10\",\"qty\":81,\"available\":false},{\"part\":\"P11\",\"qty\":98,\"available\":true},{\"part\":\"P12\",\"qty\":12,\"available\":true},{\"part\":\"P13\",\"qty\":29,\"available\":false},{\"part\":\"P14\",\"qty\":46,\"available\":true},{\"part\":\"P15\",\"qty\":63,\"available\":true},{\"part\":\"P16\",\"qty\":80,\"available\":false},{\"part\":\"P17\",\"qty\":97,\"available\":true}]",
+    "expected": {
+      "first": 81,
+      "second": 98
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records16",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 325,
+    "output": 16,
+    "cached": 0,
+    "wall": 3.4438,
+    "ttft": 2.8133,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P12\":19,\"P13\":36}",
+    "decode": 25.498,
+    "prefill": 115.751,
+    "draft": 28.0,
+    "accepted": 11.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P12 and qty of P13 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":21,\"available\":true},{\"part\":\"P01\",\"qty\":38,\"available\":false},{\"part\":\"P02\",\"qty\":55,\"available\":true},{\"part\":\"P03\",\"qty\":72,\"available\":true},{\"part\":\"P04\",\"qty\":89,\"available\":false},{\"part\":\"P05\",\"qty\":3,\"available\":true},{\"part\":\"P06\",\"qty\":20,\"available\":true},{\"part\":\"P07\",\"qty\":37,\"available\":false},{\"part\":\"P08\",\"qty\":54,\"available\":true},{\"part\":\"P09\",\"qty\":71,\"available\":true},{\"part\":\"P10\",\"qty\":88,\"available\":false},{\"part\":\"P11\",\"qty\":2,\"available\":true},{\"part\":\"P12\",\"qty\":19,\"available\":true},{\"part\":\"P13\",\"qty\":36,\"available\":false},{\"part\":\"P14\",\"qty\":53,\"available\":true},{\"part\":\"P15\",\"qty\":70,\"available\":true},{\"part\":\"P16\",\"qty\":87,\"available\":false},{\"part\":\"P17\",\"qty\":1,\"available\":true}]",
+    "expected": {
+      "first": 19,
+      "second": 36
+    },
+    "strict": true,
+    "correct": false
+  }
+]

@@ -1,0 +1,29 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,19,2,0,0.2424,0.164,stop,25.638,121.719,7.0,0.0,Pattern found,normal nominal
+sequence0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,30,192,0,2.0615,0.1806,length,102.546,170.843,168.0,168.0,Pattern found,normal nominal
+code0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,44,375,0,5.4589,0.2846,stop,72.731,157.843,460.0,309.0,"Parses, 5 tests found",normal nominal
+prose0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,38,256,0,7.3629,0.2565,length,36.124,151.245,590.0,159.0,Pattern found,normal nominal
+json0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,41,16,0,0.5077,0.2736,stop,69.026,152.74,18.0,12.0,Exact JSON,normal nominal
+sequence1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,30,192,0,2.011,0.1813,length,105.328,169.672,168.0,168.0,Pattern found,normal nominal
+code1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,44,375,32,5.1735,0.0994,stop,74.124,126.037,454.0,310.0,"Parses, 5 tests found",normal nominal
+prose1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,38,256,0,7.346,0.253,length,36.198,153.03,582.0,157.0,Pattern found,normal nominal
+json1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,41,16,32,0.3208,0.0893,stop,69.43,106.038,19.0,12.0,Exact JSON,normal nominal
+sequence2,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,30,192,0,1.9749,0.1787,length,107.222,171.694,168.0,168.0,Pattern found,normal nominal
+code2,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,44,375,32,4.8881,0.0975,stop,78.59,128.545,449.0,313.0,"Parses, 5 tests found",normal nominal
+prose2,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,38,256,0,7.2321,0.2537,length,36.776,154.246,579.0,157.0,Pattern found,normal nominal
+json2,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,41,16,32,0.3112,0.0865,stop,71.647,109.268,18.0,12.0,Exact JSON,normal nominal
+tool,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,277,27,0,1.3838,1.1412,tool_calls,84.792,262.446,28.0,22.0,Osaka call,normal nominal
+alias,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,18,4,0,0.206,0.1341,stop,56.926,141.176,7.0,2.0,Pattern found,normal nominal
+lookup8192_0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,8233,6,0,26.2852,26.0471,stop,25.331,316.355,20.0,2.0,Exact,normal nominal
+lookup8192_1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,8233,6,8224,0.3374,0.1117,stop,26.692,84.145,18.0,2.0,Exact,normal nominal
+lookup32768_0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,32809,6,4096,93.6033,93.4404,stop,37.071,307.499,13.0,3.0,Exact,normal nominal
+lookup32768_1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,32809,6,32800,0.2831,0.114,stop,35.694,82.843,13.0,3.0,Exact,normal nominal
+pair0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,26,60,0,2.2821,0.4904,stop,,,,,Returned,
+pair1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,26,61,0,2.4202,0.1701,stop,,,,,Returned,
+history,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,54,7,0,0.3846,0.3061,stop,89.901,179.045,7.0,5.0,Pattern found,normal nominal
+debug,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,49,320,0,5.3836,0.2831,length,63.023,175.955,448.0,253.0,Pattern found,normal nominal
+logic,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,57,22,0,0.6912,0.3167,stop,59.158,182.465,34.0,16.0,"Wrong value, wrapped",normal nominal
+sustained,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,44,1024,0,25.8289,0.2818,length,40.203,159.842,2056.0,674.0,Pattern found,normal nominal
+longcode,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,48,815,0,10.3754,0.2914,stop,81.054,168.251,972.0,695.0,"Parses, 10 tests found",normal nominal
+archive0,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,78255,45,0,274.7983,274.0341,stop,59.101,285.702,49.0,37.0,Exact JSON,normal nominal
+archive1,ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0,78255,45,78240,0.7182,0.1381,stop,77.856,114.87,48.0,37.0,Exact JSON,normal nominal

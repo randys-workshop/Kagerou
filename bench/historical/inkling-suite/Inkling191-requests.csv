@@ -1,0 +1,29 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,22,29,0,0.5141,0.5139,stop,81.012,146.331,29.0,23.0,Pattern found,normal nominal
+sequence0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,31,321,0,4.4179,2.7313,stop,75.869,185.116,410.0,261.0,Pattern found,normal nominal
+code0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,51,771,0,13.2928,9.5554,stop,59.252,212.244,1258.0,613.0,"Parses, 5 tests found",normal nominal
+prose0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,38,835,0,16.4782,13.988,stop,51.61,154.713,1264.0,608.0,Pattern found,normal nominal
+json0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,42,90,0,1.5404,1.3831,stop,71.048,159.954,123.0,73.0,Exact JSON,normal nominal
+sequence1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,31,268,0,3.3105,1.622,stop,85.665,185.325,293.0,221.0,Pattern found,normal nominal
+code1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,51,793,32,12.7642,8.5561,stop,62.995,153.355,1189.0,636.0,"Parses, 5 tests found",normal nominal
+prose1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,38,550,32,13.6682,4.6065,stop,40.597,83.684,938.0,345.0,Pattern found,normal nominal
+json1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,42,90,32,1.3522,1.2024,stop,71.911,107.106,122.0,73.0,Exact JSON,normal nominal
+sequence2,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,31,270,0,3.2593,1.5767,stop,87.689,185.28,291.0,224.0,Pattern found,normal nominal
+code2,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,51,836,32,11.9439,8.5597,stop,70.956,153.268,1148.0,692.0,"Parses, 5 tests found",normal nominal
+prose2,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,38,506,32,13.101,5.1053,stop,38.981,81.378,844.0,305.0,Pattern found,normal nominal
+json2,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,42,90,32,1.3585,1.2089,stop,72.053,106.701,122.0,73.0,Exact JSON,normal nominal
+tool,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,108,64,0,1.4221,1.306,tool_calls,60.475,303.098,109.0,51.0,Osaka call,normal nominal
+alias,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,22,38,0,0.7674,0.7669,stop,60.961,160.156,45.0,28.0,Pattern found,normal nominal
+lookup8192_0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,11306,180,0,26.8938,26.7681,stop,40.659,504.412,307.0,122.0,Exact,normal nominal
+lookup8192_1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,11306,185,11296,4.8151,4.8146,stop,39.52,85.332,395.0,128.0,Exact,normal nominal
+lookup32768_0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,45098,133,0,116.1098,116.1095,stop,38.26,400.807,238.0,95.0,Exact,normal nominal
+lookup32768_1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,45098,132,45088,3.5107,3.5103,stop,39.284,74.145,233.0,96.0,Exact,normal nominal
+pair0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,29,619,0,15.0314,13.9262,stop,,,,,Returned,
+pair1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,29,2048,0,28.3877,,length,,,,,Empty,
+history,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,48,73,0,1.6141,1.6136,stop,56.181,157.786,141.0,57.0,Pattern found,normal nominal
+debug,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,58,318,0,5.6041,3.5571,stop,59.789,221.264,475.0,249.0,Pattern found,normal nominal
+logic,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,65,112,0,2.1232,1.9669,stop,61.922,216.323,183.0,89.0,Exact JSON,normal nominal
+sustained,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,47,2048,0,60.271,,length,34.263,170.077,4181.0,1220.0,Inspect response,normal nominal
+longcode,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,53,1685,0,25.1,9.672,stop,68.02,218.089,2240.0,1389.0,"Parses, 12 tests found",normal nominal
+archive0,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,55251,208,0,144.9499,144.6064,stop,51.174,392.494,294.0,167.0,Exact JSON,normal nominal
+archive1,unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL,55251,248,55232,5.7213,5.4874,stop,45.005,99.341,400.0,192.0,Exact JSON,normal nominal

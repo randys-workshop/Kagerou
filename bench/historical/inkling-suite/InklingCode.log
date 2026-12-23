@@ -1,0 +1,15 @@
+Inkling191 code0 0 8 independent checks passed
+
+Inkling191 code1 1 Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+  File "<benchmark>", line 29, in <module>
+AssertionError
+
+Inkling191 code2 0 8 independent checks passed
+
+InklingExtra longcode 0 ............
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
+

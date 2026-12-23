@@ -1,0 +1,29 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,local/qwen4-fable-5,30,2,0,0.1937,0.153,stop,52.055,242.327,7.0,0.0,Pattern found,normal nominal
+sequence0,local/qwen4-fable-5,41,192,0,1.1398,0.1362,length,192.675,315.614,170.0,167.0,Pattern found,normal nominal
+code0,local/qwen4-fable-5,55,320,0,2.4631,0.1584,stop,139.685,358.315,396.0,265.0,"Parses, 5 tests found",normal nominal
+prose0,local/qwen4-fable-5,49,256,0,3.661,0.1587,length,73.489,323.145,576.0,172.0,Pattern found,normal nominal
+json0,local/qwen4-fable-5,52,21,0,0.2833,0.1559,stop,167.773,344.326,21.0,17.0,"Correct values, wrapped",normal nominal
+sequence1,local/qwen4-fable-5,41,192,32,1.0694,0.0591,length,191.59,203.206,171.0,167.0,Pattern found,normal nominal
+code1,local/qwen4-fable-5,55,320,32,2.2915,0.0757,stop,145.648,321.909,378.0,266.0,"Parses, 5 tests found",normal nominal
+prose1,local/qwen4-fable-5,49,256,32,3.9213,0.0724,length,66.897,260.733,640.0,162.0,Pattern found,normal nominal
+json1,local/qwen4-fable-5,52,21,32,0.1983,0.075,stop,170.83,292.942,21.0,17.0,"Correct values, wrapped",normal nominal
+sequence2,local/qwen4-fable-5,41,192,32,1.0599,0.0489,length,191.248,201.95,171.0,167.0,Pattern found,normal nominal
+code2,local/qwen4-fable-5,55,320,32,2.1377,0.0909,stop,157.228,326.869,358.0,269.0,"Parses, 5 tests found",normal nominal
+prose2,local/qwen4-fable-5,49,256,32,3.6791,0.0731,length,71.367,266.405,618.0,165.0,Pattern found,normal nominal
+json2,local/qwen4-fable-5,52,21,32,0.1947,0.0716,stop,172.427,297.183,21.0,17.0,"Correct values, wrapped",normal nominal
+tool,local/qwen4-fable-5,174,27,0,0.5975,0.3963,tool_calls,96.548,567.2,49.0,19.0,Osaka call,normal nominal
+alias,local/qwen4-fable-5,29,5,0,0.1286,0.0878,stop,127.392,344.405,7.0,3.0,Pattern found,normal nominal
+lookup8192_0,local/qwen4-fable-5,8244,6,0,10.6046,10.5071,stop,63.682,786.106,14.0,3.0,Exact,normal nominal
+lookup8192_1,local/qwen4-fable-5,8244,6,8224,0.1771,0.082,stop,64.02,259.496,14.0,3.0,Exact,normal nominal
+lookup32768_0,local/qwen4-fable-5,32820,6,4096,37.6517,37.5411,stop,55.653,766.452,14.0,3.0,Exact,normal nominal
+lookup32768_1,local/qwen4-fable-5,32820,6,32800,0.1692,0.0832,stop,72.311,258.821,14.0,3.0,Exact,normal nominal
+pair0,local/qwen4-fable-5,37,60,0,1.4536,0.2485,stop,,,,,Returned,
+pair1,local/qwen4-fable-5,37,60,0,1.4476,0.2423,stop,,,,,Returned,
+history,local/qwen4-fable-5,63,7,0,0.2586,0.2108,stop,153.38,331.908,7.0,5.0,Pattern found,normal nominal
+debug,local/qwen4-fable-5,60,320,0,3.1087,0.1646,length,109.366,375.339,511.0,249.0,Pattern found,normal nominal
+logic,local/qwen4-fable-5,68,21,0,0.3882,0.1894,stop,107.158,367.994,35.0,15.0,"Wrong value, wrapped",normal nominal
+sustained,local/qwen4-fable-5,55,1024,0,16.861,0.1565,length,61.691,369.05,2741.0,600.0,Pattern found,normal nominal
+longcode,local/qwen4-fable-5,59,1014,0,6.8982,0.162,stop,151.377,375.002,1216.0,862.0,"Parses, 10 tests found",normal nominal
+archive0,local/qwen4-fable-5,78266,42,0,109.0045,108.586,stop,101.732,721.722,56.0,33.0,"Correct values, wrapped",normal nominal
+archive1,local/qwen4-fable-5,78266,42,78240,0.4171,0.1061,stop,136.966,262.517,49.0,34.0,"Correct values, wrapped",normal nominal

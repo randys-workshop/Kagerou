@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kagerou | Fable-5 performance</title><style>
+body{background:#f7f4ec;color:#22232a;font:16px/1.55 system-ui;margin:auto;max-width:1040px;padding:4vw}header{background:#16181c;color:#faf6ea;padding:30px;border-top:6px solid #bf402a}h1{font: bold 40px Georgia;margin:14px 0}h2{font: bold 26px Georgia;margin-top:36px}small,a{color:#ad3925}header small{color:#ffa389;letter-spacing:2px}p{max-width:84ch}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px;border-bottom:1px solid #ccc7bb}td:first-child,th:first-child{text-align:left}th{background:#e7e3da}div{overflow:auto}b{color:#b33a21}header b{color:#ff9578}section{break-inside:avoid} @media print{body{font-size:12px;padding:0}table{font-size:10px}th,td{padding:4px}header{color:black;background:white}h2{break-after:avoid}}</style>
+<header><small>KAGEROU  /  LOCAL INFERENCE  /  22 DEC 2026</small><h1>Fable-5 on the M1 Max</h1>
+<b>100.2 tok/s median</b> &nbsp; · &nbsp; 169.0 peak &nbsp; · &nbsp; 378,157 output tokens before the latest restart</header>
+<p>The 142.3 tok/s display is accurate for five short requests. The larger history shows when that speed holds up. On 579 requests yielding at least 13 tokens per verification cycle, median streaming speed reached 140.7 tok/s. Below three tokens per cycle it fell to 40.9.</p>
+<section><h2>Prior work and current run</h2>
+<div><table><tr><th>Group</th><th>Requests</th><th>Output</th><th>Mean</th><th>P10</th><th>Median</th><th>P90</th><th>Peak</th><th>TTFT s</th><th>Tok/cycle</th></tr>
+<tr><td>All prior</td><td>1,759</td><td>378,157</td><td>103.6</td><td>58.3</td><td>100.2</td><td>146.6</td><td>169.0</td><td>0.8</td><td>8.5</td></tr>
+<tr><td>Tools listed</td><td>1,564</td><td>212,775</td><td>105.5</td><td>59.2</td><td>106.2</td><td>146.8</td><td>168.1</td><td>0.8</td><td>9.2</td></tr>
+<tr><td>512+ output</td><td>106</td><td>174,498</td><td>100.0</td><td>61.7</td><td>90.3</td><td>157.6</td><td>169.0</td><td>1.3</td><td>5.85</td></tr>
+<tr><td>1,000+ output</td><td>53</td><td>136,879</td><td>106.3</td><td>75.9</td><td>94.8</td><td>164.6</td><td>169.0</td><td>2.3</td><td>6.3</td></tr>
+<tr><td>Current run</td><td>5</td><td>368</td><td>95.0</td><td>18.0</td><td>143.3</td><td>148.2</td><td>150.8</td><td>0.1</td><td>7.5</td></tr>
+<tr><td>Entire file</td><td>1,764</td><td>378,525</td><td>103.6</td><td>58.1</td><td>100.3</td><td>146.7</td><td>169.0</td><td>0.8</td><td>8.4</td></tr>
+</table></div>
+</section>
+<p>Mean, percentiles and peak are request streaming rates in tok/s. TTFT and tokens per cycle are medians. P10–P90 covers the middle 80%. Each completion counts once. “Tools listed” indicates a tool schema, not a confirmed tool invocation. The file contains no prompt text to classify individual tasks.</p>
+<section><h2>Prior work by tokens per verification cycle</h2>
+<div><table><tr><th>Group</th><th>Requests</th><th>Output</th><th>Mean</th><th>P10</th><th>Median</th><th>P90</th><th>Peak</th><th>TTFT s</th><th>Tok/cycle</th></tr>
+<tr><td>Under 3</td><td>63</td><td>6,866</td><td>35.7</td><td>16.7</td><td>40.9</td><td>49.3</td><td>53.8</td><td>0.7</td><td>2.5</td></tr>
+<tr><td>3 to <6</td><td>471</td><td>122,581</td><td>67.5</td><td>51.7</td><td>67.7</td><td>84.0</td><td>96.2</td><td>0.8</td><td>4.7</td></tr>
+<tr><td>6 to <10</td><td>455</td><td>106,679</td><td>91.9</td><td>77.0</td><td>90.7</td><td>108.0</td><td>139.8</td><td>0.8</td><td>7.3</td></tr>
+<tr><td>10 to <13</td><td>191</td><td>41,635</td><td>126.2</td><td>111.7</td><td>127.6</td><td>137.9</td><td>155.9</td><td>1.1</td><td>11.5</td></tr>
+<tr><td>13+</td><td>579</td><td>100,396</td><td>142.2</td><td>134.8</td><td>140.7</td><td>150.4</td><td>169.0</td><td>0.8</td><td>14.0</td></tr>
+</table></div>
+</section>
+<p>Splash computes tokens per cycle as one plus accepted draft tokens divided by verification cycles. More accepted proposals spread a target pass across more output. These groups use rounded logged values. They show association, not an isolated benchmark. Earlier sessions reached 15.5 tokens/cycle. The active draft config lists block size 8, so do not assume identical draft behavior across restarts.</p>
+<section><h2>Prior work by actual prompt size</h2>
+<div><table><tr><th>Group</th><th>Requests</th><th>Output</th><th>Mean</th><th>P10</th><th>Median</th><th>P90</th><th>Peak</th><th>TTFT s</th><th>Tok/cycle</th></tr>
+<tr><td>Under 8K</td><td>218</td><td>113,723</td><td>81.1</td><td>45.1</td><td>82.0</td><td>120.5</td><td>168.5</td><td>0.5</td><td>5.0</td></tr>
+<tr><td>8K–32K</td><td>99</td><td>67,213</td><td>72.4</td><td>26.7</td><td>66.6</td><td>135.4</td><td>169.0</td><td>1.7</td><td>4.3</td></tr>
+<tr><td>32K–128K</td><td>284</td><td>53,133</td><td>88.8</td><td>52.0</td><td>78.7</td><td>137.7</td><td>163.9</td><td>1.2</td><td>5.7</td></tr>
+<tr><td>128K–256K</td><td>574</td><td>79,737</td><td>98.3</td><td>66.7</td><td>91.4</td><td>146.5</td><td>168.1</td><td>0.8</td><td>7.95</td></tr>
+<tr><td>256K+</td><td>584</td><td>64,351</td><td>129.8</td><td>86.6</td><td>137.6</td><td>149.4</td><td>157.3</td><td>0.7</td><td>14.0</td></tr>
+</table></div>
+</section>
+<p>Large prompts often reused most of their history and produced short, highly predictable responses. Longer context itself does not explain the higher rates. The largest prompt was 413,269 tokens. No completion measured a full 1,048,576-token prompt.</p>
+<section><h2>Server runs in file order</h2>
+<div><table><tr><th>Group</th><th>Requests</th><th>Output</th><th>Mean</th><th>P10</th><th>Median</th><th>P90</th><th>Peak</th><th>TTFT s</th><th>Tok/cycle</th></tr>
+<tr><td>1 · 07:16:27 · 16K</td><td>1</td><td>16</td><td>120.4</td><td>120.4</td><td>120.4</td><td>120.4</td><td>120.4</td><td>0.2</td><td>7.5</td></tr>
+<tr><td>2 · 08:24:32 · 16K</td><td>13</td><td>30,141</td><td>122.3</td><td>72.9</td><td>142.0</td><td>168.2</td><td>169.0</td><td>3.0</td><td>12.5</td></tr>
+<tr><td>3 · 11:47:16 · 128K</td><td>120</td><td>116,608</td><td>97.1</td><td>77.9</td><td>90.6</td><td>139.6</td><td>166.9</td><td>0.6</td><td>5.65</td></tr>
+<tr><td>5 · 17:59:30 · 1024K</td><td>4</td><td>1,394</td><td>71.0</td><td>53.1</td><td>74.3</td><td>86.2</td><td>89.9</td><td>4.0</td><td>4.25</td></tr>
+<tr><td>6 · 18:01:28 · 1024K</td><td>61</td><td>20,149</td><td>64.1</td><td>32.8</td><td>65.3</td><td>90.2</td><td>100.7</td><td>0.5</td><td>4.5</td></tr>
+<tr><td>8 · 21:46:51 · 1024K</td><td>1,050</td><td>141,713</td><td>107.4</td><td>67.0</td><td>105.3</td><td>143.1</td><td>168.1</td><td>0.7</td><td>9.3</td></tr>
+<tr><td>10 · 17:11:12 · 1024K</td><td>228</td><td>35,430</td><td>69.1</td><td>45.3</td><td>64.3</td><td>105.1</td><td>163.9</td><td>0.9</td><td>4.25</td></tr>
+<tr><td>11 · 21:13:02 · 1024K</td><td>1</td><td>35</td><td>50.6</td><td>50.6</td><td>50.6</td><td>50.6</td><td>50.6</td><td>63.7</td><td>3.0</td></tr>
+<tr><td>12 · 00:58:04 · 1024K</td><td>280</td><td>32,669</td><td>129.1</td><td>82.2</td><td>138.6</td><td>149.6</td><td>155.9</td><td>4.1</td><td>13.35</td></tr>
+<tr><td>13 · 01:54:30 · 1024K</td><td>1</td><td>2</td><td>15.5</td><td>15.5</td><td>15.5</td><td>15.5</td><td>15.5</td><td>0.2</td><td>1.0</td></tr>
+<tr><td>14 · 01:58:22 · 1024K</td><td>5</td><td>368</td><td>95.0</td><td>18.0</td><td>143.3</td><td>148.2</td><td>150.8</td><td>0.1</td><td>7.5</td></tr>
+</table></div>
+</section>
+<p>Each label gives the run number, ready time and configured context ceiling. Runs 4, 7 and 9 have no completed requests. Times are local clock readings. The logs omit calendar dates. Run 8 alone contributed 1,050 completions, so it heavily influences the overall median.</p>
+<h2>Where the speed changed</h2>
+<div><table><tr><th>Run / ID</th><th>Time done</th><th>Prompt</th><th>Cached</th><th>Output</th><th>TTFT s</th><th>Tok/cycle</th><th>Tok/s</th></tr>
+<tr><td>2 / 13</td><td>11:45:40</td><td>8,661</td><td>2,592</td><td>5,938</td><td>9.2</td><td>15.5</td><td>169.0</td></tr>
+<tr><td>3 / 20</td><td>12:01:58</td><td>9,634</td><td>2,592</td><td>8,044</td><td>11.0</td><td>11.3</td><td>141.3</td></tr>
+<tr><td>12 / 279</td><td>01:33:55</td><td>411,208</td><td>411,040</td><td>127</td><td>0.6</td><td>14.0</td><td>139.6</td></tr>
+<tr><td>12 / 281</td><td>01:34:59</td><td>413,269</td><td>413,152</td><td>729</td><td>0.5</td><td>2.4</td><td>36.6</td></tr>
+<tr><td>14 / 1</td><td>01:58:23</td><td>28</td><td>0</td><td>2</td><td>0.1</td><td>1.0</td><td>16.6</td></tr>
+<tr><td>14 / 2</td><td>01:58:28</td><td>28</td><td>0</td><td>2</td><td>0.1</td><td>1.0</td><td>20.1</td></tr>
+<tr><td>14 / 3</td><td>11:38:04</td><td>37</td><td>0</td><td>64</td><td>0.2</td><td>8.0</td><td>150.8</td></tr>
+<tr><td>14 / 4</td><td>11:38:15</td><td>38</td><td>0</td><td>150</td><td>0.2</td><td>7.5</td><td>144.3</td></tr>
+<tr><td>14 / 5</td><td>11:38:56</td><td>38</td><td>32</td><td>150</td><td>0.1</td><td>7.5</td><td>143.3</td></tr>
+</table></div>
+<p>Run 12 had 280 completions, 32,669 output tokens and a 138.6 tok/s median. Two nearly fully cached requests above 411K illustrate why cache and generation speed differ. Request 279 streamed at 139.6 tok/s with 14 tokens/cycle. Request 281 started just as quickly, but streamed at 36.6 with 2.4 tokens/cycle.</p>
+<h2>What the menu bar measures</h2>
+<p>Run 14 includes two 2-token checks and three counting tests of 64, 150 and 150 tokens. The live engine counted 368 output tokens over 2.5869 seconds of decode time, or 142.26 tok/s. Its separate prefill counter recorded 137 uncached tokens over 0.6473 seconds, or 211.63 tok/s. It accepted 316 of 343 proposed tokens (92.13%). Median first-token latency was 138.66 ms and median inter-token latency 6.56 ms. These are cumulative since restart. Live ratios cannot be recovered for prior runs from rounded request logs alone.</p>
+<h2>How this setup differs from stock Splash</h2>
+<p><b>Engine.</b> The active release is Splash-M1 1.7.6-m1. The M1/M2 port adapts Metal kernels for normalization, draft attention and sparse attention. Upstream 1.7.6 already includes Qwen4, DFlash2, 1M context and SSD cache support. The port enables this hardware. The records show local configuration, not evidence of additional locally rewritten kernels.</p>
+<p><b>Model.</b> The local Qwen4-35B-A3B Fable-5 Coding Distilled GGUF uses two Q4_K_M shards and a five-layer draft with a 2,048-token sliding window. The archived launch profile identifies RadixArk DFlash2. The engine loads stored weights, uses BF16 activations and INT8 KV and cached states. These choices affect memory and bandwidth. No matched precision comparison was logged.</p>
+<p><b>Responsiveness.</b> The current launch agent keeps the engine available and disables idle release. Earlier logs record 33 restores with a 5.87-second median, including several near 28 seconds. Keeping weights resident avoids that particular wait at the cost of occupied memory. Earlier profiles used an external path. The active model is under ~/Models. No isolated storage benchmark establishes a decode benefit.</p>
+<p><b>Capacity.</b> On the 64 GiB M1 Max with 24 GPU cores the 30 GiB budget leaves room for one full-context lane despite four configured lanes. The plan reports 655,345 resident tokens and SSD backing for longer contexts. The app displays 24.7 GB of weight accounting. Text-only mode and default reasoning effort none reduce work in some requests. Thinking was enabled on 30 prior completions. The Swift menu reads metrics and does not accelerate inference.</p>
+<p><b>Comparison.</b> A separate local Qwen4 UD-Q4_K_M log on the M1 port contains 1,975 rate-bearing completions with median 61.2 tok/s and 4.3 tokens/cycle. Eighteen other completions lacked comparable rates. Fable’s prior medians were 100.2 and 8.5. The median prompts differed (60,359 vs 197,467). These data compare different models and jobs. They cannot quantify the effect of a single setting or establish a stock-engine speedup. The port author reports about 115 tok/s on an M1 Max under a separate workload.</p>
+<h2>Evidence and limits</h2>
+<p>Sources under ~/Library/Logs/splash-m1 include fable.out.log, fable.err.log and launchd.out.log. The 1,764 Done records exclude six cancellation entries. The error log also contains 13 model_not_found entries. These are not part of the rate distribution. Live values came from localhost:8088/metrics. Configuration came from the running process, launch agents, model config, installed server/diagnostics.py and server/metrics.py. Request rates exclude time to first token. The prompt reuse fraction counts repeated prefixes on every request, not unique data.</p>
+<p><a href="https://github.com/paperniuk/splash/releases/tag/1.7.6-m1">M1 port release notes</a> · <a href="https://github.com/incoai/splash/releases/tag/1.7.6">Upstream release notes</a></p></html>

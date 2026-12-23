@@ -1,0 +1,142 @@
+[
+  {
+    "case": "history",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 54,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.8249,
+    "ttft": 0.6692,
+    "finish": "stop",
+    "check": true,
+    "answer": "LARCH-409",
+    "decode": 45.199,
+    "prefill": 81.309,
+    "draft": 7.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "debug",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 49,
+    "output": 320,
+    "cached": 0,
+    "wall": 11.9611,
+    "ttft": 0.668,
+    "finish": "length",
+    "check": true,
+    "answer": "# The Mutable Default Argument Bug\n\n## The Bug\n\nIn Python, **default argument values are evaluated only once** \u2014 at function definition time, not at each call. When you use a mutable object (like a list) as a default value, that *same* list object is shared across all calls that omit the argument.\n\n```python\ndef add(x, items=[]):\n    items.append(x)\n    return items\n```\n\nBecause `[]` is created **once** when the function is defined, every call that doesn't pass `items` appends to that **same** list. The list accumulates values across calls instead of starting fresh each time.\n\n### Demonstrating the Bug\n\n```python\nprint(add(1))  # [1]\nprint(add(2))  # [1, 2]  \u2190 bug! expected [2]\nprint(add(3))  # [1, 2, 3]  \u2190 bug! expected [3]\n```\n\nEach call sees the previous call's mutations because they all reference the same list object.\n\n## Correct Code\n\nUse `None` as the sentinel default and create a new list inside the function:\n\n```python\ndef add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\nNow each call that omits `items` gets a **fresh** list.\n\n## Two Separate Calls Demonstrating Independence\n\n```python\nresult1 = add(1)\nresult2",
+    "decode": 28.384,
+    "prefill": 73.895,
+    "draft": 501.0,
+    "accepted": 252.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "logic",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 57,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.2926,
+    "ttft": 0.6675,
+    "finish": "stop",
+    "check": false,
+    "answer": "{\n  \"full_boxes\": 33,\n  \"leftover\": 6\n}",
+    "decode": 35.383,
+    "prefill": 86.195,
+    "draft": 28.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sustained",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 44,
+    "output": 1024,
+    "cached": 0,
+    "wall": 52.7686,
+    "ttft": 0.6072,
+    "finish": "length",
+    "check": true,
+    "answer": "1. Always back up your database before applying any schema changes, such as when you add a new column to the users table.\n2. Monitor disk space regularly to prevent crashes, for example by setting an alert when usage exceeds 80% on the data volume.\n3. Use parameterized queries to prevent SQL injection attacks, like when inserting user input into the login verification script.\n4. Index frequently queried columns to speed up search times, such as adding an index to the email field in the customers table.\n5. Keep your database software updated to the latest stable version to patch security vulnerabilities, for instance upgrading from MySQL 5.7 to 8.0.\n6. Regularly analyze table statistics to help the query optimizer choose efficient execution plans, like running ANALYZE on the orders table after bulk inserts.\n7. Avoid using SELECT * in production code to reduce unnecessary data transfer, for example by specifying only the id and name columns in user retrieval.\n8. Set appropriate timeouts on database connections to prevent resource exhaustion, such as configuring a 30-second timeout for idle connections.\n9. Use transactions for multi-step operations to ensure data integrity, like when transferring funds between two accounts in the banking system.\n10. Monitor slow query logs to identify performance bottlenecks, for example by reviewing queries that take longer than 2 seconds to execute.\n11. Normalize your database schema to reduce redundancy, such as separating customer details into their own table rather than duplicating them in every order.\n12. Use appropriate data types to save space and improve performance, for example using INT instead of VARCHAR for storing phone numbers.\n13. Implement connection pooling to manage database connections efficiently, like using a pool of 20 connections for a web application with high traffic.\n14. Regularly vacuum tables to remove dead tuples and reclaim space, for example running VACUUM on the logs table in PostgreSQL.\n15. Use foreign keys to enforce referential integrity, such as ensuring that every order references a valid customer ID.\n16. Avoid long-running transactions to reduce lock contention, for example by breaking large data updates into smaller batches.\n17. Monitor database server memory usage to prevent swapping, such as adjusting the shared_buffers setting in PostgreSQL.\n18. Use read replicas for heavy read workloads to distribute load, for example directing all product catalog queries to a replica server.\n19. Regularly test your backup restoration process to ensure reliability, like performing a full restore test quarterly in a staging environment.\n20. Use appropriate isolation levels to manage concurrency, such as setting READ COMMITTED for general web application transactions.\n21. Avoid using functions in WHERE clauses that prevent index usage, for example by indexing the raw date column instead of DATE(created_at).\n22. Monitor lock waits to identify blocking issues, such as checking for long-held locks on the inventory table during restocking.\n23. Use stored procedures for complex logic to reduce network round trips, for example encapsulating a multi-table update in a single procedure call.\n24. Regularly review and clean up unused indexes to improve write performance, like removing an index on a column that is rarely queried.\n25. Use appropriate character sets to support international data, for example setting the database to UTF-8 to handle multilingual product descriptions.\n26. Monitor database server CPU usage to identify resource-intensive queries, such as investigating spikes during nightly report generation.\n27. Use appropriate data types for boolean values, for example using BOOLEAN instead of CHAR(1) for active status flags.\n28. Regularly update statistics to keep the query optimizer informed, like running UPDATE STATISTICS after significant data changes.\n29. Avoid using OR conditions in queries that can be rewritten with UNION, for example combining two indexed lookups instead of one non-indexed OR.\n30. Use appropriate transaction isolation levels to prevent dirty reads, such as using REPEATABLE READ for financial reporting.\n31. Monitor database server network latency to identify connectivity issues, like checking ping times between the app server and database server.\n32. Use appropriate data types for monetary values to avoid rounding errors, for example using DECIMAL(10,2) instead of FLOAT for prices.\n33. Regularly review and optimize large table scans, such as adding a covering index for a frequently used report query.\n34. Use appropriate connection string parameters to ensure secure connections, like enabling SSL in the connection string for remote access.\n35. Monitor database server disk I/O to identify storage bottlenecks, such as checking read/write speeds during peak business hours.\n36. Use appropriate data types for timestamps to ensure accuracy, for example using TIMESTAMP WITH TIME ZONE for global user activity logs.\n37. Regularly review and optimize join operations, such as ensuring that joined tables have indexed foreign keys.\n38. Use appropriate transaction",
+    "decode": 19.66,
+    "prefill": 73.34,
+    "draft": 2190.0,
+    "accepted": 720.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "longcode",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 48,
+    "output": 1188,
+    "cached": 0,
+    "wall": 31.8529,
+    "ttft": 0.6124,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(\"Capacity must be a positive integer\")\n        self._capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key) -> int:\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value) -> None:\n        if key in self._cache:\n            self._cache.move_to_end(key)\n            self._cache[key] = value\n        else:\n            if len(self._cache) == self._capacity:\n                self._cache.popitem(last=False)\n            self._cache[key] = value\n\n    def clear(self) -> None:\n        self._cache.clear()\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_basic_put_and_get(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        self.assertEqual(cache.get(1), 1)\n\n    def test_capacity_eviction(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_update_existing_key(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(1, 2)\n        self.assertEqual(cache.get(1), 2)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), -1)\n\n    def test_get_updates_recency(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.get(1)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_clear_resets_cache(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.clear()\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), -1)\n        cache.put(3, 3)\n        cache.put(4, 4)\n        self.assertEqual(cache.get(3), 3)\n        self.assertEqual(cache.get(4), 4)\n\n    def test_capacity_one(self):\n        cache = LRUCache(1)\n        cache.put(1, 1)\n        self.assertEqual(cache.get(1), 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n\n    def test_invalid_capacity_raises(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n        with self.assertRaises(ValueError):\n            LRUCache(-1)\n        with self.assertRaises(ValueError):\n            LRUCache(\"two\")\n\n    def test_overwrite_does_not_increase_size(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(1, 10)\n        cache.put(2, 20)\n        self.assertEqual(cache.get(1), 10)\n        self.assertEqual(cache.get(2), 20)\n        cache.put(3, 30)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 20)\n        self.assertEqual(cache.get(3), 30)\n\n    def test_multiple_updates_same_key(self):\n        cache = LRUCache(3)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        cache.put(1, 11)\n        cache.put(2, 22)\n        cache.put(3, 33)\n        cache.put(4, 44)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 22)\n        self.assertEqual(cache.get(3), 33)\n        self.assertEqual(cache.get(4), 44)\n\n    def test_clear_then_put_respects_capacity(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.clear()\n        cache.put(3, 3)\n        cache.put(4, 4)\n        cache.put(5, 5)\n        self.assertEqual(cache.get(3), -1)\n        self.assertEqual(cache.get(4), 4)\n        self.assertEqual(cache.get(5), 5)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+    "decode": 38.091,
+    "prefill": 79.044,
+    "draft": 1486.0,
+    "accepted": 1018.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive0",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 78255,
+    "output": 37,
+    "cached": 0,
+    "wall": 699.7937,
+    "ttft": 698.6312,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"00072\": 825, \"02301\": 319, \"04550\": 873}",
+    "decode": 31.937,
+    "prefill": 112.059,
+    "draft": 35.0,
+    "accepted": 31.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive1",
+    "model": "unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS",
+    "prompt": 78255,
+    "output": 37,
+    "cached": 78240,
+    "wall": 1.5845,
+    "ttft": 0.3965,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"00072\": 825, \"02301\": 319, \"04550\": 873}",
+    "decode": 31.268,
+    "prefill": 38.526,
+    "draft": 35.0,
+    "accepted": 31.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "case": "warmup",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 22,
+    "output": 29,
+    "cached": 0,
+    "wall": 0.5141,
+    "ttft": 0.5139,
+    "finish": "stop",
+    "check": true,
+    "answer": "ready",
+    "decode": 81.012,
+    "prefill": 146.331,
+    "draft": 29.0,
+    "accepted": 23.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 31,
+    "output": 321,
+    "cached": 0,
+    "wall": 4.4179,
+    "ttft": 2.7313,
+    "finish": "stop",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100",
+    "decode": 75.869,
+    "prefill": 185.116,
+    "draft": 410.0,
+    "accepted": 261.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 51,
+    "output": 771,
+    "cached": 0,
+    "wall": 13.2928,
+    "ttft": 9.5554,
+    "finish": "stop",
+    "check": true,
+    "answer": "from typing import List, Sequence\n\ndef merge_intervals(intervals: Sequence[Sequence[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    merged: List[List[int]] = []\n    for start, end in sorted(intervals, key=lambda x: (x[0], x[1])):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 4], [5, 7]]) == [[1, 4], [5, 7]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 4], [0, 4]]) == [[0, 4]]\nassert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]",
+    "decode": 59.252,
+    "prefill": 212.244,
+    "draft": 1258.0,
+    "accepted": 613.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 835,
+    "cached": 0,
+    "wall": 16.4782,
+    "ttft": 13.988,
+    "finish": "stop",
+    "check": true,
+    "answer": "A database index is not just a lookup shortcut; it is a separate data structure that must stay consistent with the table. On writes, the engine must update the base row and every index that covers the changed columns. That extra work adds CPU, disk I/O, buffer-pool pressure, and lock/latch contention, so writes become slower.\n\nExample 1: a B-tree index on an updated column. If a status field changes often, each UPDATE must remove the old index entry and insert a new one. In a large table this can cause page splits, random I/O, and contention on index pages, even if the query itself is simple.\n\nExample 2: a unique or secondary index on a frequently inserted column. Inserts must check uniqueness and maintain the index in sorted order. With many concurrent inserts, index pages become hot spots; the database serializes some work to keep the index correct, reducing throughput.\n\nTradeoff: indexes speed up reads by turning full scans into targeted lookups, but they cost storage, memory, and write time. More indexes improve selective queries and can reduce latency, yet they slow inserts, updates, deletes, and backups. In write-heavy systems, fewer indexes often win; in read-heavy systems, more indexes often win. The right choice is to index columns used in filters, joins, and ordering, avoid redundant or rarely used indexes, and measure read/write ratios before adding or removing indexes.",
+    "decode": 51.61,
+    "prefill": 154.713,
+    "draft": 1264.0,
+    "accepted": 608.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 42,
+    "output": 90,
+    "cached": 0,
+    "wall": 1.5404,
+    "ttft": 1.3831,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\":81,\"largest\":34}",
+    "decode": 71.048,
+    "prefill": 159.954,
+    "draft": 123.0,
+    "accepted": 73.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 31,
+    "output": 268,
+    "cached": 0,
+    "wall": 3.3105,
+    "ttft": 1.622,
+    "finish": "stop",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100",
+    "decode": 85.665,
+    "prefill": 185.325,
+    "draft": 293.0,
+    "accepted": 221.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 51,
+    "output": 793,
+    "cached": 32,
+    "wall": 12.7642,
+    "ttft": 8.5561,
+    "finish": "stop",
+    "check": true,
+    "answer": "from typing import List, Sequence\n\n\ndef merge_intervals(intervals: Sequence[Sequence[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n\n    merged = []\n    current_start, current_end = intervals[0][0], intervals[0][1]\n\n    for interval in sorted(intervals, key=lambda iv: (iv[0], iv[1])):\n        start, end = interval[0], interval[1]\n        if start <= current_end:\n            current_end = max(current_end, end)\n        else:\n            merged.append([current_start, current_end])\n            current_start, current_end = start, end\n\n    merged.append([current_start, current_end])\n    return merged\n\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 4], [5, 7]]) == [[1, 4], [5, 7]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 2], [3, 4]]) == [[1, 2], [3, 4]]\nassert merge_intervals([[1, 10], [2, 3], [4, 8]]) == [[1, 10]]",
+    "decode": 62.995,
+    "prefill": 153.355,
+    "draft": 1189.0,
+    "accepted": 636.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 550,
+    "cached": 32,
+    "wall": 13.6682,
+    "ttft": 4.6065,
+    "finish": "stop",
+    "check": true,
+    "answer": "A database index is an extra data structure\u2014often a B-tree\u2014that the database keeps synchronized with the table. Reads become faster because the database can jump directly to matching rows instead of scanning everything. Writes become slower because every insert, update, or delete may require updating that structure too.\n\nExample 1: a B-tree index on a frequently updated column. If a row\u2019s indexed value changes, the old index entry must be removed and a new one inserted. That can cause page splits, extra disk I/O, and latch contention on hot index pages.\n\nExample 2: a unique index on a high-churn table. Each insert must verify that the value is not already present, then place the new entry in sorted order. Under heavy concurrency, many writers may contend for the same index pages, reducing throughput.\n\nThe tradeoff is read speed versus write cost. Indexes help selective queries, joins, sorting, and uniqueness enforcement, but they consume storage, memory, and maintenance time. Too many indexes can turn a write-heavy workload into a bottleneck: more CPU, more I/O, more locking, and slower commits. Too few indexes can make reads scan large tables and hurt latency.\n\nA practical rule is to index columns used in filters, joins, and ordering, especially for read-heavy or mixed workloads, while avoiding indexes on rarely queried or constantly changing columns. For write-heavy systems, prefer fewer, narrower indexes and consider batching writes, partitioning, or deferring maintenance. The best index set is workload-specific: measure read latency, write throughput, storage use, and contention, then keep only the indexes that provide clear benefit.",
+    "decode": 40.597,
+    "prefill": 83.684,
+    "draft": 938.0,
+    "accepted": 345.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 42,
+    "output": 90,
+    "cached": 32,
+    "wall": 1.3522,
+    "ttft": 1.2024,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\":81,\"largest\":34}",
+    "decode": 71.911,
+    "prefill": 107.106,
+    "draft": 122.0,
+    "accepted": 73.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence2",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 31,
+    "output": 270,
+    "cached": 0,
+    "wall": 3.2593,
+    "ttft": 1.5767,
+    "finish": "stop",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100",
+    "decode": 87.689,
+    "prefill": 185.28,
+    "draft": 291.0,
+    "accepted": 224.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code2",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 51,
+    "output": 836,
+    "cached": 32,
+    "wall": 11.9439,
+    "ttft": 8.5597,
+    "finish": "stop",
+    "check": true,
+    "answer": "from typing import List, Sequence\n\ndef merge_intervals(intervals: Sequence[Sequence[int]]) -> List[List[int]]:\n    if not intervals:\n        return []\n    merged: List[List[int]] = []\n    for start, end in sorted(intervals, key=lambda x: (x[0], x[1])):\n        if merged and start <= merged[-1][1]:\n            if end > merged[-1][1]:\n                merged[-1][1] = end\n        else:\n            merged.append([start, end])\n    return merged\n\nassert merge_intervals([]) == []\nassert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\nassert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]\nassert merge_intervals([[1, 10], [2, 3], [4, 8]]) == [[1, 10]]\nassert merge_intervals([[5, 7], [1, 2]]) == [[1, 2], [5, 7]]",
+    "decode": 70.956,
+    "prefill": 153.268,
+    "draft": 1148.0,
+    "accepted": 692.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose2",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 38,
+    "output": 506,
+    "cached": 32,
+    "wall": 13.101,
+    "ttft": 5.1053,
+    "finish": "stop",
+    "check": true,
+    "answer": "A database index is not just a lookup shortcut; it is an extra data structure that must stay consistent with the table. On every write, the database must update the base row and then update every index that covers the changed columns. That extra work adds CPU, disk I/O, memory pressure, logging, and lock/latch contention.\n\nExample 1: a B-tree index on a frequently updated column. If a `status` column changes often, each update may require removing the old index entry and inserting a new one. Even if the row update is cheap, the index maintenance can dominate, especially on large tables where the index is much bigger than the row.\n\nExample 2: a unique index on a high-churn column. Inserts must check uniqueness and maintain the index. Under heavy concurrent inserts, the index becomes a hot spot: many transactions compete for the same leaf pages, causing serialization and retries.\n\nTradeoff: indexes speed up reads, joins, filters, and sorting, and can enforce constraints. But they slow writes, increase storage, and consume buffer pool memory. In read-heavy systems, extra indexes are usually worth it. In write-heavy systems, fewer indexes may be better, or indexes can be added after bulk loads, rebuilt periodically, or replaced with narrower/covering indexes. The right choice depends on workload: measure write latency, read latency, storage cost, and contention rather than assuming \u201cmore indexes\u201d always help.",
+    "decode": 38.981,
+    "prefill": 81.378,
+    "draft": 844.0,
+    "accepted": 305.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json2",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 42,
+    "output": 90,
+    "cached": 32,
+    "wall": 1.3585,
+    "ttft": 1.2089,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"total\":81,\"largest\":34}",
+    "decode": 72.053,
+    "prefill": 106.701,
+    "draft": 122.0,
+    "accepted": 73.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "tool",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 108,
+    "output": 64,
+    "cached": 0,
+    "wall": 1.4221,
+    "ttft": 1.306,
+    "finish": "tool_calls",
+    "check": true,
+    "answer": "get_temp{\"city\":\"Osaka\"}",
+    "decode": 60.475,
+    "prefill": 303.098,
+    "draft": 109.0,
+    "accepted": 51.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "alias",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 22,
+    "output": 38,
+    "cached": 0,
+    "wall": 0.7674,
+    "ttft": 0.7669,
+    "finish": "stop",
+    "check": true,
+    "answer": "KAGEROU",
+    "decode": 60.961,
+    "prefill": 160.156,
+    "draft": 45.0,
+    "accepted": 28.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 11306,
+    "output": 180,
+    "cached": 0,
+    "wall": 26.8938,
+    "ttft": 26.7681,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 40.659,
+    "prefill": 504.412,
+    "draft": 307.0,
+    "accepted": 122.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 11306,
+    "output": 185,
+    "cached": 11296,
+    "wall": 4.8151,
+    "ttft": 4.8146,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 39.52,
+    "prefill": 85.332,
+    "draft": 395.0,
+    "accepted": 128.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 45098,
+    "output": 133,
+    "cached": 0,
+    "wall": 116.1098,
+    "ttft": 116.1095,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 38.26,
+    "prefill": 400.807,
+    "draft": 238.0,
+    "accepted": 95.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 45098,
+    "output": 132,
+    "cached": 45088,
+    "wall": 3.5107,
+    "ttft": 3.5103,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 39.284,
+    "prefill": 74.145,
+    "draft": 233.0,
+    "accepted": 96.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "pair0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 29,
+    "output": 619,
+    "cached": 0,
+    "wall": 15.0314,
+    "ttft": 13.9262,
+    "finish": "stop",
+    "check": null,
+    "answer": "apple, amber, atlas, autumn, avocado, alley, anchor, armor, aroma, avenue, acorn, anthem, aisle, anvil, apricot, alchemy, avalanche, attic, aurora, abacus, albatross, alfalfa, amulet, asylum, abyss, apex, arson, ascent, apostle, airplane"
+  },
+  {
+    "case": "pair1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 29,
+    "output": 2048,
+    "cached": 0,
+    "wall": 28.3877,
+    "ttft": null,
+    "finish": "length",
+    "check": null,
+    "answer": ""
+  }
+]

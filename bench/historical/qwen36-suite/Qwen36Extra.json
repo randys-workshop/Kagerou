@@ -1,0 +1,142 @@
+[
+  {
+    "case": "history",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 50,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.1773,
+    "ttft": 0.1315,
+    "finish": "stop",
+    "check": true,
+    "answer": "LARCH-409",
+    "decode": 155.074,
+    "prefill": 392.568,
+    "draft": 7.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "debug",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 49,
+    "output": 320,
+    "cached": 0,
+    "wall": 3.422,
+    "ttft": 0.1345,
+    "finish": "length",
+    "check": true,
+    "answer": "### The Bug: Mutable Default Arguments\n\nThe bug lies in the use of a **mutable default argument** (`items=[]`).\n\nIn Python, default argument values are evaluated **only once** at function definition time, not at each function call. This means the list `items` is created once and stored in the function's closure. Every subsequent call that does not provide an explicit `items` argument will share and modify this same single list object.\n\nConsequently, the list persists across calls, leading to unexpected accumulation of data rather than independent behavior.\n\n---\n\n### Correct Code\n\nTo fix this, use `None` as the default value and create a new list inside the function if no list is provided. This ensures each call starts with a fresh, independent list.\n\n```python\ndef add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\n---\n\n### Demonstration of Independence\n\nHere are two separate calls to demonstrate that the function now behaves independently:\n\n```python\n# First call: starts with a new list, appends 1\nresult1 = add(1)\nprint(result1)  # Output: [1]\n\n# Second call: starts with a new list, appends 2\nresult2 = add(2)\nprint(result2)  # Output: [2]\n\n# Verify independence: result1 is not affected by the second call\nprint(result1)  # Output: [1]\n```\n\n### Why This Works",
+    "decode": 97.745,
+    "prefill": 374.113,
+    "draft": 524.0,
+    "accepted": 243.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "logic",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 57,
+    "output": 27,
+    "cached": 0,
+    "wall": 0.3599,
+    "ttft": 0.1409,
+    "finish": "stop",
+    "check": false,
+    "answer": "```json\n{\n  \"full_boxes\": 31,\n  \"leftover\": 1\n}\n```",
+    "decode": 125.342,
+    "prefill": 414.534,
+    "draft": 35.0,
+    "accepted": 21.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sustained",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 44,
+    "output": 1024,
+    "cached": 0,
+    "wall": 14.0738,
+    "ttft": 0.1454,
+    "finish": "length",
+    "check": true,
+    "answer": "1. Regularly monitor disk space usage to prevent storage exhaustion, such as checking if the data directory has less than 10% free space.\n2. Check database logs for error messages after every restart, like looking for \"connection refused\" errors in the PostgreSQL log file.\n3. Verify that backup files are not corrupted by attempting to restore a sample backup, such as running a test restore on a staging server.\n4. Ensure that the database user has the minimum required privileges, for example, granting only SELECT access to a reporting user.\n5. Monitor query execution times to identify slow performance, such as tracking queries that take longer than five seconds to complete.\n6. Update database drivers to the latest stable version, like upgrading the MySQL connector from version 8.0 to 8.0.33.\n7. Check for index fragmentation regularly, such as running a fragmentation analysis script on the sales table every week.\n8. Validate foreign key constraints before bulk data imports, like ensuring all customer IDs exist in the customers table before inserting orders.\n9. Review connection pool settings to avoid resource exhaustion, such as increasing the max connections limit if you see \"too many connections\" errors.\n10. Encrypt sensitive data at rest to protect against physical theft, like enabling AES-256 encryption for the credit card column.\n11. Test failover mechanisms periodically to ensure high availability, such as simulating a primary node failure in a cluster setup.\n12. Archive old data to separate storage to keep the main database lean, like moving records older than five years to an archive table.\n13. Monitor memory usage to prevent swapping, such as checking if the database process is using more RAM than physically available.\n14. Ensure timezone settings are consistent across the application and database, like setting the database timezone to UTC to match the application server.\n15. Check for uncommitted transactions that might be locking resources, such as identifying long-running transactions that have been open for over an hour.\n16. Validate schema changes in a staging environment before production, like testing a new column addition on the dev server first.\n17. Monitor replication lag in distributed setups, such as checking if the slave node is more than 10 seconds behind the master.\n18. Ensure that scheduled jobs are running on time, like verifying that the nightly ETL job completed successfully at 2 AM.\n19. Check for deadlocks in transaction logs, such as analyzing logs for \"deadlock detected\" error messages.\n20. Validate input data types to prevent type mismatch errors, like ensuring that the age column only accepts integers and not strings.\n21. Monitor network latency between the application and database, such as using ping tests to check for high latency spikes.\n22. Ensure that the database server clock is synchronized with NTP, like checking if the system time drifts by more than a few seconds.\n23. Review security patches and apply them promptly, such as installing the latest security update for the database engine immediately.\n24. Check for unused indexes that consume unnecessary space, like identifying indexes that have not been used in the last month.\n25. Validate backup retention policies to ensure compliance, such as ensuring backups are kept for at least 30 days as per company policy.\n26. Monitor CPU usage during peak hours, such as tracking CPU spikes when the daily report generation script runs.\n27. Ensure that default passwords are changed immediately after installation, like changing the default admin password from \"admin\" to a complex string.\n28. Check for table bloat that affects performance, such as running a vacuum command to reclaim space from deleted rows.\n29. Validate that stored procedures are compiled correctly, like testing a stored procedure that calculates monthly sales totals.\n30. Monitor disk I/O throughput to prevent bottlenecks, such as checking if the disk write speed drops significantly during backups.\n31. Ensure that the database locale settings match the application, like setting the locale to en_US.UTF-8 for English language support.\n32. Check for orphaned records that violate referential integrity, such as finding orders that reference non-existent customers.\n33. Validate that the database is listening on the correct interface, like ensuring it binds to 0.0.0.0 instead of just 127.0.0.1.\n34. Monitor the number of active connections in real-time, such as using a monitoring tool to track connection counts every minute.\n35. Ensure that the database software is compatible with the OS version, like checking if the database version supports the latest Linux kernel.\n36. Check for SQL injection vulnerabilities in application queries, such as using parameterized queries instead of string concatenation.\n37. Validate that the database can handle the expected load, like stress testing with 1000 concurrent users before launch.\n3",
+    "decode": 73.787,
+    "prefill": 311.626,
+    "draft": 2203.0,
+    "accepted": 681.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "longcode",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 48,
+    "output": 888,
+    "cached": 0,
+    "wall": 6.7317,
+    "ttft": 0.15,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(\"Capacity must be a positive integer\")\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            self.cache[key] = value\n        else:\n            if len(self.cache) >= self.capacity:\n                self.cache.popitem(last=False)\n            self.cache[key] = value\n\n    def clear(self) -> None:\n        self.cache.clear()\n\n    def update(self, items: dict) -> None:\n        for key, value in items.items():\n            self.put(key, value)\n\n\nclass TestLRUCache(unittest.TestCase):\n\n    def test_basic_put_and_get(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n\n    def test_eviction_on_full_cache(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_lru_ordering(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.get(1)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_update_existing_key(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.update({1: 10})\n        self.assertEqual(cache.get(1), 10)\n\n    def test_update_multiple_keys(self):\n        cache = LRUCache(3)\n        cache.update({1: 1, 2: 2, 3: 3})\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_clear_removes_all_entries(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.clear()\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), -1)\n\n    def test_capacity_validation_invalid(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n        with self.assertRaises(ValueError):\n            LRUCache(-1)\n\n    def test_capacity_validation_type(self):\n        with self.assertRaises(ValueError):\n            LRUCache(\"abc\")\n\n    def test_get_nonexistent_key(self):\n        cache = LRUCache(2)\n        self.assertEqual(cache.get(1), -1)\n\n    def test_put_updates_value_and_moves_to_end(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(1, 10)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 10)\n        self.assertEqual(cache.get(3), 3)\n\n\nif __name__ == '__main__':\n    unittest.main()\n```",
+    "decode": 135.772,
+    "prefill": 328.873,
+    "draft": 1109.0,
+    "accepted": 757.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive0",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 78255,
+    "output": 45,
+    "cached": 0,
+    "wall": 182.8314,
+    "ttft": 182.3211,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"00072\": 825,\n  \"02301\": 319,\n  \"04550\": 873\n}",
+    "decode": 88.802,
+    "prefill": 429.56,
+    "draft": 49.0,
+    "accepted": 37.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive1",
+    "model": "unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q2_K_XL",
+    "prompt": 78255,
+    "output": 45,
+    "cached": 78240,
+    "wall": 0.6242,
+    "ttft": 0.1291,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"00072\": 825,\n  \"02301\": 319,\n  \"04550\": 873\n}",
+    "decode": 91.197,
+    "prefill": 121.275,
+    "draft": 49.0,
+    "accepted": 37.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  }
+]

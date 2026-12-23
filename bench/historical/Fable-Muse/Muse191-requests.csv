@@ -1,0 +1,30 @@
+case,model,prompt,output,cached,wall,ttft,finish,decode,prefill,draft,accepted,assessment,conditions
+warmup,local/muse-glimmer-1.5-30b,162,2,0,1.9123,1.786,stop,15.901,91.548,7.0,0.0,Pattern found,normal nominal
+sequence0,local/muse-glimmer-1.5-30b,171,192,128,3.556,0.5312,length,63.66,82.038,168.0,168.0,Pattern found,normal nominal
+code0,local/muse-glimmer-1.5-30b,188,264,128,6.6967,0.6871,stop,44.023,88.078,294.0,221.0,"Parses, 5 tests found",normal nominal
+prose0,local/muse-glimmer-1.5-30b,177,256,128,13.6061,0.6878,length,19.851,71.759,600.0,169.0,Pattern found,normal nominal
+json0,local/muse-glimmer-1.5-30b,181,14,128,1.0623,0.6836,stop,37.167,78.014,21.0,10.0,Exact JSON,normal nominal
+sequence1,local/muse-glimmer-1.5-30b,171,192,160,3.7659,0.1952,length,53.892,58.16,168.0,168.0,Pattern found,normal nominal
+code1,local/muse-glimmer-1.5-30b,188,264,160,6.7241,0.3977,stop,41.843,71.307,292.0,221.0,"Parses, 5 tests found",normal nominal
+prose1,local/muse-glimmer-1.5-30b,177,256,160,13.3877,0.3082,length,19.611,55.843,586.0,171.0,Pattern found,normal nominal
+json1,local/muse-glimmer-1.5-30b,181,14,160,0.7564,0.3102,stop,31.467,68.634,21.0,10.0,Exact JSON,normal nominal
+sequence2,local/muse-glimmer-1.5-30b,171,192,160,3.8487,0.2225,length,53.064,50.559,168.0,168.0,Pattern found,normal nominal
+code2,local/muse-glimmer-1.5-30b,188,264,160,6.818,0.3984,stop,41.204,71.316,302.0,221.0,"Parses, 5 tests found",normal nominal
+prose2,local/muse-glimmer-1.5-30b,177,256,160,13.2884,0.3001,length,19.753,57.577,593.0,170.0,Pattern found,normal nominal
+json2,local/muse-glimmer-1.5-30b,181,14,160,0.7307,0.293,stop,32.087,73.395,21.0,10.0,Exact JSON,normal nominal
+tool,local/muse-glimmer-1.5-30b,667,78,0,5.9768,4.8876,tool_calls,44.359,158.536,91.0,65.0,Osaka call,normal nominal
+alias,local/muse-glimmer-1.5-30b,161,4,128,0.5928,0.4582,stop,29.866,72.994,7.0,2.0,Pattern found,normal nominal
+lookup8192_0,local/muse-glimmer-1.5-30b,9397,4,128,57.4336,57.1229,stop,12.934,162.337,14.0,1.0,Exact,normal nominal
+lookup8192_1,local/muse-glimmer-1.5-30b,9397,4,9376,0.6738,0.3671,stop,13.072,58.374,14.0,1.0,Exact,normal nominal
+lookup32768_0,local/muse-glimmer-1.5-30b,37045,4,4096,229.2644,228.9443,stop,12.547,143.957,14.0,1.0,Exact,normal nominal
+lookup32768_1,local/muse-glimmer-1.5-30b,37045,4,37024,0.7396,0.4031,stop,11.938,53.205,14.0,1.0,Exact,normal nominal
+pair0,local/muse-glimmer-1.5-30b,168,59,128,3.015,1.0909,stop,,,,,Returned,
+pair1,local/muse-glimmer-1.5-30b,168,54,128,5.3558,1.0903,stop,,,,,Returned,
+history,local/muse-glimmer-1.5-30b,191,5,128,0.8388,0.7114,stop,39.724,89.751,7.0,3.0,Pattern found,normal nominal
+debug,local/muse-glimmer-1.5-30b,192,199,128,7.6418,0.6835,stop,28.658,94.58,317.0,155.0,Pattern found,normal nominal
+logic,local/muse-glimmer-1.5-30b,197,15,128,1.2985,0.821,stop,31.507,84.56,21.0,11.0,Wrong value,normal nominal
+sustained,local/muse-glimmer-1.5-30b,186,1024,128,55.0828,0.702,length,18.865,83.199,2404.0,680.0,Pattern found,normal nominal
+longcode,local/muse-glimmer-1.5-30b,190,885,128,20.8165,0.6931,stop,44.059,90.02,912.0,756.0,"Parses, 10 tests found",normal nominal
+archive0,local/muse-glimmer-1.5-30b,50788,22,128,373.5771,373.0494,stop,41.763,135.838,21.0,18.0,Exact JSON,normal fair
+archive1,local/muse-glimmer-1.5-30b,50788,22,50752,1.268,0.7219,stop,40.385,50.475,21.0,18.0,Exact JSON,normal fair
+vision,local/muse-glimmer-1.5-30b,662,6,128,6.4945,6.3656,stop,46.992,84.357,7.0,4.0,Pattern found,normal fair

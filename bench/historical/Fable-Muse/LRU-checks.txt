@@ -1,0 +1,27 @@
+for cap in (0,-1,1.5,True,"2",None):
+ try: LRUCache(cap)
+ except (TypeError,ValueError):continue
+ print("Accepted unusual capacity",repr(cap))
+checks=0
+for cap in (1,2,7,16):
+ testcache=LRUCache(cap)
+ state={}
+ for step in range(500):
+  key=(step*13+step//11)%23
+  if step%113==0:
+   state.clear()
+   testcache.clear()
+  elif step%3:
+   state.pop(key,None)
+   state[key]=step
+   if len(state)>cap:state.pop(next(iter(state)))
+   testcache.put(key,step)
+  else:
+   v=state.pop(key,-1)
+   if v!=-1:state[key]=v
+   assert testcache.get(key)==v
+  for index in range(23):
+   assert (index in testcache)==(index in state)
+  assert len(testcache)==len(state)
+  checks+=1
+print(checks,"operations passed")

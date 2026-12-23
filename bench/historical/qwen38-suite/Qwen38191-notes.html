@@ -1,0 +1,12 @@
+<h2>Qwen3.8-27B IQ3 on the M1 Max</h2>
+<p>Tested on Splash-M1 1.9.1-m1 with an M1 Max, 24 GPU cores and 64 GiB unified memory. Splash downloaded unsloth/Qwen3.8-27B-GGUF UD-IQ3_XXS at revision 4af51b3542f7 and incoai/Qwen3.8-27B-DFlash2 at revision 015e795645c7. It reported original weights, BF16 activations, INT8 KV and cached states, an int8 Neural Engine FFN share, text-only input and a 256K context. The release calibration took 71.2 seconds. This test did not exercise the full advertised context.
+</p>
+<h2>Performance and context</h2>
+<p>The twelve repeated prompts measured 47.2 tok/s counting, 38.7 coding, 19.8 prose and 31.5 short JSON by median. Combined aggregate decode was 30.8 tok/s. Sustained output measured 19.7 tok/s for 1,024 tokens. Three coding responses were capped at 384 tokens. The separate 1,188-token LRU response completed, but the independent test suite should be read before treating it as validated.
+</p>
+<p>The 32,809-token lookup returned the expected word and its replay reused 32,800 tokens, with first visible output at 0.31 seconds. The 78,255-token archive returned all three expected values. First visible output took 698.6 seconds. Replay reused 78,240 tokens and took 0.40 seconds to first content. These synthetic prompts show the effect of matching-prefix reuse. They do not establish full-window capacity.
+</p>
+<h2>Scored answers</h2>
+<p>At default effort, all sixteen answers parsed as JSON but only four had the exact expected keys and values. Low reasoning returned all sixteen exact values. Only six were raw JSON with no surrounding formatting, so validate or strip the other ten before passing them to a strict parser. The sample is small and synthetic. Thermal readings stayed nominal and memory pressure normal on sampled runs. No server requests failed.
+</p>
+<p>The Fable comparison report uses earlier runs on the same machine. Model size, quantization, draft and workload conditions differ. Treat the numbers as results for these exact packages and prompts rather than a general ranking.</p>

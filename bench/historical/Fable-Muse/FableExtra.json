@@ -1,0 +1,142 @@
+[
+  {
+    "case": "history",
+    "model": "local/qwen4-fable-5",
+    "prompt": 63,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.2586,
+    "ttft": 0.2108,
+    "finish": "stop",
+    "check": true,
+    "answer": "LARCH-409",
+    "decode": 153.38,
+    "prefill": 331.908,
+    "draft": 7.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "debug",
+    "model": "local/qwen4-fable-5",
+    "prompt": 60,
+    "output": 320,
+    "cached": 0,
+    "wall": 3.1087,
+    "ttft": 0.1646,
+    "finish": "length",
+    "check": true,
+    "answer": "# The Mutable Default Argument Bug\n\n## The Bug\n\nIn Python, **default arguments are evaluated once** at function definition time, not at each call. Since `[]` is mutable, the *same list object* is shared across all calls that don't provide `items`.\n\n```python\ndef add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1))   # [1]\nprint(add(2))   # [1, 2]  \u2190 unexpected! should be [2]\nprint(add(3))   # [1, 2, 3] \u2190 keeps growing!\n```\n\n## Why It Happens\n\n```\nFunction definition time:\n    add.__defaults__ = ([],)   \u2190 one list created, lives forever\n\nCall 1: add(1) \u2192 appends to the shared default list \u2192 [1]\nCall 2: add(2) \u2192 appends to the SAME list          \u2192 [1, 2]\n```\n\n## Correct Code\n\nUse `None` as a sentinel and create a fresh list inside the function:\n\n```python\ndef add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\n## Demonstration\n\n```python\nprint(add(1))   # [1]\nprint(add(2))   # [2]  \u2190 independent, as expected\n```\n\n## Key Takeaway\n\n| Pattern | Problem |\n|---|",
+    "decode": 109.366,
+    "prefill": 375.339,
+    "draft": 511.0,
+    "accepted": 249.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "logic",
+    "model": "local/qwen4-fable-5",
+    "prompt": 68,
+    "output": 21,
+    "cached": 0,
+    "wall": 0.3882,
+    "ttft": 0.1894,
+    "finish": "stop",
+    "check": false,
+    "answer": "```json\n{\"full_boxes\": 38, \"leftover\": 4}\n```",
+    "decode": 107.158,
+    "prefill": 367.994,
+    "draft": 35.0,
+    "accepted": 15.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sustained",
+    "model": "local/qwen4-fable-5",
+    "prompt": 55,
+    "output": 1024,
+    "cached": 0,
+    "wall": 16.861,
+    "ttft": 0.1565,
+    "finish": "length",
+    "check": true,
+    "answer": "1. Run integrity checks weekly using commands like DBCC CHECKDB in SQL Server to catch corruption before it spreads.\n2. Monitor disk space daily with alerts set at 80% usage so a runaway log file doesn't crash your MySQL instance.\n3. Index columns that appear frequently in WHERE clauses, such as adding an index on a \"customer_email\" column in PostgreSQL.\n4. Set up automated nightly backups using pg_dump and verify the backup file size matches the previous night's dump.\n5. Review slow query logs monthly and optimize any query exceeding 500ms, like adding a composite index on (last_name, first_name).\n6. Limit user permissions to the minimum required, for example granting SELECT-only access to reporting accounts instead of full CRUD.\n7. Test backup restoration quarterly by restoring to a staging environment and running a SELECT COUNT(*) to confirm row counts match.\n8. Enable transaction logging on critical tables so you can roll back accidental bulk updates, like a misapplied DELETE without a WHERE clause.\n9. Partition large tables by date range so queries filtering on \"created_at\" scan only relevant partitions instead of millions of rows.\n10. Set connection pool limits in your application config to prevent connection exhaustion during traffic spikes.\n11. Archive old records to a separate table after 12 months to keep the active dataset lean and queries fast.\n12. Use EXPLAIN ANALYZE on new queries before deploying them to production to catch full table scans early.\n13. Monitor replication lag in read replicas and alert when it exceeds 5 seconds to avoid serving stale data.\n14. Validate foreign key constraints are enforced so orphaned rows don't accumulate in your \"orders\" table.\n15. Set a maintenance window schedule and communicate it to stakeholders so vacuum operations don't surprise users.\n16. Check for duplicate rows using GROUP BY HAVING COUNT(*) > 1 on unique-constrained columns like \"order_id.\"\n17. Update database statistics after bulk imports so the query planner doesn't choose inefficient join strategies.\n18. Use parameterized queries in your application code to prevent SQL injection on user-facing search forms.\n19. Set column-level encryption on sensitive fields like \"social_security_number\" to meet compliance requirements.\n20. Monitor lock contention with queries like SELECT * FROM pg_locks and kill sessions holding locks longer than 30 seconds.\n21. Configure automatic failover in your database cluster so a primary node failure doesn't cause extended downtime.\n22. Limit the maximum query execution time to 60 seconds to prevent runaway queries from consuming all CPU resources.\n23. Use connection timeouts in your ORM configuration so hung connections are recycled rather than accumulating.\n24. Audit schema changes with a migration tool like Flyway to ensure all environments stay in sync.\n25. Set up a dead letter queue for failed database writes so messages aren't silently lost during outages.\n26. Compress backup files with gzip or zstd to reduce storage costs on long-term retention archives.\n27. Monitor table bloat with queries like pg_stat_user_tables and vacuum when dead tuples exceed 20% of live rows.\n28. Use prepared statements for high-frequency inserts to reduce parsing overhead on bulk data loads.\n29. Set up database health dashboards in Grafana to visualize connection counts, query throughput, and replication status.\n30. Test failover procedures in a staging environment monthly to ensure recovery time meets your SLA.\n31. Avoid SELECT * in production queries and explicitly list columns to reduce network payload and memory usage.\n32. Set autovacuum parameters tuned to your workload, for example lowering the scale factor to 0.1 on high-write tables.\n33. Use database-level rate limiting to throttle applications that exceed 1000 queries per second.\n34. Log all DDL changes with timestamps and author information to maintain an audit trail of schema evolution.\n35. Separate read and write workloads by routing SELECT queries to replicas and writes to the primary.\n36. Set up alerts for error rate spikes in your database logs, such as more than 10 connection failures per minute.\n37. Use UUIDs as primary keys in distributed systems to avoid ID collisions during data merges.\n38. Regularly review and drop unused indexes that consume write performance without improving read queries.\n39. Set WAL archiving in PostgreSQL to enable point-in-time recovery up to any second in the past.\n40. Validate data types on application input before sending queries to avoid type mismatch errors in strict databases.\n41. Use database triggers sparingly and document each one so future developers understand side effects.\n42. Monitor temporary tablespace usage and increase its size if sort operations spill to disk frequently.\n43. Set up cross-region backups to protect against regional",
+    "decode": 61.691,
+    "prefill": 369.05,
+    "draft": 2741.0,
+    "accepted": 600.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "longcode",
+    "model": "local/qwen4-fable-5",
+    "prompt": 59,
+    "output": 1014,
+    "cached": 0,
+    "wall": 6.8982,
+    "ttft": 0.162,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        if not isinstance(capacity, int) or capacity <= 0:\n            raise ValueError(\"Capacity must be a positive integer\")\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return -1\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache.move_to_end(key)\n        self._cache[key] = value\n        if len(self._cache) > self.capacity:\n            self._cache.popitem(last=False)\n\n    def clear(self):\n        self._cache.clear()\n\n    def __len__(self):\n        return len(self._cache)\n\n    def __contains__(self, key):\n        return key in self._cache\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_basic_get_put(self):\n        cache = LRUCache(2)\n        cache.put(1, 10)\n        cache.put(2, 20)\n        self.assertEqual(cache.get(1), 10)\n        self.assertEqual(cache.get(2), 20)\n\n    def test_eviction_on_capacity(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_get_updates_recency(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.get(1)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_put_existing_key_updates_value(self):\n        cache = LRUCache(2)\n        cache.put(1, 10)\n        cache.put(1, 20)\n        self.assertEqual(cache.get(1), 20)\n        self.assertEqual(len(cache), 1)\n\n    def test_capacity_validation(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n        with self.assertRaises(ValueError):\n            LRUCache(-1)\n        with self.assertRaises(ValueError):\n            LRUCache(\"two\")\n\n    def test_clear(self):\n        cache = LRUCache(3)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.clear()\n        self.assertEqual(len(cache), 0)\n        self.assertEqual(cache.get(1), -1)\n\n    def test_contains(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        self.assertIn(1, cache)\n        self.assertNotIn(2, cache)\n\n    def test_len(self):\n        cache = LRUCache(3)\n        self.assertEqual(len(cache), 0)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(len(cache), 2)\n        cache.put(3, 3)\n        cache.put(4, 4)\n        self.assertEqual(len(cache), 3)\n\n    def test_multiple_evictions(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        cache.put(4, 4)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(3), 3)\n        self.assertEqual(cache.get(4), 4)\n\n    def test_put_existing_key_updates_recency(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(1, 100)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 100)\n        self.assertEqual(cache.get(3), 3)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+    "decode": 151.377,
+    "prefill": 375.002,
+    "draft": 1216.0,
+    "accepted": 862.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 78266,
+    "output": 42,
+    "cached": 0,
+    "wall": 109.0045,
+    "ttft": 108.586,
+    "finish": "stop",
+    "check": true,
+    "answer": "```json\n{\"00072\": 825, \"02301\": 319, \"04550\": 873}\n```",
+    "decode": 101.732,
+    "prefill": 721.722,
+    "draft": 56.0,
+    "accepted": 33.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 78266,
+    "output": 42,
+    "cached": 78240,
+    "wall": 0.4171,
+    "ttft": 0.1061,
+    "finish": "stop",
+    "check": true,
+    "answer": "```json\n{\"00072\": 825, \"02301\": 319, \"04550\": 873}\n```",
+    "decode": 136.966,
+    "prefill": 262.517,
+    "draft": 49.0,
+    "accepted": 34.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  }
+]

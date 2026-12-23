@@ -1,0 +1,444 @@
+[
+  {
+    "case": "arithmetic1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 121,
+    "cached": 0,
+    "wall": 2.1763,
+    "ttft": 2.0144,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":30,\"leftover\":10}",
+    "decode": 66.35,
+    "prefill": 204.938,
+    "draft": 168.0,
+    "accepted": 96.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 17 crates of 24 apples each. Remove 38 spoiled apples. Repack in boxes of 12. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 10
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic2",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 104,
+    "cached": 0,
+    "wall": 2.2568,
+    "ttft": 2.056,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":11,\"leftover\":4}",
+    "decode": 54.371,
+    "prefill": 210.44,
+    "draft": 195.0,
+    "accepted": 80.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 8 crates of 15 apples each. Remove 6 spoiled apples. Repack in boxes of 10. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 11,
+      "leftover": 4
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic3",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 110,
+    "cached": 0,
+    "wall": 1.8804,
+    "ttft": 1.7186,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":30,\"leftover\":0}",
+    "decode": 71.491,
+    "prefill": 210.723,
+    "draft": 140.0,
+    "accepted": 89.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 13 crates of 19 apples each. Remove 7 spoiled apples. Repack in boxes of 8. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic4",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 117,
+    "cached": 0,
+    "wall": 2.0633,
+    "ttft": 1.8262,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":60,\"leftover\":0}",
+    "decode": 68.033,
+    "prefill": 209.633,
+    "draft": 159.0,
+    "accepted": 94.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 27 crates of 16 apples each. Remove 12 spoiled apples. Repack in boxes of 7. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 60,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic5",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 120,
+    "cached": 0,
+    "wall": 2.33,
+    "ttft": 2.1736,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":22,\"leftover\":3}",
+    "decode": 60.421,
+    "prefill": 210.114,
+    "draft": 194.0,
+    "accepted": 94.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 9 crates of 42 apples each. Remove 23 spoiled apples. Repack in boxes of 16. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 22,
+      "leftover": 3
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic6",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 70,
+    "output": 107,
+    "cached": 0,
+    "wall": 2.1016,
+    "ttft": 1.9461,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"full_boxes\":24,\"leftover\":0}",
+    "decode": 60.831,
+    "prefill": 209.923,
+    "draft": 187.0,
+    "accepted": 85.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "arithmetic",
+    "question": "We have 12 crates of 12 apples each. Remove 0 spoiled apples. Repack in boxes of 6. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 24,
+      "leftover": 0
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace7",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 58,
+    "output": 133,
+    "cached": 0,
+    "wall": 2.5589,
+    "ttft": 2.447,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":35}",
+    "decode": 57.942,
+    "prefill": 229.466,
+    "draft": 210.0,
+    "accepted": 102.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(i*i for i in range(6) if i%2)",
+    "expected": {
+      "result": 35
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace8",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 60,
+    "output": 170,
+    "cached": 0,
+    "wall": 3.1755,
+    "ttft": 3.0725,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":3}",
+    "decode": 58.54,
+    "prefill": 234.259,
+    "draft": 282.0,
+    "accepted": 133.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len(set([1,2,2,4,4,4]))",
+    "expected": {
+      "result": 3
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace9",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 60,
+    "output": 257,
+    "cached": 0,
+    "wall": 4.9987,
+    "ttft": 4.8853,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":14}",
+    "decode": 54.408,
+    "prefill": 233.554,
+    "draft": 476.0,
+    "accepted": 197.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum([3,5,7,9,11][1::2])",
+    "expected": {
+      "result": 14
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace10",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 53,
+    "output": 200,
+    "cached": 0,
+    "wall": 4.0422,
+    "ttft": 3.9747,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":21}",
+    "decode": 52.866,
+    "prefill": 217.436,
+    "draft": 342.0,
+    "accepted": 149.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(range(10,1,-3))",
+    "expected": {
+      "result": 21
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace11",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 54,
+    "output": 306,
+    "cached": 0,
+    "wall": 5.8403,
+    "ttft": 5.7251,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":4}",
+    "decode": 54.93,
+    "prefill": 218.089,
+    "draft": 546.0,
+    "accepted": 236.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len('kagerou'[::-2])",
+    "expected": {
+      "result": 4
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace12",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 55,
+    "output": 178,
+    "cached": 0,
+    "wall": 3.6293,
+    "ttft": 3.4496,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\":-2}",
+    "decode": 52.842,
+    "prefill": 224.072,
+    "draft": 314.0,
+    "accepted": 134.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: (-7 // 3) + (7 % 3)",
+    "expected": {
+      "result": -2
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records13",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 475,
+    "output": 163,
+    "cached": 0,
+    "wall": 3.5729,
+    "ttft": 3.369,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P06\":102,\"P07\":16}",
+    "decode": 63.262,
+    "prefill": 483.875,
+    "draft": 260.0,
+    "accepted": 132.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P06 and qty of P07 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":0,\"available\":true},{\"part\":\"P01\",\"qty\":17,\"available\":false},{\"part\":\"P02\",\"qty\":34,\"available\":true},{\"part\":\"P03\",\"qty\":51,\"available\":true},{\"part\":\"P04\",\"qty\":68,\"available\":false},{\"part\":\"P05\",\"qty\":85,\"available\":true},{\"part\":\"P06\",\"qty\":102,\"available\":true},{\"part\":\"P07\",\"qty\":16,\"available\":false},{\"part\":\"P08\",\"qty\":33,\"available\":true},{\"part\":\"P09\",\"qty\":50,\"available\":true},{\"part\":\"P10\",\"qty\":67,\"available\":false},{\"part\":\"P11\",\"qty\":84,\"available\":true},{\"part\":\"P12\",\"qty\":101,\"available\":true},{\"part\":\"P13\",\"qty\":15,\"available\":false},{\"part\":\"P14\",\"qty\":32,\"available\":true},{\"part\":\"P15\",\"qty\":49,\"available\":true},{\"part\":\"P16\",\"qty\":66,\"available\":false},{\"part\":\"P17\",\"qty\":83,\"available\":true}]",
+    "expected": {
+      "first": 102,
+      "second": 16
+    },
+    "strict": true,
+    "correct": false
+  },
+  {
+    "case": "records14",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 475,
+    "output": 318,
+    "cached": 0,
+    "wall": 6.3904,
+    "ttft": 6.18,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":40,\"second\":57}",
+    "decode": 59.018,
+    "prefill": 484.113,
+    "draft": 517.0,
+    "accepted": 254.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P08 and qty of P09 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":7,\"available\":true},{\"part\":\"P01\",\"qty\":24,\"available\":false},{\"part\":\"P02\",\"qty\":41,\"available\":true},{\"part\":\"P03\",\"qty\":58,\"available\":true},{\"part\":\"P04\",\"qty\":75,\"available\":false},{\"part\":\"P05\",\"qty\":92,\"available\":true},{\"part\":\"P06\",\"qty\":6,\"available\":true},{\"part\":\"P07\",\"qty\":23,\"available\":false},{\"part\":\"P08\",\"qty\":40,\"available\":true},{\"part\":\"P09\",\"qty\":57,\"available\":true},{\"part\":\"P10\",\"qty\":74,\"available\":false},{\"part\":\"P11\",\"qty\":91,\"available\":true},{\"part\":\"P12\",\"qty\":5,\"available\":true},{\"part\":\"P13\",\"qty\":22,\"available\":false},{\"part\":\"P14\",\"qty\":39,\"available\":true},{\"part\":\"P15\",\"qty\":56,\"available\":true},{\"part\":\"P16\",\"qty\":73,\"available\":false},{\"part\":\"P17\",\"qty\":90,\"available\":true}]",
+    "expected": {
+      "first": 40,
+      "second": 57
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records15",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 475,
+    "output": 268,
+    "cached": 0,
+    "wall": 5.7578,
+    "ttft": 5.5502,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":81,\"second\":98}",
+    "decode": 57.115,
+    "prefill": 456.673,
+    "draft": 485.0,
+    "accepted": 217.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P10 and qty of P11 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":14,\"available\":true},{\"part\":\"P01\",\"qty\":31,\"available\":false},{\"part\":\"P02\",\"qty\":48,\"available\":true},{\"part\":\"P03\",\"qty\":65,\"available\":true},{\"part\":\"P04\",\"qty\":82,\"available\":false},{\"part\":\"P05\",\"qty\":99,\"available\":true},{\"part\":\"P06\",\"qty\":13,\"available\":true},{\"part\":\"P07\",\"qty\":30,\"available\":false},{\"part\":\"P08\",\"qty\":47,\"available\":true},{\"part\":\"P09\",\"qty\":64,\"available\":true},{\"part\":\"P10\",\"qty\":81,\"available\":false},{\"part\":\"P11\",\"qty\":98,\"available\":true},{\"part\":\"P12\",\"qty\":12,\"available\":true},{\"part\":\"P13\",\"qty\":29,\"available\":false},{\"part\":\"P14\",\"qty\":46,\"available\":true},{\"part\":\"P15\",\"qty\":63,\"available\":true},{\"part\":\"P16\",\"qty\":80,\"available\":false},{\"part\":\"P17\",\"qty\":97,\"available\":true}]",
+    "expected": {
+      "first": 81,
+      "second": 98
+    },
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records16",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 475,
+    "output": 163,
+    "cached": 0,
+    "wall": 3.6698,
+    "ttft": 3.477,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"P12\":19,\"P13\":36}",
+    "decode": 61.124,
+    "prefill": 483.825,
+    "draft": 270.0,
+    "accepted": 131.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P12 and qty of P13 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":21,\"available\":true},{\"part\":\"P01\",\"qty\":38,\"available\":false},{\"part\":\"P02\",\"qty\":55,\"available\":true},{\"part\":\"P03\",\"qty\":72,\"available\":true},{\"part\":\"P04\",\"qty\":89,\"available\":false},{\"part\":\"P05\",\"qty\":3,\"available\":true},{\"part\":\"P06\",\"qty\":20,\"available\":true},{\"part\":\"P07\",\"qty\":37,\"available\":false},{\"part\":\"P08\",\"qty\":54,\"available\":true},{\"part\":\"P09\",\"qty\":71,\"available\":true},{\"part\":\"P10\",\"qty\":88,\"available\":false},{\"part\":\"P11\",\"qty\":2,\"available\":true},{\"part\":\"P12\",\"qty\":19,\"available\":true},{\"part\":\"P13\",\"qty\":36,\"available\":false},{\"part\":\"P14\",\"qty\":53,\"available\":true},{\"part\":\"P15\",\"qty\":70,\"available\":true},{\"part\":\"P16\",\"qty\":87,\"available\":false},{\"part\":\"P17\",\"qty\":1,\"available\":true}]",
+    "expected": {
+      "first": 19,
+      "second": 36
+    },
+    "strict": true,
+    "correct": false
+  }
+]

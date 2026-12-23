@@ -1,0 +1,142 @@
+[
+  {
+    "case": "history",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 48,
+    "output": 73,
+    "cached": 0,
+    "wall": 1.6141,
+    "ttft": 1.6136,
+    "finish": "stop",
+    "check": true,
+    "answer": "LARCH-409",
+    "decode": 56.181,
+    "prefill": 157.786,
+    "draft": 141.0,
+    "accepted": 57.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "debug",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 58,
+    "output": 318,
+    "cached": 0,
+    "wall": 5.6041,
+    "ttft": 3.5571,
+    "finish": "stop",
+    "check": true,
+    "answer": "Bug: `items=[]` is evaluated once when the function is defined, so the same list is reused across calls.\n\nCorrect code:\n\n```python\ndef add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\nTwo separate calls:\n\n```python\na = add(1)\nb = add(2)\nprint(a)  # [1]\nprint(b)  # [2]\n```\n\nWith the buggy version, both calls would return `[1, 2]` because they share the same default list.",
+    "decode": 59.789,
+    "prefill": 221.264,
+    "draft": 475.0,
+    "accepted": 249.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "logic",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 65,
+    "output": 112,
+    "cached": 0,
+    "wall": 2.1232,
+    "ttft": 1.9669,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"full_boxes\":30,\"leftover\":10}",
+    "decode": 61.922,
+    "prefill": 216.323,
+    "draft": 183.0,
+    "accepted": 89.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sustained",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 47,
+    "output": 2048,
+    "cached": 0,
+    "wall": 60.271,
+    "ttft": null,
+    "finish": "length",
+    "check": false,
+    "answer": "",
+    "decode": 34.263,
+    "prefill": 170.077,
+    "draft": 4181.0,
+    "accepted": 1220.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "longcode",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 53,
+    "output": 1685,
+    "cached": 0,
+    "wall": 25.1,
+    "ttft": 9.672,
+    "finish": "stop",
+    "check": true,
+    "answer": "import unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity):\n        if isinstance(capacity, bool) or not isinstance(capacity, int) or capacity < 1:\n            raise ValueError(\"capacity must be a positive integer\")\n        self.capacity = capacity\n        self._cache = OrderedDict()\n\n    def get(self, key):\n        if key not in self._cache:\n            return None\n        self._cache.move_to_end(key)\n        return self._cache[key]\n\n    def put(self, key, value):\n        if key in self._cache:\n            self._cache[key] = value\n            self._cache.move_to_end(key)\n            return\n        if len(self._cache) >= self.capacity:\n            self._cache.popitem(last=False)\n        self._cache[key] = value\n\n    def clear(self):\n        self._cache.clear()\n\n    def __len__(self):\n        return len(self._cache)\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_capacity_zero_raises(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n\n    def test_capacity_negative_raises(self):\n        with self.assertRaises(ValueError):\n            LRUCache(-3)\n\n    def test_capacity_non_integer_raises(self):\n        with self.assertRaises(ValueError):\n            LRUCache(2.5)\n\n    def test_capacity_bool_raises(self):\n        with self.assertRaises(ValueError):\n            LRUCache(True)\n\n    def test_get_miss_returns_none(self):\n        cache = LRUCache(2)\n        self.assertIsNone(cache.get(\"missing\"))\n\n    def test_put_and_get_hit(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        self.assertEqual(cache.get(\"a\"), 1)\n\n    def test_put_existing_updates_value(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        cache.put(\"a\", 2)\n        self.assertEqual(cache.get(\"a\"), 2)\n        self.assertEqual(len(cache), 1)\n\n    def test_evicts_least_recently_used(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.put(\"c\", 3)\n        self.assertIsNone(cache.get(\"a\"))\n        self.assertEqual(cache.get(\"b\"), 2)\n        self.assertEqual(cache.get(\"c\"), 3)\n\n    def test_get_refreshes_recency(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        self.assertEqual(cache.get(\"a\"), 1)\n        cache.put(\"c\", 3)\n        self.assertEqual(cache.get(\"a\"), 1)\n        self.assertIsNone(cache.get(\"b\"))\n\n    def test_put_existing_refreshes_recency(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.put(\"a\", 10)\n        cache.put(\"c\", 3)\n        self.assertEqual(cache.get(\"a\"), 10)\n        self.assertIsNone(cache.get(\"b\"))\n\n    def test_clear_empties_cache(self):\n        cache = LRUCache(2)\n        cache.put(\"a\", 1)\n        cache.put(\"b\", 2)\n        cache.clear()\n        self.assertEqual(len(cache), 0)\n        self.assertIsNone(cache.get(\"a\"))\n\n    def test_put_after_clear_works(self):\n        cache = LRUCache(1)\n        cache.put(\"a\", 1)\n        cache.clear()\n        cache.put(\"b\", 2)\n        self.assertEqual(cache.get(\"b\"), 2)\n        self.assertIsNone(cache.get(\"a\"))\n\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "decode": 68.02,
+    "prefill": 218.089,
+    "draft": 2240.0,
+    "accepted": 1389.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive0",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 55251,
+    "output": 208,
+    "cached": 0,
+    "wall": 144.9499,
+    "ttft": 144.6064,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"00072\":825,\"02301\":319,\"04550\":873}",
+    "decode": 51.174,
+    "prefill": 392.494,
+    "draft": 294.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive1",
+    "model": "unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL",
+    "prompt": 55251,
+    "output": 248,
+    "cached": 55232,
+    "wall": 5.7213,
+    "ttft": 5.4874,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\"00072\":825,\"02301\":319,\"04550\":873}",
+    "decode": 45.005,
+    "prefill": 99.341,
+    "draft": 400.0,
+    "accepted": 192.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  }
+]

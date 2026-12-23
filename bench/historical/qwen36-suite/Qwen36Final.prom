@@ -1,0 +1,561 @@
+# HELP splash_info Splash runtime metrics.
+# TYPE splash_info gauge
+splash_info{runtime="native"} 1
+# TYPE splash_memory_pressure gauge
+splash_memory_pressure{state="normal"} 1
+splash_memory_pressure{state="warning"} 0
+splash_memory_pressure{state="critical"} 0
+# TYPE splash_thermal_state gauge
+splash_thermal_state{state="nominal"} 1
+splash_thermal_state{state="fair"} 0
+splash_thermal_state{state="serious"} 0
+splash_thermal_state{state="critical"} 0
+# TYPE splash_disk_writes_gated gauge
+splash_disk_writes_gated{state="no"} 1
+splash_disk_writes_gated{state="budget"} 0
+splash_disk_writes_gated{state="closed"} 0
+# TYPE splash_memory_account_bytes gauge
+splash_memory_account_bytes{account="fixed",measure="floor"} 0
+splash_memory_account_bytes{account="fixed",measure="current"} 13985154048
+splash_memory_account_bytes{account="fixed",measure="cap"} 13985154048
+splash_memory_account_bytes{account="kv",measure="floor"} 0
+splash_memory_account_bytes{account="kv",measure="current"} 1448345600
+splash_memory_account_bytes{account="kv",measure="cap"} 1448345600
+splash_memory_account_bytes{account="states",measure="floor"} 0
+splash_memory_account_bytes{account="states",measure="current"} 1772027904
+splash_memory_account_bytes{account="states",measure="cap"} 1772027904
+splash_memory_account_bytes{account="state_staging",measure="floor"} 20545536
+splash_memory_account_bytes{account="state_staging",measure="current"} 20545536
+splash_memory_account_bytes{account="state_staging",measure="cap"} 20545536
+# TYPE splash_memory_account_grows_total counter
+splash_memory_account_grows_total{account="fixed"} 0
+splash_memory_account_grows_total{account="kv"} 0
+splash_memory_account_grows_total{account="states"} 0
+splash_memory_account_grows_total{account="state_staging"} 0
+# TYPE splash_memory_account_shrinks_total counter
+splash_memory_account_shrinks_total{account="fixed"} 0
+splash_memory_account_shrinks_total{account="kv"} 0
+splash_memory_account_shrinks_total{account="states"} 0
+splash_memory_account_shrinks_total{account="state_staging"} 0
+# TYPE splash_cache_reuse_ends_total counter
+splash_cache_reuse_ends_total{reason="nothing_matched"} 34
+splash_cache_reuse_ends_total{reason="prefix_end"} 22
+splash_cache_reuse_ends_total{reason="kv_without_state"} 4
+splash_cache_reuse_ends_total{reason="disk_read_failed"} 0
+# TYPE splash_disk_quota_given_up_total counter
+splash_disk_quota_given_up_total{kind="window_parts"} 0
+splash_disk_quota_given_up_total{kind="kv_copies"} 0
+splash_disk_quota_given_up_total{kind="state_copies"} 0
+splash_disk_quota_given_up_total{kind="states"} 0
+splash_disk_quota_given_up_total{kind="states_in_use"} 0
+# TYPE splash_tool_calls_rejected_total counter
+splash_tool_calls_rejected_total{reason="invalid_arguments"} 0
+splash_tool_calls_rejected_total{reason="cut"} 0
+# TYPE splash_scheduler_decode_b1_total counter
+splash_scheduler_decode_b1_total 2947
+# TYPE splash_scheduler_decode_b2_total counter
+splash_scheduler_decode_b2_total 22
+# TYPE splash_scheduler_decode_b3_total counter
+splash_scheduler_decode_b3_total 0
+# TYPE splash_scheduler_decode_b4_total counter
+splash_scheduler_decode_b4_total 0
+# TYPE splash_ready gauge
+splash_ready 1
+# TYPE splash_metal_healthy gauge
+splash_metal_healthy 1
+# TYPE splash_transport_pending gauge
+splash_transport_pending 0
+# TYPE splash_frontend_active gauge
+splash_frontend_active 0
+# TYPE splash_frontend_waiting gauge
+splash_frontend_waiting 0
+# TYPE splash_requests_submitted_total counter
+splash_requests_submitted_total 60
+# TYPE splash_requests_completed_total counter
+splash_requests_completed_total 60
+# TYPE splash_requests_cancelled_total counter
+splash_requests_cancelled_total 0
+# TYPE splash_requests_timed_out_total counter
+splash_requests_timed_out_total 0
+# TYPE splash_requests_failed_total counter
+splash_requests_failed_total 0
+# TYPE splash_scheduler_queued gauge
+splash_scheduler_queued 0
+# TYPE splash_scheduler_waiting_resources gauge
+splash_scheduler_waiting_resources 0
+# TYPE splash_scheduler_waiting_prefix gauge
+splash_scheduler_waiting_prefix 0
+# TYPE splash_cache_resource_suspensions_total counter
+splash_cache_resource_suspensions_total 0
+# TYPE splash_cache_priority_suspensions_total counter
+splash_cache_priority_suspensions_total 0
+# TYPE splash_cache_resource_resumptions_total counter
+splash_cache_resource_resumptions_total 0
+# TYPE splash_cache_resource_replay_tokens_total counter
+splash_cache_resource_replay_tokens_total 0
+# TYPE splash_scheduler_prefilling gauge
+splash_scheduler_prefilling 0
+# TYPE splash_scheduler_decoding gauge
+splash_scheduler_decoding 0
+# TYPE splash_scheduler_waiting_mask gauge
+splash_scheduler_waiting_mask 0
+# TYPE splash_scheduler_prefill_batches_total counter
+splash_scheduler_prefill_batches_total 134
+# TYPE splash_scheduler_prefill_rows_total counter
+splash_scheduler_prefill_rows_total 118503
+# TYPE splash_scheduler_decode_batches_total counter
+splash_scheduler_decode_batches_total 2969
+# TYPE splash_scheduler_decode_gap_target_milliseconds gauge
+splash_scheduler_decode_gap_target_milliseconds 500
+# TYPE splash_scheduler_contended_prefill_p99_milliseconds gauge
+splash_scheduler_contended_prefill_p99_milliseconds 84.465958
+# TYPE splash_scheduler_contended_prefill_max_milliseconds gauge
+splash_scheduler_contended_prefill_max_milliseconds 84.465958
+# TYPE splash_scheduler_bound_cuts_total counter
+splash_scheduler_bound_cuts_total 0
+# TYPE splash_scheduler_index_page_conflicts_total counter
+splash_scheduler_index_page_conflicts_total 0
+# TYPE splash_scheduler_replans_total counter
+splash_scheduler_replans_total 0
+# TYPE splash_kv_pages_allocated gauge
+splash_kv_pages_allocated 4352
+# TYPE splash_kv_pages_active gauge
+splash_kv_pages_active 0
+# TYPE splash_kv_extents_active gauge
+splash_kv_extents_active 0
+# TYPE splash_kv_active_bytes gauge
+splash_kv_active_bytes 0
+# TYPE splash_kv_pages_cache gauge
+splash_kv_pages_cache 4097
+# TYPE splash_kv_free_allocated_pages gauge
+splash_kv_free_allocated_pages 255
+# TYPE splash_kv_allocated_bytes gauge
+splash_kv_allocated_bytes 1448345600
+# TYPE splash_kv_reclaimable_bytes gauge
+splash_kv_reclaimable_bytes 0
+# TYPE splash_kv_extent_allocations_total counter
+splash_kv_extent_allocations_total 17
+# TYPE splash_kv_extent_releases_total counter
+splash_kv_extent_releases_total 0
+# TYPE splash_kv_extent_allocate_max_milliseconds gauge
+splash_kv_extent_allocate_max_milliseconds 12.8245
+# TYPE splash_kv_extent_release_max_milliseconds gauge
+splash_kv_extent_release_max_milliseconds 0
+# TYPE splash_kv_extent_compactions_total counter
+splash_kv_extent_compactions_total 0
+# TYPE splash_kv_pages_moved_total counter
+splash_kv_pages_moved_total 0
+# TYPE splash_kv_extent_compact_max_milliseconds gauge
+splash_kv_extent_compact_max_milliseconds 0
+# TYPE splash_state_entries gauge
+splash_state_entries 65
+# TYPE splash_state_pinned gauge
+splash_state_pinned 0
+# TYPE splash_state_in_use gauge
+splash_state_in_use 0
+# TYPE splash_state_in_use_evictions_total counter
+splash_state_in_use_evictions_total 0
+# TYPE splash_state_bytes gauge
+splash_state_bytes 1335459840
+# TYPE splash_state_active_lanes gauge
+splash_state_active_lanes 0
+# TYPE splash_state_publications_total counter
+splash_state_publications_total 515
+# TYPE splash_state_evictions_total counter
+splash_state_evictions_total 0
+# TYPE splash_disk_capacity_bytes gauge
+splash_disk_capacity_bytes 34359738368
+# TYPE splash_disk_limit_bytes gauge
+splash_disk_limit_bytes 34359738368
+# TYPE splash_disk_used_bytes gauge
+splash_disk_used_bytes 0
+# TYPE splash_disk_volume_available_bytes gauge
+splash_disk_volume_available_bytes 819853869056
+# TYPE splash_disk_write_budget_bytes gauge
+splash_disk_write_budget_bytes 0
+# TYPE splash_disk_read_bytes_total counter
+splash_disk_read_bytes_total 0
+# TYPE splash_disk_spilled_kv_read_bytes_total counter
+splash_disk_spilled_kv_read_bytes_total 0
+# TYPE splash_disk_weights_read_bytes_total counter
+splash_disk_weights_read_bytes_total 0
+# TYPE splash_disk_written_bytes_total counter
+splash_disk_written_bytes_total 0
+# TYPE splash_disk_written_last_hour_bytes gauge
+splash_disk_written_last_hour_bytes 0
+# TYPE splash_disk_written_last_day_bytes gauge
+splash_disk_written_last_day_bytes 0
+# TYPE splash_cache_hits_total counter
+splash_cache_hits_total 24
+# TYPE splash_cache_cold_misses_total counter
+splash_cache_cold_misses_total 36
+# TYPE splash_cache_reused_tokens_total counter
+splash_cache_reused_tokens_total 125088
+# TYPE splash_cache_prompt_tokens_total counter
+splash_cache_prompt_tokens_total 243591
+# TYPE splash_cache_reused_disk_tokens_total counter
+splash_cache_reused_disk_tokens_total 0
+# TYPE splash_cache_token_hit_ratio gauge
+splash_cache_token_hit_ratio 0.5135165092
+# TYPE splash_cache_deduplicated_kv_tokens_total counter
+splash_cache_deduplicated_kv_tokens_total 1312
+# TYPE splash_cache_lazy_junctions_total counter
+splash_cache_lazy_junctions_total 2
+# TYPE splash_target_prefill_rows_total counter
+splash_target_prefill_rows_total 120971
+# TYPE splash_draft_context_prompt_end_rows_total counter
+splash_draft_context_prompt_end_rows_total 3723
+# TYPE splash_draft_context_materialization_rows_total counter
+splash_draft_context_materialization_rows_total 59424
+# TYPE splash_draft_context_avoided_rows_total counter
+splash_draft_context_avoided_rows_total 57824
+# TYPE splash_draft_state_restore_skipped_total counter
+splash_draft_state_restore_skipped_total 1
+# TYPE splash_draft_state_resets_total counter
+splash_draft_state_resets_total 114
+# TYPE splash_constraint_mask_overlap_batches_total counter
+splash_constraint_mask_overlap_batches_total 0
+# TYPE splash_constraint_mask_overlap_requests_total counter
+splash_constraint_mask_overlap_requests_total 0
+# TYPE splash_constraint_mask_target_forward_gpu_milliseconds gauge
+splash_constraint_mask_target_forward_gpu_milliseconds 0
+# TYPE splash_constraint_mask_residual_wait_milliseconds gauge
+splash_constraint_mask_residual_wait_milliseconds 0
+# TYPE splash_image_pixels_requested_total counter
+splash_image_pixels_requested_total 0
+# TYPE splash_image_encodes_total counter
+splash_image_encodes_total 0
+# TYPE splash_image_embedding_reuses_total counter
+splash_image_embedding_reuses_total 0
+# TYPE splash_image_embedding_evictions_total counter
+splash_image_embedding_evictions_total 0
+# TYPE splash_image_arena_bytes gauge
+splash_image_arena_bytes 0
+# TYPE splash_image_cached_bytes gauge
+splash_image_cached_bytes 0
+# TYPE splash_memory_current_bytes gauge
+splash_memory_current_bytes 16422469632
+# TYPE splash_memory_peak_bytes gauge
+splash_memory_peak_bytes 16422469632
+# TYPE splash_memory_denied_reservations_total counter
+splash_memory_denied_reservations_total 0
+# TYPE splash_memory_limit_bytes gauge
+splash_memory_limit_bytes 54549532836
+# TYPE splash_memory_headroom_bytes gauge
+splash_memory_headroom_bytes 37323459748
+# TYPE splash_memory_owed_bytes gauge
+splash_memory_owed_bytes 0
+# TYPE splash_memory_owed_transfers gauge
+splash_memory_owed_transfers 0
+# TYPE splash_memory_claims_waiting gauge
+splash_memory_claims_waiting 0
+# TYPE splash_memory_claims_bytes gauge
+splash_memory_claims_bytes 0
+# TYPE splash_gpu_share_percent gauge
+splash_gpu_share_percent 100
+# TYPE splash_gpu_share_paused_milliseconds_total counter
+splash_gpu_share_paused_milliseconds_total 0
+# TYPE splash_loop_max_tick_milliseconds gauge
+splash_loop_max_tick_milliseconds 17.751292
+# TYPE splash_loop_tick_host_p99_milliseconds gauge
+splash_loop_tick_host_p99_milliseconds 2.048
+# TYPE splash_loop_tick_host_max_milliseconds gauge
+splash_loop_tick_host_max_milliseconds 12.843458
+# TYPE splash_admission_waiting_memory gauge
+splash_admission_waiting_memory 0
+# TYPE splash_admission_waiting_concurrency gauge
+splash_admission_waiting_concurrency 0
+# TYPE splash_admission_held_behind_refusal gauge
+splash_admission_held_behind_refusal 0
+# TYPE splash_admission_restoring gauge
+splash_admission_restoring 0
+# TYPE splash_admission_suspended gauge
+splash_admission_suspended 0
+# TYPE splash_admission_oldest_wait_milliseconds gauge
+splash_admission_oldest_wait_milliseconds 0
+# TYPE splash_ttft_p50_milliseconds gauge
+splash_ttft_p50_milliseconds 129.270917
+# TYPE splash_ttft_p95_milliseconds gauge
+splash_ttft_p95_milliseconds 447.767833
+# TYPE splash_itl_p50_milliseconds gauge
+splash_itl_p50_milliseconds 9.3150166
+# TYPE splash_itl_p95_milliseconds gauge
+splash_itl_p95_milliseconds 39.077708
+# TYPE splash_decode_gap_p50_milliseconds gauge
+splash_decode_gap_p50_milliseconds 65.536
+# TYPE splash_decode_gap_p99_milliseconds gauge
+splash_decode_gap_p99_milliseconds 131.072
+# TYPE splash_decode_gap_max_milliseconds gauge
+splash_decode_gap_max_milliseconds 179.488917
+# TYPE splash_decode_gaps_total counter
+splash_decode_gaps_total 2988
+# TYPE splash_prefill_input_tokens_total counter
+splash_prefill_input_tokens_total 118503
+# TYPE splash_prefill_wall_milliseconds_total counter
+splash_prefill_wall_milliseconds_total 245645.932
+# TYPE splash_prefill_tokens_per_second gauge
+splash_prefill_tokens_per_second 482.4138508
+# TYPE splash_decode_output_tokens_total counter
+splash_decode_output_tokens_total 15103
+# TYPE splash_decode_wall_milliseconds_total counter
+splash_decode_wall_milliseconds_total 134743.2157
+# TYPE splash_decode_cycle_milliseconds_total counter
+splash_decode_cycle_milliseconds_total 135399.6523
+# TYPE splash_decode_tokens_per_second gauge
+splash_decode_tokens_per_second 112.087276
+# TYPE splash_drafted_tokens_total counter
+splash_drafted_tokens_total 21676
+# TYPE splash_accepted_draft_tokens_total counter
+splash_accepted_draft_tokens_total 12061
+# TYPE splash_draft_acceptance_ratio gauge
+splash_draft_acceptance_ratio 0.556421849
+# TYPE splash_capacity_failures_total counter
+splash_capacity_failures_total 0
+# TYPE splash_metal_failures_total counter
+splash_metal_failures_total 0
+# TYPE splash_response_store_entries gauge
+splash_response_store_entries 0
+# TYPE splash_response_store_bytes gauge
+splash_response_store_bytes 0
+# TYPE splash_http_request_seconds histogram
+splash_http_request_seconds_bucket{le="0.001"} 0
+splash_http_request_seconds_bucket{le="0.005"} 0
+splash_http_request_seconds_bucket{le="0.01"} 0
+splash_http_request_seconds_bucket{le="0.025"} 0
+splash_http_request_seconds_bucket{le="0.05"} 0
+splash_http_request_seconds_bucket{le="0.1"} 0
+splash_http_request_seconds_bucket{le="0.25"} 11
+splash_http_request_seconds_bucket{le="0.5"} 21
+splash_http_request_seconds_bucket{le="1"} 27
+splash_http_request_seconds_bucket{le="2.5"} 35
+splash_http_request_seconds_bucket{le="5"} 44
+splash_http_request_seconds_bucket{le="10"} 57
+splash_http_request_seconds_bucket{le="30"} 58
+splash_http_request_seconds_bucket{le="60"} 59
+splash_http_request_seconds_bucket{le="120"} 59
+splash_http_request_seconds_bucket{le="300"} 60
+splash_http_request_seconds_bucket{le="900"} 60
+splash_http_request_seconds_bucket{le="1800"} 60
+splash_http_request_seconds_bucket{le="+Inf"} 60
+splash_http_request_seconds_count 60
+splash_http_request_seconds_sum 382.6928869570329
+# TYPE splash_upload_seconds histogram
+splash_upload_seconds_bucket{le="0.001"} 60
+splash_upload_seconds_bucket{le="0.005"} 60
+splash_upload_seconds_bucket{le="0.01"} 60
+splash_upload_seconds_bucket{le="0.025"} 60
+splash_upload_seconds_bucket{le="0.05"} 60
+splash_upload_seconds_bucket{le="0.1"} 60
+splash_upload_seconds_bucket{le="0.25"} 60
+splash_upload_seconds_bucket{le="0.5"} 60
+splash_upload_seconds_bucket{le="1"} 60
+splash_upload_seconds_bucket{le="2.5"} 60
+splash_upload_seconds_bucket{le="5"} 60
+splash_upload_seconds_bucket{le="10"} 60
+splash_upload_seconds_bucket{le="30"} 60
+splash_upload_seconds_bucket{le="60"} 60
+splash_upload_seconds_bucket{le="120"} 60
+splash_upload_seconds_bucket{le="300"} 60
+splash_upload_seconds_bucket{le="900"} 60
+splash_upload_seconds_bucket{le="1800"} 60
+splash_upload_seconds_bucket{le="+Inf"} 60
+splash_upload_seconds_count 60
+splash_upload_seconds_sum 0.002544038012274541
+# TYPE splash_preparation_queue_seconds histogram
+splash_preparation_queue_seconds_bucket{le="0.001"} 60
+splash_preparation_queue_seconds_bucket{le="0.005"} 60
+splash_preparation_queue_seconds_bucket{le="0.01"} 60
+splash_preparation_queue_seconds_bucket{le="0.025"} 60
+splash_preparation_queue_seconds_bucket{le="0.05"} 60
+splash_preparation_queue_seconds_bucket{le="0.1"} 60
+splash_preparation_queue_seconds_bucket{le="0.25"} 60
+splash_preparation_queue_seconds_bucket{le="0.5"} 60
+splash_preparation_queue_seconds_bucket{le="1"} 60
+splash_preparation_queue_seconds_bucket{le="2.5"} 60
+splash_preparation_queue_seconds_bucket{le="5"} 60
+splash_preparation_queue_seconds_bucket{le="10"} 60
+splash_preparation_queue_seconds_bucket{le="30"} 60
+splash_preparation_queue_seconds_bucket{le="60"} 60
+splash_preparation_queue_seconds_bucket{le="120"} 60
+splash_preparation_queue_seconds_bucket{le="300"} 60
+splash_preparation_queue_seconds_bucket{le="900"} 60
+splash_preparation_queue_seconds_bucket{le="1800"} 60
+splash_preparation_queue_seconds_bucket{le="+Inf"} 60
+splash_preparation_queue_seconds_count 60
+splash_preparation_queue_seconds_sum 9.7829986771103e-05
+# TYPE splash_preparation_seconds histogram
+splash_preparation_seconds_bucket{le="0.001"} 54
+splash_preparation_seconds_bucket{le="0.005"} 57
+splash_preparation_seconds_bucket{le="0.01"} 58
+splash_preparation_seconds_bucket{le="0.025"} 58
+splash_preparation_seconds_bucket{le="0.05"} 59
+splash_preparation_seconds_bucket{le="0.1"} 60
+splash_preparation_seconds_bucket{le="0.25"} 60
+splash_preparation_seconds_bucket{le="0.5"} 60
+splash_preparation_seconds_bucket{le="1"} 60
+splash_preparation_seconds_bucket{le="2.5"} 60
+splash_preparation_seconds_bucket{le="5"} 60
+splash_preparation_seconds_bucket{le="10"} 60
+splash_preparation_seconds_bucket{le="30"} 60
+splash_preparation_seconds_bucket{le="60"} 60
+splash_preparation_seconds_bucket{le="120"} 60
+splash_preparation_seconds_bucket{le="300"} 60
+splash_preparation_seconds_bucket{le="900"} 60
+splash_preparation_seconds_bucket{le="1800"} 60
+splash_preparation_seconds_bucket{le="+Inf"} 60
+splash_preparation_seconds_count 60
+splash_preparation_seconds_sum 0.1210125370125752
+# TYPE splash_template_seconds histogram
+splash_template_seconds_bucket{le="0.001"} 60
+splash_template_seconds_bucket{le="0.005"} 60
+splash_template_seconds_bucket{le="0.01"} 60
+splash_template_seconds_bucket{le="0.025"} 60
+splash_template_seconds_bucket{le="0.05"} 60
+splash_template_seconds_bucket{le="0.1"} 60
+splash_template_seconds_bucket{le="0.25"} 60
+splash_template_seconds_bucket{le="0.5"} 60
+splash_template_seconds_bucket{le="1"} 60
+splash_template_seconds_bucket{le="2.5"} 60
+splash_template_seconds_bucket{le="5"} 60
+splash_template_seconds_bucket{le="10"} 60
+splash_template_seconds_bucket{le="30"} 60
+splash_template_seconds_bucket{le="60"} 60
+splash_template_seconds_bucket{le="120"} 60
+splash_template_seconds_bucket{le="300"} 60
+splash_template_seconds_bucket{le="900"} 60
+splash_template_seconds_bucket{le="1800"} 60
+splash_template_seconds_bucket{le="+Inf"} 60
+splash_template_seconds_count 60
+splash_template_seconds_sum 0.00727550100418739
+# TYPE splash_tokenization_seconds histogram
+splash_tokenization_seconds_bucket{le="0.001"} 56
+splash_tokenization_seconds_bucket{le="0.005"} 57
+splash_tokenization_seconds_bucket{le="0.01"} 58
+splash_tokenization_seconds_bucket{le="0.025"} 58
+splash_tokenization_seconds_bucket{le="0.05"} 59
+splash_tokenization_seconds_bucket{le="0.1"} 60
+splash_tokenization_seconds_bucket{le="0.25"} 60
+splash_tokenization_seconds_bucket{le="0.5"} 60
+splash_tokenization_seconds_bucket{le="1"} 60
+splash_tokenization_seconds_bucket{le="2.5"} 60
+splash_tokenization_seconds_bucket{le="5"} 60
+splash_tokenization_seconds_bucket{le="10"} 60
+splash_tokenization_seconds_bucket{le="30"} 60
+splash_tokenization_seconds_bucket{le="60"} 60
+splash_tokenization_seconds_bucket{le="120"} 60
+splash_tokenization_seconds_bucket{le="300"} 60
+splash_tokenization_seconds_bucket{le="900"} 60
+splash_tokenization_seconds_bucket{le="1800"} 60
+splash_tokenization_seconds_bucket{le="+Inf"} 60
+splash_tokenization_seconds_count 60
+splash_tokenization_seconds_sum 0.10592941503273323
+# TYPE splash_grammar_seconds histogram
+splash_grammar_seconds_bucket{le="0.001"} 0
+splash_grammar_seconds_bucket{le="0.005"} 0
+splash_grammar_seconds_bucket{le="0.01"} 0
+splash_grammar_seconds_bucket{le="0.025"} 0
+splash_grammar_seconds_bucket{le="0.05"} 0
+splash_grammar_seconds_bucket{le="0.1"} 0
+splash_grammar_seconds_bucket{le="0.25"} 0
+splash_grammar_seconds_bucket{le="0.5"} 0
+splash_grammar_seconds_bucket{le="1"} 0
+splash_grammar_seconds_bucket{le="2.5"} 0
+splash_grammar_seconds_bucket{le="5"} 0
+splash_grammar_seconds_bucket{le="10"} 0
+splash_grammar_seconds_bucket{le="30"} 0
+splash_grammar_seconds_bucket{le="60"} 0
+splash_grammar_seconds_bucket{le="120"} 0
+splash_grammar_seconds_bucket{le="300"} 0
+splash_grammar_seconds_bucket{le="900"} 0
+splash_grammar_seconds_bucket{le="1800"} 0
+splash_grammar_seconds_bucket{le="+Inf"} 0
+splash_grammar_seconds_count 0
+splash_grammar_seconds_sum 0.0
+# TYPE splash_images_seconds histogram
+splash_images_seconds_bucket{le="0.001"} 60
+splash_images_seconds_bucket{le="0.005"} 60
+splash_images_seconds_bucket{le="0.01"} 60
+splash_images_seconds_bucket{le="0.025"} 60
+splash_images_seconds_bucket{le="0.05"} 60
+splash_images_seconds_bucket{le="0.1"} 60
+splash_images_seconds_bucket{le="0.25"} 60
+splash_images_seconds_bucket{le="0.5"} 60
+splash_images_seconds_bucket{le="1"} 60
+splash_images_seconds_bucket{le="2.5"} 60
+splash_images_seconds_bucket{le="5"} 60
+splash_images_seconds_bucket{le="10"} 60
+splash_images_seconds_bucket{le="30"} 60
+splash_images_seconds_bucket{le="60"} 60
+splash_images_seconds_bucket{le="120"} 60
+splash_images_seconds_bucket{le="300"} 60
+splash_images_seconds_bucket{le="900"} 60
+splash_images_seconds_bucket{le="1800"} 60
+splash_images_seconds_bucket{le="+Inf"} 60
+splash_images_seconds_count 60
+splash_images_seconds_sum 0.00022199700470082462
+# TYPE splash_native_queue_seconds histogram
+splash_native_queue_seconds_bucket{le="0.001"} 39
+splash_native_queue_seconds_bucket{le="0.005"} 59
+splash_native_queue_seconds_bucket{le="0.01"} 59
+splash_native_queue_seconds_bucket{le="0.025"} 59
+splash_native_queue_seconds_bucket{le="0.05"} 59
+splash_native_queue_seconds_bucket{le="0.1"} 60
+splash_native_queue_seconds_bucket{le="0.25"} 60
+splash_native_queue_seconds_bucket{le="0.5"} 60
+splash_native_queue_seconds_bucket{le="1"} 60
+splash_native_queue_seconds_bucket{le="2.5"} 60
+splash_native_queue_seconds_bucket{le="5"} 60
+splash_native_queue_seconds_bucket{le="10"} 60
+splash_native_queue_seconds_bucket{le="30"} 60
+splash_native_queue_seconds_bucket{le="60"} 60
+splash_native_queue_seconds_bucket{le="120"} 60
+splash_native_queue_seconds_bucket{le="300"} 60
+splash_native_queue_seconds_bucket{le="900"} 60
+splash_native_queue_seconds_bucket{le="1800"} 60
+splash_native_queue_seconds_bucket{le="+Inf"} 60
+splash_native_queue_seconds_count 60
+splash_native_queue_seconds_sum 0.12808100000002257
+# TYPE splash_http_ttft_seconds histogram
+splash_http_ttft_seconds_bucket{le="0.001"} 0
+splash_http_ttft_seconds_bucket{le="0.005"} 0
+splash_http_ttft_seconds_bucket{le="0.01"} 0
+splash_http_ttft_seconds_bucket{le="0.025"} 0
+splash_http_ttft_seconds_bucket{le="0.05"} 4
+splash_http_ttft_seconds_bucket{le="0.1"} 25
+splash_http_ttft_seconds_bucket{le="0.25"} 51
+splash_http_ttft_seconds_bucket{le="0.5"} 57
+splash_http_ttft_seconds_bucket{le="1"} 57
+splash_http_ttft_seconds_bucket{le="2.5"} 57
+splash_http_ttft_seconds_bucket{le="5"} 57
+splash_http_ttft_seconds_bucket{le="10"} 58
+splash_http_ttft_seconds_bucket{le="30"} 58
+splash_http_ttft_seconds_bucket{le="60"} 59
+splash_http_ttft_seconds_bucket{le="120"} 59
+splash_http_ttft_seconds_bucket{le="300"} 60
+splash_http_ttft_seconds_bucket{le="900"} 60
+splash_http_ttft_seconds_bucket{le="1800"} 60
+splash_http_ttft_seconds_bucket{le="+Inf"} 60
+splash_http_ttft_seconds_count 60
+splash_http_ttft_seconds_sum 246.18220575403393
+# TYPE splash_output_interval_seconds histogram
+splash_output_interval_seconds_bucket{le="0.001"} 0
+splash_output_interval_seconds_bucket{le="0.005"} 0
+splash_output_interval_seconds_bucket{le="0.01"} 0
+splash_output_interval_seconds_bucket{le="0.025"} 1
+splash_output_interval_seconds_bucket{le="0.05"} 2697
+splash_output_interval_seconds_bucket{le="0.1"} 2987
+splash_output_interval_seconds_bucket{le="0.25"} 2988
+splash_output_interval_seconds_bucket{le="0.5"} 2988
+splash_output_interval_seconds_bucket{le="1"} 2988
+splash_output_interval_seconds_bucket{le="2.5"} 2988
+splash_output_interval_seconds_bucket{le="5"} 2988
+splash_output_interval_seconds_bucket{le="10"} 2988
+splash_output_interval_seconds_bucket{le="30"} 2988
+splash_output_interval_seconds_bucket{le="60"} 2988
+splash_output_interval_seconds_bucket{le="120"} 2988
+splash_output_interval_seconds_bucket{le="300"} 2988
+splash_output_interval_seconds_bucket{le="900"} 2988
+splash_output_interval_seconds_bucket{le="1800"} 2988
+splash_output_interval_seconds_bucket{le="+Inf"} 2988
+splash_output_interval_seconds_count 2988
+splash_output_interval_seconds_sum 136.46562891299254

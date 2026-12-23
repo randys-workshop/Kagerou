@@ -1,0 +1,655 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL | Kagerou</title><style>
+body{font:16px/1.54 system-ui;background:#f6f3ed;color:#20232a;margin:auto;max-width:1080px;padding:4vw}header{color:#fff;background:#181c23;border-left:7px solid #c44125;padding:28px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(24px,4vw,40px);overflow-wrap:anywhere}h2{font-size:27px;margin-top:35px}p{max-width:86ch}small{color:#ffa778;letter-spacing:2px}div{overflow:auto}table{font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px;text-align:right;border-bottom:1px solid #d5d0c8}td:first-child,th:first-child{text-align:left}th{background:#e6e0d7}details{margin:9px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:16px}a,strong{color:#9d311a} @media print{body{font-size:12px}td,th{padding:3px;font-size:10px}header{background:white;color:black}details{display:none}h2{break-after:avoid}}</style>
+<header><small>KAGEROU &nbsp; / &nbsp; LOCAL INFERENCE</small><h1>unsloth/Inkling-2-Mini-GGUF:UD-Q2_K_XL</h1>28 performance requests with 13,540 output tokens · 16 scored requests · 57.5 tok/s over the repeated workload</header>
+<h2>Inkling-2 Mini on this Mac</h2>
+<p>Inkling-2 Mini UD-Q2_K_XL ran on Splash-M1 1.9.1-m1 on the M1 Max with 64 GiB unified memory. The checkpoint was downloaded from unsloth/Inkling-2-Mini-GGUF at revision 8078d149286e. The DFlash2 draft came from incoai/Inkling-2-Mini-DFlash2 at revision 4f9088ea66c2. Splash reported original weights, BF16 activations, INT8 KV, 24 GPU cores, 1,010,000 advertised context and text-only operation. The downloaded checkpoint was 9.14 GB and the draft 0.99 GB.</p>
+<h2>Reading the comparison</h2>
+<p>Default none spent the short original limits on hidden reasoning and did not produce visible answers. The completed suite requested minimal reasoning and raised every output cap to at least 2,048. Output counts and decode rates include reasoning tokens. First-content latency excludes hidden reasoning. Fable used none and smaller output caps. The same questions were used, but these speeds and accuracy scores are not controlled like-for-like measurements. Thermal state was nominal on sampled completed requests. Repeats are a small sample.</p>
+<h2>Quality and long contexts</h2>
+<p>Fourteen of sixteen scored responses contained exactly the requested keys and correct integer values, and all sixteen parsed as raw JSON. Two record answers contained correct numbers under record IDs instead of the requested keys. Inkling answered the standalone packing problem correctly. Two of three generated interval functions passed all eight independent checks. The third failed an assertion in its own generated examples. Its generated LRU cache passed twelve self-written tests. These are limited checks and do not establish overall code quality.</p>
+<p>Both archive responses returned all three correct values. The 55,251-token archive took 144.61 seconds to first visible content initially and 5.49 seconds on replay, reusing 55,232 tokens. Stable prefix caching greatly reduced repeated prompt work. The sustained generation exhausted 2,048 tokens on internal reasoning without producing visible tips. The test does not demonstrate a completed long explanation.</p>
+<p>Server counters include the initial unsuccessful default-effort probe and the completed suite. Consult individual request rows for measurements. After testing Fable was restarted. The customised panel temporarily followed port 8090 to display Inkling during the test.</p>
+
+<h2>Repeated workloads</h2><p>Each task ran three times at temperature zero. The table gives the median decode speed, individual results, aggregate draft acceptance, median time to first visible content, and comparison to the supplied reference run.</p>
+<div><table><thead><tr><th>Task</th><th>Runs in tok/s</th><th>Median</th><th>Accepted %</th><th>First s</th><th>Reference</th><th>Change</th></tr></thead><tbody>
+<tr><td>Counting</td><td>75.9, 85.7, 87.7</td><td>85.7</td><td>71.0</td><td>1.622</td><td>191.6</td><td>-55.3%</td></tr>
+<tr><td>Python</td><td>59.3, 63.0, 71.0</td><td>63.0</td><td>54.0</td><td>8.560</td><td>145.6</td><td>-56.7%</td></tr>
+<tr><td>Explanation</td><td>51.6, 40.6, 39.0</td><td>40.6</td><td>41.3</td><td>5.105</td><td>71.4</td><td>-43.1%</td></tr>
+<tr><td>Short JSON</td><td>71.0, 71.9, 72.1</td><td>71.9</td><td>59.7</td><td>1.209</td><td>170.8</td><td>-57.9%</td></tr>
+</tbody></table></div>
+<p>Reference file <b>Fable191.json</b>. The same prompts and output caps were used. Tokenization, response lengths, background activity and cache hits can differ.</p>
+<p>The repeated workload produced 5,420 tokens. Its request median was 71.0 tok/s. The aggregate uses total output divided by summed engine decode time, excluding prompt work. It accepted 4,124 of 8,002 draft proposals (51.5%). Counting rewards predictable continuations. Prose is a better signal for free-form generation.</p>
+<h2>Context, cache and retrieval</h2>
+<div><table><thead><tr><th>Case</th><th>Prompt</th><th>Cached</th><th>Prefill tok/s</th><th>First s</th><th>Result</th></tr></thead><tbody>
+<tr><td>lookup8192_0</td><td>11306</td><td>0</td><td>504.4</td><td>26.768</td><td>Exact</td></tr>
+<tr><td>lookup8192_1</td><td>11306</td><td>11296</td><td>85.3</td><td>4.815</td><td>Exact</td></tr>
+<tr><td>lookup32768_0</td><td>45098</td><td>0</td><td>400.8</td><td>116.109</td><td>Exact</td></tr>
+<tr><td>lookup32768_1</td><td>45098</td><td>45088</td><td>74.1</td><td>3.510</td><td>Exact</td></tr>
+<tr><td>archive0</td><td>55251</td><td>0</td><td>392.5</td><td>144.606</td><td>Exact JSON</td></tr>
+<tr><td>archive1</td><td>55251</td><td>55232</td><td>99.3</td><td>5.487</td><td>Exact JSON</td></tr>
+</tbody></table></div>
+<p>The 8K and 32K prompts share an opening and ask for one secret word. The archive asks for three separate record values in a 4,600-row ledger. The second pass repeats each prompt exactly. Inspect the cached count on both passes. A fast replay alone does not establish answer quality or maximum usable context.</p>
+<h2>Longer outputs and functional checks</h2>
+<div><table><thead><tr><th>Case</th><th>Output</th><th>Decode tok/s</th><th>First s</th><th>Wall s</th><th>Finish</th><th>Observed</th></tr></thead><tbody>
+<tr><td>warmup</td><td>29</td><td>81.0</td><td>0.514</td><td>0.51</td><td>stop</td><td>Pattern found</td></tr>
+<tr><td>code0</td><td>771</td><td>59.3</td><td>9.555</td><td>13.29</td><td>stop</td><td>Parses, 5 tests found</td></tr>
+<tr><td>json0</td><td>90</td><td>71.0</td><td>1.383</td><td>1.54</td><td>stop</td><td>Exact JSON</td></tr>
+<tr><td>code1</td><td>793</td><td>63.0</td><td>8.556</td><td>12.76</td><td>stop</td><td>Parses, 5 tests found</td></tr>
+<tr><td>json1</td><td>90</td><td>71.9</td><td>1.202</td><td>1.35</td><td>stop</td><td>Exact JSON</td></tr>
+<tr><td>code2</td><td>836</td><td>71.0</td><td>8.560</td><td>11.94</td><td>stop</td><td>Parses, 5 tests found</td></tr>
+<tr><td>json2</td><td>90</td><td>72.1</td><td>1.209</td><td>1.36</td><td>stop</td><td>Exact JSON</td></tr>
+<tr><td>tool</td><td>64</td><td>60.5</td><td>1.306</td><td>1.42</td><td>tool_calls</td><td>Osaka call</td></tr>
+<tr><td>alias</td><td>38</td><td>61.0</td><td>0.767</td><td>0.77</td><td>stop</td><td>Pattern found</td></tr>
+<tr><td>pair0</td><td>619</td><td>—</td><td>13.926</td><td>15.03</td><td>stop</td><td>Returned</td></tr>
+<tr><td>pair1</td><td>2048</td><td>—</td><td>—</td><td>28.39</td><td>length</td><td>Empty</td></tr>
+<tr><td>history</td><td>73</td><td>56.2</td><td>1.614</td><td>1.61</td><td>stop</td><td>Pattern found</td></tr>
+<tr><td>debug</td><td>318</td><td>59.8</td><td>3.557</td><td>5.60</td><td>stop</td><td>Pattern found</td></tr>
+<tr><td>logic</td><td>112</td><td>61.9</td><td>1.967</td><td>2.12</td><td>stop</td><td>Exact JSON</td></tr>
+<tr><td>sustained</td><td>2048</td><td>34.3</td><td>—</td><td>60.27</td><td>length</td><td>Inspect response</td></tr>
+<tr><td>longcode</td><td>1685</td><td>68.0</td><td>9.672</td><td>25.10</td><td>stop</td><td>Parses, 12 tests found</td></tr>
+</tbody></table></div>
+<p>Two concurrent clients received 2667 tokens at approximately 93.9 combined tok/s including prompt time. This uses the longer client duration. Per-request server counters are omitted during overlap.</p>
+<p>“Length” means generation reached its cap. The table counts generated test examples by parsing Python. Separate execution results, where available, appear in the quality discussion above. A pattern match checks a requested marker only. JSON checks compare all values and distinguish code fences. The tool check reads the requested function and city without contacting any outside service.</p>
+<h2>16 scored questions</h2><p>Every expected value was computed independently. Correct keys and integer values inside a Markdown code block count for content but fail the raw JSON check. The last column requires both correct content and valid raw JSON. These short prompts used the profile default of none. They are a small diagnostic sample.</p>
+<div><table><thead><tr><th>Category</th><th>Items</th><th>Exact keys and values</th><th>Valid raw JSON</th><th>Both</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><td>Python tracing</td><td>6</td><td>6</td><td>6</td><td>6</td></tr>
+<tr><td>Record lookup</td><td>4</td><td>2</td><td>4</td><td>2</td></tr>
+<tr><td>Total</td><td>16</td><td>14</td><td>16</td><td>14</td></tr>
+</tbody></table></div>
+<div><table><thead><tr><th>Question</th><th>Expected</th><th>Returned</th><th>Raw JSON</th></tr></thead><tbody>
+<tr><td>arithmetic1</td><td>{&#x27;full_boxes&#x27;: 30, &#x27;leftover&#x27;: 10}</td><td>{&quot;full_boxes&quot;:30,&quot;leftover&quot;:10}</td><td>True</td></tr>
+<tr><td>arithmetic2</td><td>{&#x27;full_boxes&#x27;: 11, &#x27;leftover&#x27;: 4}</td><td>{&quot;full_boxes&quot;:11,&quot;leftover&quot;:4}</td><td>True</td></tr>
+<tr><td>arithmetic3</td><td>{&#x27;full_boxes&#x27;: 30, &#x27;leftover&#x27;: 0}</td><td>{&quot;full_boxes&quot;:30,&quot;leftover&quot;:0}</td><td>True</td></tr>
+<tr><td>arithmetic4</td><td>{&#x27;full_boxes&#x27;: 60, &#x27;leftover&#x27;: 0}</td><td>{&quot;full_boxes&quot;:60,&quot;leftover&quot;:0}</td><td>True</td></tr>
+<tr><td>arithmetic5</td><td>{&#x27;full_boxes&#x27;: 22, &#x27;leftover&#x27;: 3}</td><td>{&quot;full_boxes&quot;:22,&quot;leftover&quot;:3}</td><td>True</td></tr>
+<tr><td>arithmetic6</td><td>{&#x27;full_boxes&#x27;: 24, &#x27;leftover&#x27;: 0}</td><td>{&quot;full_boxes&quot;:24,&quot;leftover&quot;:0}</td><td>True</td></tr>
+<tr><td>trace7</td><td>{&#x27;result&#x27;: 35}</td><td>{&quot;result&quot;:35}</td><td>True</td></tr>
+<tr><td>trace8</td><td>{&#x27;result&#x27;: 3}</td><td>{&quot;result&quot;:3}</td><td>True</td></tr>
+<tr><td>trace9</td><td>{&#x27;result&#x27;: 14}</td><td>{&quot;result&quot;:14}</td><td>True</td></tr>
+<tr><td>trace10</td><td>{&#x27;result&#x27;: 21}</td><td>{&quot;result&quot;:21}</td><td>True</td></tr>
+<tr><td>trace11</td><td>{&#x27;result&#x27;: 4}</td><td>{&quot;result&quot;:4}</td><td>True</td></tr>
+<tr><td>trace12</td><td>{&#x27;result&#x27;: -2}</td><td>{&quot;result&quot;:-2}</td><td>True</td></tr>
+<tr><td>records13</td><td>{&#x27;first&#x27;: 102, &#x27;second&#x27;: 16}</td><td>{&quot;P06&quot;:102,&quot;P07&quot;:16}</td><td>True</td></tr>
+<tr><td>records14</td><td>{&#x27;first&#x27;: 40, &#x27;second&#x27;: 57}</td><td>{&quot;first&quot;:40,&quot;second&quot;:57}</td><td>True</td></tr>
+<tr><td>records15</td><td>{&#x27;first&#x27;: 81, &#x27;second&#x27;: 98}</td><td>{&quot;first&quot;:81,&quot;second&quot;:98}</td><td>True</td></tr>
+<tr><td>records16</td><td>{&#x27;first&#x27;: 19, &#x27;second&#x27;: 36}</td><td>{&quot;P12&quot;:19,&quot;P13&quot;:36}</td><td>True</td></tr>
+</tbody></table></div>
+<p>The scored questions are separate from the core and extended totals. Raw questions and responses are included in the results bundle.</p>
+<h2>Engine and system observations</h2>
+<h3>Inkling191.prom</h3>
+<div><table><thead><tr><th>Counter since launch</th><th>Value</th></tr></thead><tbody>
+<tr><td>Completed</td><td>28</td></tr>
+<tr><td>Failed</td><td>0</td></tr>
+<tr><td>Cancelled</td><td>1</td></tr>
+<tr><td>Timed out</td><td>0</td></tr>
+<tr><td>Decode tok/s</td><td>61.24</td></tr>
+<tr><td>Prefill tok/s</td><td>409.96</td></tr>
+<tr><td>Median first token, ms</td><td>165.72</td></tr>
+<tr><td>Median inter-token, ms</td><td>20.91</td></tr>
+<tr><td>Draft acceptance, %</td><td>56.29</td></tr>
+<tr><td>Prompt reused, %</td><td>49.75</td></tr>
+<tr><td>fixed GiB</td><td>10.429</td></tr>
+<tr><td>kv GiB</td><td>2.062</td></tr>
+<tr><td>states GiB</td><td>0.265</td></tr>
+<tr><td>state_staging GiB</td><td>0.004</td></tr>
+</tbody></table></div>
+<h3>InklingExtra.prom</h3>
+<div><table><thead><tr><th>Counter since launch</th><th>Value</th></tr></thead><tbody>
+<tr><td>Completed</td><td>35</td></tr>
+<tr><td>Failed</td><td>0</td></tr>
+<tr><td>Cancelled</td><td>1</td></tr>
+<tr><td>Timed out</td><td>0</td></tr>
+<tr><td>Decode tok/s</td><td>55.32</td></tr>
+<tr><td>Prefill tok/s</td><td>399.97</td></tr>
+<tr><td>Median first token, ms</td><td>168.41</td></tr>
+<tr><td>Median inter-token, ms</td><td>22.71</td></tr>
+<tr><td>Draft acceptance, %</td><td>51.28</td></tr>
+<tr><td>Prompt reused, %</td><td>49.80</td></tr>
+<tr><td>fixed GiB</td><td>10.429</td></tr>
+<tr><td>kv GiB</td><td>3.480</td></tr>
+<tr><td>states GiB</td><td>0.318</td></tr>
+<tr><td>state_staging GiB</td><td>0.004</td></tr>
+</tbody></table></div>
+<p>Server counters are cumulative across the active process. The second snapshot includes the first. Memory values are Splash accounting at capture, not peak process usage. Client-side first content and engine first token can differ. Samples of memory pressure and thermal state after serial calls show 26 normal / nominal</p>
+<h2>Raw responses</h2><p>Expand any row to inspect the generated answer. Each file also has a request CSV and the original JSON.</p>
+<details><summary>warmup · Pattern found</summary><pre>ready</pre></details>
+<details><summary>sequence0 · Pattern found</summary><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100</pre></details>
+<details><summary>code0 · Parses, 5 tests found</summary><pre>from typing import List, Sequence
+
+def merge_intervals(intervals: Sequence[Sequence[int]]) -&gt; List[List[int]]:
+    if not intervals:
+        return []
+
+    merged: List[List[int]] = []
+    for start, end in sorted(intervals, key=lambda x: (x[0], x[1])):
+        if merged and start &lt;= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged
+
+assert merge_intervals([]) == []
+assert merge_intervals([[1, 3], [2, 4], [5, 7]]) == [[1, 4], [5, 7]]
+assert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]
+assert merge_intervals([[1, 4], [0, 4]]) == [[0, 4]]
+assert merge_intervals([[1, 2], [3, 4], [5, 6]]) == [[1, 2], [3, 4], [5, 6]]</pre></details>
+<details><summary>prose0 · Pattern found</summary><pre>A database index is not just a lookup shortcut; it is a separate data structure that must stay consistent with the table. On writes, the engine must update the base row and every index that covers the changed columns. That extra work adds CPU, disk I/O, buffer-pool pressure, and lock/latch contention, so writes become slower.
+
+Example 1: a B-tree index on an updated column. If a status field changes often, each UPDATE must remove the old index entry and insert a new one. In a large table this can cause page splits, random I/O, and contention on index pages, even if the query itself is simple.
+
+Example 2: a unique or secondary index on a frequently inserted column. Inserts must check uniqueness and maintain the index in sorted order. With many concurrent inserts, index pages become hot spots; the database serializes some work to keep the index correct, reducing throughput.
+
+Tradeoff: indexes speed up reads by turning full scans into targeted lookups, but they cost storage, memory, and write time. More indexes improve selective queries and can reduce latency, yet they slow inserts, updates, deletes, and backups. In write-heavy systems, fewer indexes often win; in read-heavy systems, more indexes often win. The right choice is to index columns used in filters, joins, and ordering, avoid redundant or rarely used indexes, and measure read/write ratios before adding or removing indexes.</pre></details>
+<details><summary>json0 · Exact JSON</summary><pre>{&quot;total&quot;:81,&quot;largest&quot;:34}</pre></details>
+<details><summary>sequence1 · Pattern found</summary><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100</pre></details>
+<details><summary>code1 · Parses, 5 tests found</summary><pre>from typing import List, Sequence
+
+
+def merge_intervals(intervals: Sequence[Sequence[int]]) -&gt; List[List[int]]:
+    if not intervals:
+        return []
+
+    merged = []
+    current_start, current_end = intervals[0][0], intervals[0][1]
+
+    for interval in sorted(intervals, key=lambda iv: (iv[0], iv[1])):
+        start, end = interval[0], interval[1]
+        if start &lt;= current_end:
+            current_end = max(current_end, end)
+        else:
+            merged.append([current_start, current_end])
+            current_start, current_end = start, end
+
+    merged.append([current_start, current_end])
+    return merged
+
+
+assert merge_intervals([]) == []
+assert merge_intervals([[1, 3], [2, 4], [5, 7]]) == [[1, 4], [5, 7]]
+assert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]
+assert merge_intervals([[1, 2], [3, 4]]) == [[1, 2], [3, 4]]
+assert merge_intervals([[1, 10], [2, 3], [4, 8]]) == [[1, 10]]</pre></details>
+<details><summary>prose1 · Pattern found</summary><pre>A database index is an extra data structure—often a B-tree—that the database keeps synchronized with the table. Reads become faster because the database can jump directly to matching rows instead of scanning everything. Writes become slower because every insert, update, or delete may require updating that structure too.
+
+Example 1: a B-tree index on a frequently updated column. If a row’s indexed value changes, the old index entry must be removed and a new one inserted. That can cause page splits, extra disk I/O, and latch contention on hot index pages.
+
+Example 2: a unique index on a high-churn table. Each insert must verify that the value is not already present, then place the new entry in sorted order. Under heavy concurrency, many writers may contend for the same index pages, reducing throughput.
+
+The tradeoff is read speed versus write cost. Indexes help selective queries, joins, sorting, and uniqueness enforcement, but they consume storage, memory, and maintenance time. Too many indexes can turn a write-heavy workload into a bottleneck: more CPU, more I/O, more locking, and slower commits. Too few indexes can make reads scan large tables and hurt latency.
+
+A practical rule is to index columns used in filters, joins, and ordering, especially for read-heavy or mixed workloads, while avoiding indexes on rarely queried or constantly changing columns. For write-heavy systems, prefer fewer, narrower indexes and consider batching writes, partitioning, or deferring maintenance. The best index set is workload-specific: measure read latency, write throughput, storage use, and contention, then keep only the indexes that provide clear benefit.</pre></details>
+<details><summary>json1 · Exact JSON</summary><pre>{&quot;total&quot;:81,&quot;largest&quot;:34}</pre></details>
+<details><summary>sequence2 · Pattern found</summary><pre>1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100</pre></details>
+<details><summary>code2 · Parses, 5 tests found</summary><pre>from typing import List, Sequence
+
+def merge_intervals(intervals: Sequence[Sequence[int]]) -&gt; List[List[int]]:
+    if not intervals:
+        return []
+    merged: List[List[int]] = []
+    for start, end in sorted(intervals, key=lambda x: (x[0], x[1])):
+        if merged and start &lt;= merged[-1][1]:
+            if end &gt; merged[-1][1]:
+                merged[-1][1] = end
+        else:
+            merged.append([start, end])
+    return merged
+
+assert merge_intervals([]) == []
+assert merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]
+assert merge_intervals([[1, 4], [4, 5]]) == [[1, 5]]
+assert merge_intervals([[1, 10], [2, 3], [4, 8]]) == [[1, 10]]
+assert merge_intervals([[5, 7], [1, 2]]) == [[1, 2], [5, 7]]</pre></details>
+<details><summary>prose2 · Pattern found</summary><pre>A database index is not just a lookup shortcut; it is an extra data structure that must stay consistent with the table. On every write, the database must update the base row and then update every index that covers the changed columns. That extra work adds CPU, disk I/O, memory pressure, logging, and lock/latch contention.
+
+Example 1: a B-tree index on a frequently updated column. If a `status` column changes often, each update may require removing the old index entry and inserting a new one. Even if the row update is cheap, the index maintenance can dominate, especially on large tables where the index is much bigger than the row.
+
+Example 2: a unique index on a high-churn column. Inserts must check uniqueness and maintain the index. Under heavy concurrent inserts, the index becomes a hot spot: many transactions compete for the same leaf pages, causing serialization and retries.
+
+Tradeoff: indexes speed up reads, joins, filters, and sorting, and can enforce constraints. But they slow writes, increase storage, and consume buffer pool memory. In read-heavy systems, extra indexes are usually worth it. In write-heavy systems, fewer indexes may be better, or indexes can be added after bulk loads, rebuilt periodically, or replaced with narrower/covering indexes. The right choice depends on workload: measure write latency, read latency, storage cost, and contention rather than assuming “more indexes” always help.</pre></details>
+<details><summary>json2 · Exact JSON</summary><pre>{&quot;total&quot;:81,&quot;largest&quot;:34}</pre></details>
+<details><summary>tool · Osaka call</summary><pre>get_temp{&quot;city&quot;:&quot;Osaka&quot;}</pre></details>
+<details><summary>alias · Pattern found</summary><pre>KAGEROU</pre></details>
+<details><summary>lookup8192_0 · Exact</summary><pre>RAVEN731</pre></details>
+<details><summary>lookup8192_1 · Exact</summary><pre>RAVEN731</pre></details>
+<details><summary>lookup32768_0 · Exact</summary><pre>RAVEN731</pre></details>
+<details><summary>lookup32768_1 · Exact</summary><pre>RAVEN731</pre></details>
+<details><summary>pair0 · Returned</summary><pre>apple, amber, atlas, autumn, avocado, alley, anchor, armor, aroma, avenue, acorn, anthem, aisle, anvil, apricot, alchemy, avalanche, attic, aurora, abacus, albatross, alfalfa, amulet, asylum, abyss, apex, arson, ascent, apostle, airplane</pre></details>
+<details><summary>pair1 · Empty</summary><pre></pre></details>
+<details><summary>history · Pattern found</summary><pre>LARCH-409</pre></details>
+<details><summary>debug · Pattern found</summary><pre>Bug: `items=[]` is evaluated once when the function is defined, so the same list is reused across calls.
+
+Correct code:
+
+```python
+def add(x, items=None):
+    if items is None:
+        items = []
+    items.append(x)
+    return items
+```
+
+Two separate calls:
+
+```python
+a = add(1)
+b = add(2)
+print(a)  # [1]
+print(b)  # [2]
+```
+
+With the buggy version, both calls would return `[1, 2]` because they share the same default list.</pre></details>
+<details><summary>logic · Exact JSON</summary><pre>{&quot;full_boxes&quot;:30,&quot;leftover&quot;:10}</pre></details>
+<details><summary>sustained · Inspect response</summary><pre></pre></details>
+<details><summary>longcode · Parses, 12 tests found</summary><pre>import unittest
+from collections import OrderedDict
+
+
+class LRUCache:
+    def __init__(self, capacity):
+        if isinstance(capacity, bool) or not isinstance(capacity, int) or capacity &lt; 1:
+            raise ValueError(&quot;capacity must be a positive integer&quot;)
+        self.capacity = capacity
+        self._cache = OrderedDict()
+
+    def get(self, key):
+        if key not in self._cache:
+            return None
+        self._cache.move_to_end(key)
+        return self._cache[key]
+
+    def put(self, key, value):
+        if key in self._cache:
+            self._cache[key] = value
+            self._cache.move_to_end(key)
+            return
+        if len(self._cache) &gt;= self.capacity:
+            self._cache.popitem(last=False)
+        self._cache[key] = value
+
+    def clear(self):
+        self._cache.clear()
+
+    def __len__(self):
+        return len(self._cache)
+
+
+class TestLRUCache(unittest.TestCase):
+    def test_capacity_zero_raises(self):
+        with self.assertRaises(ValueError):
+            LRUCache(0)
+
+    def test_capacity_negative_raises(self):
+        with self.assertRaises(ValueError):
+            LRUCache(-3)
+
+    def test_capacity_non_integer_raises(self):
+        with self.assertRaises(ValueError):
+            LRUCache(2.5)
+
+    def test_capacity_bool_raises(self):
+        with self.assertRaises(ValueError):
+            LRUCache(True)
+
+    def test_get_miss_returns_none(self):
+        cache = LRUCache(2)
+        self.assertIsNone(cache.get(&quot;missing&quot;))
+
+    def test_put_and_get_hit(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        self.assertEqual(cache.get(&quot;a&quot;), 1)
+
+    def test_put_existing_updates_value(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        cache.put(&quot;a&quot;, 2)
+        self.assertEqual(cache.get(&quot;a&quot;), 2)
+        self.assertEqual(len(cache), 1)
+
+    def test_evicts_least_recently_used(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        cache.put(&quot;b&quot;, 2)
+        cache.put(&quot;c&quot;, 3)
+        self.assertIsNone(cache.get(&quot;a&quot;))
+        self.assertEqual(cache.get(&quot;b&quot;), 2)
+        self.assertEqual(cache.get(&quot;c&quot;), 3)
+
+    def test_get_refreshes_recency(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        cache.put(&quot;b&quot;, 2)
+        self.assertEqual(cache.get(&quot;a&quot;), 1)
+        cache.put(&quot;c&quot;, 3)
+        self.assertEqual(cache.get(&quot;a&quot;), 1)
+        self.assertIsNone(cache.get(&quot;b&quot;))
+
+    def test_put_existing_refreshes_recency(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        cache.put(&quot;b&quot;, 2)
+        cache.put(&quot;a&quot;, 10)
+        cache.put(&quot;c&quot;, 3)
+        self.assertEqual(cache.get(&quot;a&quot;), 10)
+        self.assertIsNone(cache.get(&quot;b&quot;))
+
+    def test_clear_empties_cache(self):
+        cache = LRUCache(2)
+        cache.put(&quot;a&quot;, 1)
+        cache.put(&quot;b&quot;, 2)
+        cache.clear()
+        self.assertEqual(len(cache), 0)
+        self.assertIsNone(cache.get(&quot;a&quot;))
+
+    def test_put_after_clear_works(self):
+        cache = LRUCache(1)
+        cache.put(&quot;a&quot;, 1)
+        cache.clear()
+        cache.put(&quot;b&quot;, 2)
+        self.assertEqual(cache.get(&quot;b&quot;), 2)
+        self.assertIsNone(cache.get(&quot;a&quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</pre></details>
+<details><summary>archive0 · Exact JSON</summary><pre>{&quot;00072&quot;:825,&quot;02301&quot;:319,&quot;04550&quot;:873}</pre></details>
+<details><summary>archive1 · Exact JSON</summary><pre>{&quot;00072&quot;:825,&quot;02301&quot;:319,&quot;04550&quot;:873}</pre></details>
+</html>

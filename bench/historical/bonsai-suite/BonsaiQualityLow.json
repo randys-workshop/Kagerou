@@ -1,0 +1,460 @@
+[
+  {
+    "case": "arithmetic1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 91,
+    "output": 126,
+    "cached": 0,
+    "wall": 4.7927,
+    "ttft": 4.3542,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 30,\n  \"leftover\": 10\n}",
+    "decode": 34.377,
+    "prefill": 81.803,
+    "draft": 196.0,
+    "accepted": 97.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 17 crates of 24 apples each. Remove 38 spoiled apples. Repack in boxes of 12. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 10
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic2",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 89,
+    "output": 125,
+    "cached": 0,
+    "wall": 4.573,
+    "ttft": 4.1736,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 11,\n  \"leftover\": 4\n}",
+    "decode": 38.412,
+    "prefill": 68.25,
+    "draft": 175.0,
+    "accepted": 99.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 8 crates of 15 apples each. Remove 6 spoiled apples. Repack in boxes of 10. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 11,
+      "leftover": 4
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic3",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 89,
+    "output": 115,
+    "cached": 0,
+    "wall": 4.3831,
+    "ttft": 3.9645,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 30,\n  \"leftover\": 0\n}",
+    "decode": 36.107,
+    "prefill": 75.238,
+    "draft": 168.0,
+    "accepted": 90.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 13 crates of 19 apples each. Remove 7 spoiled apples. Repack in boxes of 8. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 30,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic4",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 90,
+    "output": 128,
+    "cached": 0,
+    "wall": 4.497,
+    "ttft": 4.0831,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 60,\n  \"leftover\": 0\n}",
+    "decode": 39.236,
+    "prefill": 73.75,
+    "draft": 174.0,
+    "accepted": 102.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 27 crates of 16 apples each. Remove 12 spoiled apples. Repack in boxes of 7. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 60,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic5",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 90,
+    "output": 125,
+    "cached": 0,
+    "wall": 4.9339,
+    "ttft": 4.5192,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 22,\n  \"leftover\": 3\n}",
+    "decode": 33.794,
+    "prefill": 73.804,
+    "draft": 196.0,
+    "accepted": 96.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 9 crates of 42 apples each. Remove 23 spoiled apples. Repack in boxes of 16. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 22,
+      "leftover": 3
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "arithmetic6",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 89,
+    "output": 127,
+    "cached": 0,
+    "wall": 4.0055,
+    "ttft": 3.5933,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\n  \"full_boxes\": 24,\n  \"leftover\": 0\n}",
+    "decode": 46.138,
+    "prefill": 71.924,
+    "draft": 147.0,
+    "accepted": 105.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "arithmetic",
+    "question": "We have 12 crates of 12 apples each. Remove 0 spoiled apples. Repack in boxes of 6. Give full_boxes and leftover.",
+    "expected": {
+      "full_boxes": 24,
+      "leftover": 0
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace7",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 80,
+    "output": 330,
+    "cached": 0,
+    "wall": 12.5968,
+    "ttft": 12.4547,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 35}",
+    "decode": 28.406,
+    "prefill": 84.606,
+    "draft": 588.0,
+    "accepted": 245.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(i*i for i in range(6) if i%2)",
+    "expected": {
+      "result": 35
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace8",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 80,
+    "output": 199,
+    "cached": 0,
+    "wall": 6.3975,
+    "ttft": 6.2557,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 3}",
+    "decode": 36.647,
+    "prefill": 84.378,
+    "draft": 280.0,
+    "accepted": 158.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len(set([1,2,2,4,4,4]))",
+    "expected": {
+      "result": 3
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace9",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 82,
+    "output": 632,
+    "cached": 0,
+    "wall": 23.8782,
+    "ttft": 23.7391,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 14}",
+    "decode": 27.739,
+    "prefill": 78.81,
+    "draft": 1152.0,
+    "accepted": 465.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum([3,5,7,9,11][1::2])",
+    "expected": {
+      "result": 14
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace10",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 75,
+    "output": 305,
+    "cached": 0,
+    "wall": 12.4832,
+    "ttft": 12.3461,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 21}",
+    "decode": 26.469,
+    "prefill": 80.625,
+    "draft": 594.0,
+    "accepted": 219.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: sum(range(10,1,-3))",
+    "expected": {
+      "result": 21
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace11",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 74,
+    "output": 482,
+    "cached": 0,
+    "wall": 18.041,
+    "ttft": 18.0405,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": 4}",
+    "decode": 28.271,
+    "prefill": 80.189,
+    "draft": 872.0,
+    "accepted": 356.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: len('kagerou'[::-2])",
+    "expected": {
+      "result": 4
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "trace12",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 78,
+    "output": 294,
+    "cached": 0,
+    "wall": 10.1052,
+    "ttft": 9.971,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"result\": -2}",
+    "decode": 32.22,
+    "prefill": 81.639,
+    "draft": 469.0,
+    "accepted": 226.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "trace",
+    "question": "Evaluate this Python expression and return key result: (-7 // 3) + (7 % 3)",
+    "expected": {
+      "result": -2
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records13",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 357,
+    "output": 150,
+    "cached": 0,
+    "wall": 7.5793,
+    "ttft": 7.2819,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":102,\"second\":16}",
+    "decode": 37.807,
+    "prefill": 99.288,
+    "draft": 210.0,
+    "accepted": 119.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P06 and qty of P07 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":0,\"available\":true},{\"part\":\"P01\",\"qty\":17,\"available\":false},{\"part\":\"P02\",\"qty\":34,\"available\":true},{\"part\":\"P03\",\"qty\":51,\"available\":true},{\"part\":\"P04\",\"qty\":68,\"available\":false},{\"part\":\"P05\",\"qty\":85,\"available\":true},{\"part\":\"P06\",\"qty\":102,\"available\":true},{\"part\":\"P07\",\"qty\":16,\"available\":false},{\"part\":\"P08\",\"qty\":33,\"available\":true},{\"part\":\"P09\",\"qty\":50,\"available\":true},{\"part\":\"P10\",\"qty\":67,\"available\":false},{\"part\":\"P11\",\"qty\":84,\"available\":true},{\"part\":\"P12\",\"qty\":101,\"available\":true},{\"part\":\"P13\",\"qty\":15,\"available\":false},{\"part\":\"P14\",\"qty\":32,\"available\":true},{\"part\":\"P15\",\"qty\":49,\"available\":true},{\"part\":\"P16\",\"qty\":66,\"available\":false},{\"part\":\"P17\",\"qty\":83,\"available\":true}]",
+    "expected": {
+      "first": 102,
+      "second": 16
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records14",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 353,
+    "output": 138,
+    "cached": 0,
+    "wall": 7.1894,
+    "ttft": 6.8989,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":40,\"second\":57}",
+    "decode": 40.458,
+    "prefill": 93.822,
+    "draft": 189.0,
+    "accepted": 110.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P08 and qty of P09 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":7,\"available\":true},{\"part\":\"P01\",\"qty\":24,\"available\":false},{\"part\":\"P02\",\"qty\":41,\"available\":true},{\"part\":\"P03\",\"qty\":58,\"available\":true},{\"part\":\"P04\",\"qty\":75,\"available\":false},{\"part\":\"P05\",\"qty\":92,\"available\":true},{\"part\":\"P06\",\"qty\":6,\"available\":true},{\"part\":\"P07\",\"qty\":23,\"available\":false},{\"part\":\"P08\",\"qty\":40,\"available\":true},{\"part\":\"P09\",\"qty\":57,\"available\":true},{\"part\":\"P10\",\"qty\":74,\"available\":false},{\"part\":\"P11\",\"qty\":91,\"available\":true},{\"part\":\"P12\",\"qty\":5,\"available\":true},{\"part\":\"P13\",\"qty\":22,\"available\":false},{\"part\":\"P14\",\"qty\":39,\"available\":true},{\"part\":\"P15\",\"qty\":56,\"available\":true},{\"part\":\"P16\",\"qty\":73,\"available\":false},{\"part\":\"P17\",\"qty\":90,\"available\":true}]",
+    "expected": {
+      "first": 40,
+      "second": 57
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records15",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 356,
+    "output": 147,
+    "cached": 0,
+    "wall": 7.2688,
+    "ttft": 7.1289,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":81,\"second\":98}",
+    "decode": 43.306,
+    "prefill": 92.249,
+    "draft": 189.0,
+    "accepted": 119.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P10 and qty of P11 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":14,\"available\":true},{\"part\":\"P01\",\"qty\":31,\"available\":false},{\"part\":\"P02\",\"qty\":48,\"available\":true},{\"part\":\"P03\",\"qty\":65,\"available\":true},{\"part\":\"P04\",\"qty\":82,\"available\":false},{\"part\":\"P05\",\"qty\":99,\"available\":true},{\"part\":\"P06\",\"qty\":13,\"available\":true},{\"part\":\"P07\",\"qty\":30,\"available\":false},{\"part\":\"P08\",\"qty\":47,\"available\":true},{\"part\":\"P09\",\"qty\":64,\"available\":true},{\"part\":\"P10\",\"qty\":81,\"available\":false},{\"part\":\"P11\",\"qty\":98,\"available\":true},{\"part\":\"P12\",\"qty\":12,\"available\":true},{\"part\":\"P13\",\"qty\":29,\"available\":false},{\"part\":\"P14\",\"qty\":46,\"available\":true},{\"part\":\"P15\",\"qty\":63,\"available\":true},{\"part\":\"P16\",\"qty\":80,\"available\":false},{\"part\":\"P17\",\"qty\":97,\"available\":true}]",
+    "expected": {
+      "first": 81,
+      "second": 98
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  },
+  {
+    "case": "records16",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 353,
+    "output": 147,
+    "cached": 0,
+    "wall": 7.0665,
+    "ttft": 6.9338,
+    "finish": "stop",
+    "check": null,
+    "answer": "{\"first\":19,\"second\":36}",
+    "decode": 45.802,
+    "prefill": 92.244,
+    "draft": 182.0,
+    "accepted": 120.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ],
+    "group": "records",
+    "question": "From these records, find qty of P12 and qty of P13 regardless of availability. Use keys first and second in that order. [{\"part\":\"P00\",\"qty\":21,\"available\":true},{\"part\":\"P01\",\"qty\":38,\"available\":false},{\"part\":\"P02\",\"qty\":55,\"available\":true},{\"part\":\"P03\",\"qty\":72,\"available\":true},{\"part\":\"P04\",\"qty\":89,\"available\":false},{\"part\":\"P05\",\"qty\":3,\"available\":true},{\"part\":\"P06\",\"qty\":20,\"available\":true},{\"part\":\"P07\",\"qty\":37,\"available\":false},{\"part\":\"P08\",\"qty\":54,\"available\":true},{\"part\":\"P09\",\"qty\":71,\"available\":true},{\"part\":\"P10\",\"qty\":88,\"available\":false},{\"part\":\"P11\",\"qty\":2,\"available\":true},{\"part\":\"P12\",\"qty\":19,\"available\":true},{\"part\":\"P13\",\"qty\":36,\"available\":false},{\"part\":\"P14\",\"qty\":53,\"available\":true},{\"part\":\"P15\",\"qty\":70,\"available\":true},{\"part\":\"P16\",\"qty\":87,\"available\":false},{\"part\":\"P17\",\"qty\":1,\"available\":true}]",
+    "expected": {
+      "first": 19,
+      "second": 36
+    },
+    "effort": "low",
+    "strict": true,
+    "correct": true
+  }
+]

@@ -1,0 +1,406 @@
+[
+  {
+    "case": "warmup",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 19,
+    "output": 2,
+    "cached": 0,
+    "wall": 0.3818,
+    "ttft": 0.2642,
+    "finish": "stop",
+    "check": true,
+    "answer": "ready",
+    "decode": 17.072,
+    "prefill": 73.379,
+    "draft": 7.0,
+    "accepted": 0.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 3.0799,
+    "ttft": 0.3501,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 70.591,
+    "prefill": 86.778,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 44,
+    "output": 384,
+    "cached": 0,
+    "wall": 7.3375,
+    "ttft": 0.527,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals [start, end].\n        \n    Returns:\n        A list of merged non-overlapping intervals.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping, add current interval to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Five assert examples\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 4), (0, 4)]) == [(0, 4)]\nassert merge_intervals([(1, 4), (0, 0)]) == [(0, 0), (",
+    "decode": 56.528,
+    "prefill": 84.452,
+    "draft": 409.0,
+    "accepted": 324.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 10.7332,
+    "ttft": 0.4526,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes optimize read performance by organizing data for faster retrieval, but this comes at the cost of increased write overhead. Every time data is inserted, updated, or deleted, the database engine must maintain the index structure to ensure it remains consistent with the underlying table. This synchronization requirement introduces additional computational and I/O costs.\n\n**Example 1: Insertions**\nWhen inserting a new row into a table with a B-tree index, the database must not only write the new record to the data pages but also insert the corresponding key into the index tree. If the index is not balanced, this may trigger page splits, requiring the engine to allocate new pages and redistribute data. This extra work significantly slows down bulk insert operations compared to a table without an index.\n\n**Example 2: Updates**\nUpdating a column that is part of an index requires two operations: modifying the data row and updating the index entry. If the update changes the indexed value, the old index entry must be deleted and a new one inserted at a different location in the tree. This dual-write process increases latency and can lead to fragmentation, further degrading performance over time.\n\n**Tradeoff Analysis**\nThe tradeoff is between read speed and write speed. Indexes are highly beneficial for read",
+    "decode": 24.959,
+    "prefill": 85.065,
+    "draft": 623.0,
+    "accepted": 165.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 41,
+    "output": 22,
+    "cached": 0,
+    "wall": 0.8645,
+    "ttft": 0.5238,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"total\": 81,\n  \"largest\": 34\n}",
+    "decode": 65.085,
+    "prefill": 79.029,
+    "draft": 21.0,
+    "accepted": 18.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 3.1165,
+    "ttft": 0.3504,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 69.62,
+    "prefill": 86.8,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 44,
+    "output": 384,
+    "cached": 32,
+    "wall": 7.2489,
+    "ttft": 0.1839,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals [start, end].\n        \n    Returns:\n        A list of merged non-overlapping intervals.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping, add current interval to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Five assert examples\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 4), (0, 4)]) == [(0, 4)]\nassert merge_intervals([(1, 4), (0, 0)]) == [(0, 0), (",
+    "decode": 54.486,
+    "prefill": 67.264,
+    "draft": 412.0,
+    "accepted": 324.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 11.0105,
+    "ttft": 0.4515,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes optimize read performance by organizing data for faster retrieval, but this comes at the cost of increased write overhead. Every time data is inserted, updated, or deleted, the database engine must maintain the index structure to ensure it remains consistent with the underlying table. This synchronization requirement introduces additional computational and I/O costs.\n\n**Example 1: Insertions**\nWhen inserting a new row into a table with a B-tree index, the database must not only write the new record to the data pages but also insert the corresponding key into the index tree. If the index is not balanced, this may trigger page splits, requiring the engine to allocate new pages and redistribute data. This extra work significantly slows down bulk insert operations compared to a table without an index.\n\n**Example 2: Updates**\nUpdating a column that is part of an index requires two operations: modifying the data row and updating the index entry. If the update changes the indexed value, the old index entry must be deleted and a new one inserted at a different location in the tree. This dual-write process increases latency and can lead to fragmentation, further degrading performance over time.\n\n**Tradeoff Analysis**\nThe tradeoff is between read speed and write speed. Indexes are highly beneficial for read",
+    "decode": 24.289,
+    "prefill": 85.079,
+    "draft": 623.0,
+    "accepted": 165.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 41,
+    "output": 22,
+    "cached": 32,
+    "wall": 0.5317,
+    "ttft": 0.1838,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"total\": 81,\n  \"largest\": 34\n}",
+    "decode": 63.508,
+    "prefill": 50.121,
+    "draft": 21.0,
+    "accepted": 18.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence2",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 30,
+    "output": 192,
+    "cached": 0,
+    "wall": 3.1646,
+    "ttft": 0.3511,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 68.388,
+    "prefill": 86.572,
+    "draft": 168.0,
+    "accepted": 168.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code2",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 44,
+    "output": 384,
+    "cached": 32,
+    "wall": 7.5812,
+    "ttft": 0.1839,
+    "finish": "length",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"\n    Merge overlapping integer intervals.\n    \n    Args:\n        intervals: A list of tuples representing intervals [start, end].\n        \n    Returns:\n        A list of merged non-overlapping intervals.\n    \"\"\"\n    if not intervals:\n        return []\n    \n    # Sort intervals by start time\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    \n    merged: List[Tuple[int, int]] = []\n    current_start, current_end = sorted_intervals[0]\n    \n    for start, end in sorted_intervals[1:]:\n        if start <= current_end:\n            # Overlapping intervals, merge them\n            current_end = max(current_end, end)\n        else:\n            # Non-overlapping, add current interval to merged list\n            merged.append((current_start, current_end))\n            current_start, current_end = start, end\n    \n    # Add the last interval\n    merged.append((current_start, current_end))\n    \n    return merged\n\n\n# Five assert examples\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 4), (0, 4)]) == [(0, 4)]\nassert merge_intervals([(1, 4), (0, 0)]) == [(0, 0), (",
+    "decode": 52.013,
+    "prefill": 66.954,
+    "draft": 413.0,
+    "accepted": 324.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose2",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 38,
+    "output": 256,
+    "cached": 0,
+    "wall": 12.2128,
+    "ttft": 0.4857,
+    "finish": "length",
+    "check": true,
+    "answer": "Database indexes optimize read performance by organizing data for faster retrieval, but this comes at the cost of increased write overhead. Every time data is inserted, updated, or deleted, the database engine must maintain the index structure to ensure it remains consistent with the underlying table. This synchronization requirement introduces additional computational and I/O costs.\n\n**Example 1: Insertions**\nWhen inserting a new row into a table with a B-tree index, the database must not only write the new record to the data pages but also insert the corresponding key into the index tree. If the index is not balanced, this may trigger page splits, requiring the engine to allocate new pages and redistribute data. This extra work significantly slows down bulk insert operations compared to a table without an index.\n\n**Example 2: Updates**\nUpdating a column that is part of an index requires two operations: modifying the data row and updating the index entry. If the update changes the indexed value, the old index entry must be deleted and a new one inserted at a different location in the tree. This dual-write process increases latency and can lead to fragmentation, further degrading performance over time.\n\n**Tradeoff Analysis**\nThe tradeoff is between read speed and write speed. Indexes are highly beneficial for read",
+    "decode": 21.879,
+    "prefill": 79.157,
+    "draft": 623.0,
+    "accepted": 165.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json2",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 41,
+    "output": 22,
+    "cached": 32,
+    "wall": 0.5703,
+    "ttft": 0.1932,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"total\": 81,\n  \"largest\": 34\n}",
+    "decode": 58.578,
+    "prefill": 47.909,
+    "draft": 21.0,
+    "accepted": 18.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "tool",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 277,
+    "output": 27,
+    "cached": 0,
+    "wall": 3.0056,
+    "ttft": 2.6585,
+    "finish": "tool_calls",
+    "check": true,
+    "answer": "get_temp{\"city\":\"Osaka\"}",
+    "decode": 58.56,
+    "prefill": 109.428,
+    "draft": 28.0,
+    "accepted": 22.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "alias",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 18,
+    "output": 4,
+    "cached": 0,
+    "wall": 0.3697,
+    "ttft": 0.2523,
+    "finish": "stop",
+    "check": true,
+    "answer": "KAGEROU",
+    "decode": 34.852,
+    "prefill": 72.868,
+    "draft": 7.0,
+    "accepted": 2.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 0,
+    "wall": 73.537,
+    "ttft": 73.2837,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 23.752,
+    "prefill": 112.418,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 8233,
+    "output": 6,
+    "cached": 8224,
+    "wall": 0.4809,
+    "ttft": 0.2356,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 24.549,
+    "prefill": 38.998,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 4096,
+    "wall": 289.5217,
+    "ttft": 289.2101,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 19.31,
+    "prefill": 99.316,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 32809,
+    "output": 6,
+    "cached": 32800,
+    "wall": 0.5879,
+    "ttft": 0.287,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 19.994,
+    "prefill": 32.041,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "pair0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 26,
+    "output": 20,
+    "cached": 0,
+    "wall": 2.0416,
+    "ttft": 0.3662,
+    "finish": "stop",
+    "check": null,
+    "answer": "apple, ant, arm, art, ash, atom, aunt, axis, azure, amber"
+  },
+  {
+    "case": "pair1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 26,
+    "output": 128,
+    "cached": 0,
+    "wall": 4.9262,
+    "ttft": 0.9804,
+    "finish": "length",
+    "check": null,
+    "answer": "banana, bridge, blue, book, bird, ball, boat, bread, button, butterfly, beach, bike, box, bed, belt, bottle, bus, bag, bench, bell, bird, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze, breeze,"
+  }
+]

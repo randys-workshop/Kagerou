@@ -1,0 +1,406 @@
+[
+  {
+    "case": "warmup",
+    "model": "local/qwen4-fable-5",
+    "prompt": 30,
+    "output": 2,
+    "cached": 0,
+    "wall": 0.2294,
+    "ttft": 0.1749,
+    "finish": "stop",
+    "check": true,
+    "answer": "ready",
+    "decode": 38.02,
+    "prefill": 188.371,
+    "draft": 7.0,
+    "accepted": 0.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 41,
+    "output": 192,
+    "cached": 0,
+    "wall": 1.4042,
+    "ttft": 0.1638,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 156.455,
+    "prefill": 273.238,
+    "draft": 169.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 55,
+    "output": 314,
+    "cached": 0,
+    "wall": 3.0108,
+    "ttft": 0.1783,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"Merge overlapping intervals and return a sorted list of merged intervals.\"\"\"\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged: List[Tuple[int, int]] = [sorted_intervals[0]]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 10), (2, 3)]) == [(1, 10)]\nassert merge_intervals([(5, 6), (1, 2), (3, 4)]) == [(1, 2), (3, 4), (5, 6)]\n```",
+    "decode": 111.313,
+    "prefill": 329.04,
+    "draft": 393.0,
+    "accepted": 261.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 49,
+    "output": 256,
+    "cached": 0,
+    "wall": 4.4299,
+    "ttft": 0.1742,
+    "finish": "length",
+    "check": true,
+    "answer": "## Why Indexes Slow Down Writes\n\nEvery write operation\u2014INSERT, UPDATE, or DELETE\u2014must modify not only the table itself but also every index that covers the affected columns. Each index is a separate data structure (typically a B-tree) that must be traversed, updated, and potentially rebalanced. This adds I/O and CPU overhead to every write.\n\n**Example 1: INSERT with multiple indexes.** Suppose you have a `users` table with indexes on `email` and `username`. A single INSERT triggers two separate B-tree insertions, each requiring page splits or node rotations if the tree is deep. Without indexes, the row is simply appended.\n\n**Example 2: UPDATE on an indexed column.** Changing a user's `email` requires deleting the old entry from the email index and inserting a new one. This is effectively two write operations instead of one, plus potential page fragmentation.\n\n**Tradeoff Analysis:**\n\n| Aspect | Without Indexes | With Indexes |\n|--------|----------------|--------------|\n| Writes | Fast (append only) | Slower (tree maintenance) |\n| Reads | Slow (full scans) | Fast (direct lookups) |\n| Storage | Minimal | Additional space per index |",
+    "decode": 60.396,
+    "prefill": 297.974,
+    "draft": 564.0,
+    "accepted": 172.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 52,
+    "output": 21,
+    "cached": 0,
+    "wall": 0.3331,
+    "ttft": 0.1751,
+    "finish": "stop",
+    "check": true,
+    "answer": "```json\n{\"total\": 81, \"largest\": 34}\n```",
+    "decode": 135.078,
+    "prefill": 315.32,
+    "draft": 21.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 41,
+    "output": 192,
+    "cached": 32,
+    "wall": 1.371,
+    "ttft": 0.057,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 146.78,
+    "prefill": 172.964,
+    "draft": 170.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 55,
+    "output": 320,
+    "cached": 32,
+    "wall": 2.7253,
+    "ttft": 0.0876,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"Merge overlapping intervals and return a sorted list of merged intervals.\"\"\"\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged: List[Tuple[int, int]] = [sorted_intervals[0]]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 10), (2, 3), (4, 5)]) == [(1, 10)]\nassert merge_intervals([(5, 6), (1, 2), (3, 4)]) == [(1, 2), (3, 4), (5, 6)]\n```",
+    "decode": 121.836,
+    "prefill": 282.127,
+    "draft": 373.0,
+    "accepted": 269.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 49,
+    "output": 256,
+    "cached": 32,
+    "wall": 4.3422,
+    "ttft": 0.0883,
+    "finish": "length",
+    "check": true,
+    "answer": "## Why Indexes Slow Down Writes\n\nEvery write operation\u2014INSERT, UPDATE, or DELETE\u2014must update not only the table itself but also every index that covers the affected columns. Each index is typically a B-tree (or similar structure) that must be traversed, and potentially split or rebalanced, to incorporate the new entry. This adds I/O and CPU overhead proportional to the number of indexes on the table.\n\n**Example 1: INSERT with multiple indexes.** A `users` table with indexes on `email` and `username` requires two separate B-tree insertions per row. Each insertion may trigger page splits if the tree nodes are full, multiplying the cost of a single INSERT.\n\n**Example 2: DELETE with a composite index.** Removing a row from a table with a composite index on `(last_name, first_name)` forces the database to locate and remove the entry from that index structure, which involves a tree search and potential node merging\u2014work that wouldn't exist without the index.\n\n**Tradeoff analysis:**\n\n| | Reads | Writes |\n|---|---|---|\n| **With index** | Fast lookups (O(log n)) | Slower (extra tree maintenance) |\n| **Without index**",
+    "decode": 60.457,
+    "prefill": 222.088,
+    "draft": 545.0,
+    "accepted": 170.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 52,
+    "output": 21,
+    "cached": 32,
+    "wall": 0.2378,
+    "ttft": 0.085,
+    "finish": "stop",
+    "check": true,
+    "answer": "```json\n{\"total\": 81, \"largest\": 34}\n```",
+    "decode": 138.505,
+    "prefill": 253.607,
+    "draft": 21.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sequence2",
+    "model": "local/qwen4-fable-5",
+    "prompt": 41,
+    "output": 192,
+    "cached": 32,
+    "wall": 1.2909,
+    "ttft": 0.0645,
+    "finish": "length",
+    "check": true,
+    "answer": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n",
+    "decode": 157.02,
+    "prefill": 170.102,
+    "draft": 170.0,
+    "accepted": 167.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "code2",
+    "model": "local/qwen4-fable-5",
+    "prompt": 55,
+    "output": 320,
+    "cached": 32,
+    "wall": 2.6896,
+    "ttft": 0.0869,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nfrom typing import List, Tuple\n\n\ndef merge_intervals(intervals: List[Tuple[int, int]]) -> List[Tuple[int, int]]:\n    \"\"\"Merge overlapping intervals and return a sorted list of merged intervals.\"\"\"\n    if not intervals:\n        return []\n\n    sorted_intervals = sorted(intervals, key=lambda x: x[0])\n    merged: List[Tuple[int, int]] = [sorted_intervals[0]]\n\n    for start, end in sorted_intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1] = (merged[-1][0], max(merged[-1][1], end))\n        else:\n            merged.append((start, end))\n\n    return merged\n\n\n# Test cases\nassert merge_intervals([]) == []\nassert merge_intervals([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]\nassert merge_intervals([(1, 4), (4, 5)]) == [(1, 5)]\nassert merge_intervals([(1, 10), (2, 3), (4, 5)]) == [(1, 10)]\nassert merge_intervals([(5, 6), (1, 2), (3, 4)]) == [(1, 2), (3, 4), (5, 6)]\n```",
+    "decode": 123.496,
+    "prefill": 280.198,
+    "draft": 372.0,
+    "accepted": 270.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "prose2",
+    "model": "local/qwen4-fable-5",
+    "prompt": 49,
+    "output": 256,
+    "cached": 32,
+    "wall": 4.37,
+    "ttft": 0.0809,
+    "finish": "length",
+    "check": true,
+    "answer": "## Why Indexes Slow Down Writes\n\nEvery write operation\u2014INSERT, UPDATE, or DELETE\u2014must update not only the table itself but also every index that covers the affected columns. Each index is typically a B-tree (or similar structure) that must be traversed, and potentially split or rebalanced, to incorporate the new entry. This adds I/O and CPU overhead proportional to the number of indexes on the table.\n\n**Example 1: INSERT into a large table.** Without an index, inserting a row is a simple append to the heap. With three indexes, the database must locate the correct leaf node in each B-tree, insert the key, and possibly split nodes\u2014turning one write into four separate operations.\n\n**Example 2: UPDATE on an indexed column.** Changing a value in an indexed column requires deleting the old index entry and inserting a new one, in addition to modifying the table row. This doubles the work for that column and can cause page fragmentation over time.\n\n**Tradeoff Analysis:**\n\n| | Reads | Writes |\n|---|---|---|\n| **With indexes** | Fast lookups (O(log n)) | Slower due to index maintenance |\n| **Without indexes** | Full table scans (",
+    "decode": 59.93,
+    "prefill": 221.923,
+    "draft": 554.0,
+    "accepted": 169.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "json2",
+    "model": "local/qwen4-fable-5",
+    "prompt": 52,
+    "output": 21,
+    "cached": 32,
+    "wall": 0.2337,
+    "ttft": 0.0827,
+    "finish": "stop",
+    "check": true,
+    "answer": "```json\n{\"total\": 81, \"largest\": 34}\n```",
+    "decode": 140.248,
+    "prefill": 253.643,
+    "draft": 21.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "tool",
+    "model": "local/qwen4-fable-5",
+    "prompt": 174,
+    "output": 27,
+    "cached": 0,
+    "wall": 0.7126,
+    "ttft": 0.4545,
+    "finish": "tool_calls",
+    "check": true,
+    "answer": "get_temp{\"city\":\"Osaka\"}",
+    "decode": 75.187,
+    "prefill": 528.186,
+    "draft": 49.0,
+    "accepted": 19.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "alias",
+    "model": "local/qwen4-fable-5",
+    "prompt": 29,
+    "output": 5,
+    "cached": 0,
+    "wall": 0.1502,
+    "ttft": 0.101,
+    "finish": "stop",
+    "check": true,
+    "answer": "KAGEROU.",
+    "decode": 102.962,
+    "prefill": 302.518,
+    "draft": 7.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 8244,
+    "output": 6,
+    "cached": 0,
+    "wall": 12.097,
+    "ttft": 11.99,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 56.554,
+    "prefill": 689.999,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup8192_1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 8244,
+    "output": 6,
+    "cached": 8224,
+    "wall": 0.2115,
+    "ttft": 0.107,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 57.92,
+    "prefill": 212.047,
+    "draft": 14.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 32820,
+    "output": 6,
+    "cached": 4096,
+    "wall": 46.041,
+    "ttft": 45.9329,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 56.222,
+    "prefill": 626.556,
+    "draft": 13.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "lookup32768_1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 32820,
+    "output": 6,
+    "cached": 32800,
+    "wall": 0.2173,
+    "ttft": 0.1102,
+    "finish": "stop",
+    "check": true,
+    "answer": "RAVEN731",
+    "decode": 56.526,
+    "prefill": 199.55,
+    "draft": 12.0,
+    "accepted": 3.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "pair0",
+    "model": "local/qwen4-fable-5",
+    "prompt": 37,
+    "output": 60,
+    "cached": 0,
+    "wall": 1.7198,
+    "ttft": 0.2763,
+    "finish": "stop",
+    "check": null,
+    "answer": "Apple, ancient, arrive, amazing, autumn, angle, above, absorb, adapt, admire, adventure, afraid, agency, agree, almost, animal, answer, appear, arch, argue, around, arrange, artist, aspect, attack, attempt, awake, award, aware, axis"
+  },
+  {
+    "case": "pair1",
+    "model": "local/qwen4-fable-5",
+    "prompt": 37,
+    "output": 60,
+    "cached": 0,
+    "wall": 1.6659,
+    "ttft": 0.2758,
+    "finish": "stop",
+    "check": null,
+    "answer": "back, ball, band, bank, bath, bean, bear, beat, bell, belt, best, bird, blow, blue, board, boat, bone, book, boot, born, boss, both, bowl, brain, brave, bread, break, bring, broad, brown"
+  }
+]

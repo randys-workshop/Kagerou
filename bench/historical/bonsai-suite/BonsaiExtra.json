@@ -1,0 +1,142 @@
+[
+  {
+    "case": "history",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 54,
+    "output": 7,
+    "cached": 0,
+    "wall": 0.76,
+    "ttft": 0.6446,
+    "finish": "stop",
+    "check": true,
+    "answer": "LARCH-409",
+    "decode": 61.743,
+    "prefill": 84.474,
+    "draft": 7.0,
+    "accepted": 5.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "debug",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 49,
+    "output": 320,
+    "cached": 0,
+    "wall": 9.4574,
+    "ttft": 0.6371,
+    "finish": "length",
+    "check": true,
+    "answer": "# The Mutable Default Argument Bug\n\n## The Bug\n\nThe function `def add(x, items=[])` uses a **mutable default argument** (`[]`). In Python, default argument values are evaluated **only once** at function definition time, not at each call. This means the same list object is shared across all calls that don't explicitly pass `items`.\n\n```python\ndef add(x, items=[]):\n    items.append(x)\n    return items\n```\n\nWhen called twice:\n```python\nadd(1)  # items is the shared list \u2192 [1]\nadd(2)  # items is the SAME shared list \u2192 [1, 2]\n```\n\nThe second call sees the list already modified by the first call. This is a classic Python gotcha.\n\n## Correct Code\n\nUse `None` as the default and create a new list inside the function:\n\n```python\ndef add(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\n## Demonstrating Independence\n\n```python\n# Call 1\nresult1 = add(1)\nprint(result1)  # [1]\n\n# Call 2\nresult2 = add(2)\nprint(result2)  # [2]  \u2190 independent, not [1, 2]\n```\n\n**Output:**\n```\n[1]\n[2]\n```\n\nEach call gets its own fresh list, so the results are independent. The first",
+    "decode": 36.368,
+    "prefill": 77.494,
+    "draft": 489.0,
+    "accepted": 248.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "logic",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 57,
+    "output": 22,
+    "cached": 0,
+    "wall": 1.1274,
+    "ttft": 0.6451,
+    "finish": "stop",
+    "check": false,
+    "answer": "{\n  \"full_boxes\": 33,\n  \"leftover\": 6\n}",
+    "decode": 45.945,
+    "prefill": 89.078,
+    "draft": 28.0,
+    "accepted": 17.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "sustained",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 44,
+    "output": 1024,
+    "cached": 0,
+    "wall": 44.8741,
+    "ttft": 0.5586,
+    "finish": "length",
+    "check": true,
+    "answer": "1. Always back up your database before performing major schema changes, such as when you drop a column from the `users` table.\n2. Monitor disk usage regularly to prevent the database from filling up, for example, by checking the size of the `logs` directory weekly.\n3. Use indexed columns for frequent search operations, like adding an index to the `email` field in the `customers` table.\n4. Regularly vacuum your database to remove dead tuples, which is especially important after bulk updates to the `orders` table.\n5. Check the slow query log to identify performance bottlenecks, such as a long-running report query on the `sales` table.\n6. Ensure that your database user has the minimum necessary privileges, for instance, granting only `SELECT` rights to the analytics account.\n7. Test your backup restoration process periodically, such as restoring a snapshot of the `inventory` database to a staging environment.\n8. Keep your database software updated to the latest stable version, like upgrading PostgreSQL from 13 to 14 to fix security vulnerabilities.\n9. Monitor connection pool sizes to avoid exhaustion, for example, by setting a limit of 50 connections for the web application.\n10. Use transaction logs to recover from crashes, such as replaying the WAL files after an unexpected power outage.\n11. Compress large text fields if they are rarely accessed, like compressing the `description` column in the `products` table.\n12. Regularly review and update your database documentation, such as updating the schema diagram after adding new fields to the `events` table.\n13. Use `EXPLAIN ANALYZE` to understand query execution plans, for example, when debugging a slow join on the `transactions` table.\n14. Avoid using `SELECT *` in production queries, such as specifying only the `id` and `name` columns when fetching user data.\n15. Set appropriate timeout values for long-running transactions, like configuring a 30-minute timeout for the nightly batch job.\n16. Monitor memory usage to prevent out-of-memory errors, such as adjusting the `shared_buffers` parameter for the `analytics` database.\n17. Use read replicas for reporting workloads, for example, directing dashboard queries to a read-only replica of the main database.\n18. Regularly clean up temporary tables to free up space, such as dropping the `tmp_staging` table after each ETL run.\n19. Ensure that your database is running on a reliable power source, like connecting the server to an UPS for the `financial` database.\n20. Use `pg_stat_activity` to monitor active sessions, for example, identifying a stuck query on the `reports` table.\n21. Regularly update statistics for the query planner, such as running `ANALYZE` on the `logs` table after large inserts.\n22. Avoid using `LIKE` with leading wildcards in search queries, for example, using a full-text search index instead of `LIKE '%term%'`.\n23. Monitor network latency between application servers and the database, such as testing the connection to the `api` database from the web tier.\n24. Use `pg_stat_user_tables` to identify tables with high write activity, for example, checking the `clicks` table for frequent updates.\n25. Regularly rotate and archive old logs, such as moving the `access.log` file to a compressed archive after 30 days.\n26. Ensure that your database is configured for high availability, like setting up a standby server for the `core` database.\n27. Use `pg_stat_io` to monitor input/output performance, for example, checking the read/write rates for the `media` database.\n28. Avoid using `TRUNCATE` on tables that are frequently accessed, such as the `sessions` table, to prevent data loss.\n29. Regularly test your disaster recovery plan, like simulating a server failure for the `customer` database.\n30. Use `pg_stat_replication` to monitor replication lag, for example, checking the delay between the primary and standby servers.\n31. Monitor CPU usage to identify resource-intensive queries, such as a complex aggregation on the `metrics` table.\n32. Use `pg_stat_bgwriter` to monitor background writer activity, for example, checking the checkpoint frequency for the `large` database.\n33. Regularly update your database's `pg_hba.conf` file to reflect security changes, such as restricting access to the `admin` database.\n34. Avoid using `SELECT` statements in loops, for example, using a single `IN` clause instead of multiple queries for the `ids` list.\n35. Monitor disk I/O wait times to identify storage bottlenecks, such as checking",
+    "decode": 23.154,
+    "prefill": 80.042,
+    "draft": 2413.0,
+    "accepted": 678.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "longcode",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 48,
+    "output": 909,
+    "cached": 0,
+    "wall": 18.8499,
+    "ttft": 0.5515,
+    "finish": "stop",
+    "check": true,
+    "answer": "```python\nimport unittest\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(\"Capacity must be positive\")\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n\n    def clear(self) -> None:\n        self.cache.clear()\n\n\nclass TestLRUCache(unittest.TestCase):\n    def test_basic_get_and_put(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(3), 3)\n\n    def test_update_existing_key(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(1, 10)\n        self.assertEqual(cache.get(1), 10)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(2), 2)\n\n    def test_capacity_one(self):\n        cache = LRUCache(1)\n        cache.put(1, 1)\n        self.assertEqual(cache.get(1), 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n\n    def test_clear(self):\n        cache = LRUCache(3)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        cache.clear()\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(3), -1)\n\n    def test_invalid_capacity_zero(self):\n        with self.assertRaises(ValueError):\n            LRUCache(0)\n\n    def test_invalid_capacity_negative(self):\n        with self.assertRaises(ValueError):\n            LRUCache(-1)\n\n    def test_get_nonexistent_key(self):\n        cache = LRUCache(2)\n        self.assertEqual(cache.get(1), -1)\n\n    def test_lru_eviction_order(self):\n        cache = LRUCache(3)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        cache.get(1)\n        cache.put(4, 4)\n        self.assertEqual(cache.get(2), -1)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(3), 3)\n        self.assertEqual(cache.get(4), 4)\n\n    def test_put_after_clear(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.clear()\n        cache.put(3, 3)\n        self.assertEqual(cache.get(3), 3)\n        self.assertEqual(cache.get(1), -1)\n\n    def test_multiple_updates_same_key(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(1, 2)\n        cache.put(1, 3)\n        self.assertEqual(cache.get(1), 3)\n        cache.put(2, 4)\n        self.assertEqual(cache.get(1), 3)\n        self.assertEqual(cache.get(2), 4)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n```",
+    "decode": 49.783,
+    "prefill": 87.836,
+    "draft": 1009.0,
+    "accepted": 763.0,
+    "thermal": [
+      "normal",
+      "nominal"
+    ]
+  },
+  {
+    "case": "archive0",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 78255,
+    "output": 45,
+    "cached": 0,
+    "wall": 1024.0559,
+    "ttft": 1022.1032,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"00072\": 825,\n  \"02301\": 319,\n  \"04550\": 873\n}",
+    "decode": 23.16,
+    "prefill": 76.582,
+    "draft": 63.0,
+    "accepted": 35.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ]
+  },
+  {
+    "case": "archive1",
+    "model": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF:PQ2_0",
+    "prompt": 78255,
+    "output": 45,
+    "cached": 78240,
+    "wall": 2.334,
+    "ttft": 0.4031,
+    "finish": "stop",
+    "check": true,
+    "answer": "{\n  \"00072\": 825,\n  \"02301\": 319,\n  \"04550\": 873\n}",
+    "decode": 23.336,
+    "prefill": 37.796,
+    "draft": 63.0,
+    "accepted": 35.0,
+    "thermal": [
+      "normal",
+      "fair"
+    ]
+  }
+]
