@@ -75,6 +75,25 @@ MIXED WORKLOAD
 
 ---
 
+## Historical 7-Model Archive (Pre-E8)
+
+Before the new `E8` Kagerou recipe and standalone app, **429 test records across 7 models** (and both `Splash-M1 1.7.6` vs `1.9.1`) were archived in [`bench/historical/Kagerou-All-Results.zip`](bench/historical/Kagerou-All-Results.zip) (`7.1 MB`, 148 files, SHA-256 verified via [`SHA256SUMS`](bench/historical/SHA256SUMS)):
+
+| Model | Splash-M1 | Mixed | Sequence | Code | Prose | JSON |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Fable-5** | `1.9.1` | **`113.8`** | **`191.6`** | **`145.6`** | **`71.4`** | **`170.8`** |
+| **Qwen3.6-35B-A3B Q2** | `1.9.1` | `103.2` | `176.7` | `135.2` | `65.7` | `119.2` |
+| **Fable-5** | `1.7.6` | `94.4` | `156.5` | `121.8` | `60.4` | `138.5` |
+| **Qwen3.8 Flash-Next Q2** | `1.9.1` | `59.5` | `105.3` | `74.1` | `36.2` | `69.4` |
+| **Inkling-2 Mini Q2**\* | `1.9.1` | `57.5` | `85.7` | `63.0` | `40.6` | `71.9` |
+| **Ternary Bonsai 2.5 27B** | `1.9.1` | `40.6` | `69.6` | `54.5` | `24.3` | `63.5` |
+| **Muse Glimmer 1.5 30B** | `1.9.1` | `31.5` | `53.9` | `41.8` | `19.8` | `32.1` |
+| **Qwen3.8-27B IQ3** | `1.9.1` | `30.6` | `47.4` | `38.7` | `19.2` | `31.6` |
+
+*\*All speeds in decode tok/s. Inkling used minimal reasoning and larger output limits. See [`bench/historical/START-HERE.md`](bench/historical/START-HERE.md) and [`bench/historical/Summary.csv`](bench/historical/Summary.csv) for methodology notes.*
+
+---
+
 ## One-Click Profiles
 
 Switch modes directly from **Models & Options** in the Kagerou menu bar popover — no plist editing or terminal commands:
