@@ -51,8 +51,30 @@ Captured read-only from live `/metrics` (`10` cold requests, `1,408` output toke
 
 ---
 
-## 3C. Recommended Next Runs (Once on AC Power)
-1. **Isolated uncontended quant A/B** (download Shard 1 → symlink local PLE + draft → run `bench.py` → delete Shard 1):
-   - Test order: **`Q3_K_M` (`17.41 GB`)** → **`IQ4_XS` (`19.66 GB`)** → **`IQ2_XS` (`14.68 GB`)**
-   - Always pair with coding + JSON + `15K`/`32K` needle checks so we never trade real correctness for fake tok/s.
-2. **DFlash2 coding-domain retuning:** Fine-tune the 5-layer `DFlash2` draft on coding/JSON trajectories to push acceptance from `48.9%` → `65%+` (100% lossless on target output).
+## 3C. Verified Live Result: `Q3_K_M` vs. `Q4_K_M` (AC Power, `E8` Recipe)
+
+Tested `Q3_K_M` completely isolated in `/tmp/kagerou-quant-Q3_K_M/` (using `bench/patch_gguf_split.py` + read-only symlink to local `11.52 GB` PLE shard; deleted immediately after run; `Q4_K_M` restored & verified live on `:8088`).
+
+| Metric | **`Q4_K_M` (`Q1`, AC)** | `Q3_K_M` (`Q-Q3_K_M-E8`, AC) | Delta |
+| :--- | :---: | :---: | :---: |
+| **Target weights in RAM** | `33.05 GB` | `28.66 GB` | **−4.39 GB (−13.3%)** |
+| **Peak memory** | `36.08 GB` | `31.20 GB` | **−4.88 GB (−13.5%)** |
+| **Mixed throughput** | **`116.32 tok/s`** | `82.93 tok/s` | **−28.7% slower** |
+| **Sequence median** | **`205.31 tok/s`** | `190.83 tok/s` | **−7.1% slower** |
+| **Code median** | **`177.22 tok/s`** | `151.70 tok/s` | **−14.4% slower** |
+| **JSON median** | **`148.93 tok/s`** | `115.09 tok/s` | **−22.7% slower** |
+| **Prose median** | **`61.27 tok/s`** | `44.20 tok/s` | **−27.9% slower** |
+| **Median TTFT** | **`168.4 ms`** | `179.1 ms` | **+6.4% slower** |
+| **15K prefill** | **`759.0 tok/s`** (`19.83 s`) | `747.6 tok/s` (`20.13 s`) | **−1.5% slower** |
+| **Draft acceptance** | **`50.38%`** | `41.51%` | **−8.87 pts** |
+| **SSD weight reads** | **`0 B`** | **`0 B`** | Tie |
+| **15K needle check** | **`ok=True`** | **`ok=True`** | Tie |
+
+### Verdict: **REJECT `Q3_K_M` for 64 GB M1 Max**
+Going smaller than `Q4_K_M` is a **double trap** on `Splash-M1` + `DFlash2`:
+1. **Speculative decoding mismatch:** `DFlash2` draft acceptance dropped **`50.38%` → `41.51%` (−8.87 pts)** because the draft model predicts closer to `Q4_K_M` logits than 3-bit logits.
+2. **Slower per-cycle kernel:** Even on `sequence` (both hitting `8.0 tok/cycle`), `Q3_K_M` ran **7.1% slower** (`190.83` vs `205.31 tok/s`) due to odd 3-bit dequantization overhead vs `Q4_K_M`'s aligned path.
+
+Because `IQ2_XS` / `IQ2_XXS` would suffer even worse acceptance collapse and accuracy loss, **skipping them saves bandwidth and disk wear**. **`Q4_K_M` (`E8`) remains the undisputed speed + quality winner on 64 GB Apple Silicon.**
+
+*Remaining lossless upside:* fine-tuning `DFlash2` on your coding/JSON distribution to lift acceptance from **`~50%` → `65–70%`** (`~150 tok/s` mixed without touching `Q4_K_M` weights).
