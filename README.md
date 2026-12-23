@@ -42,6 +42,15 @@ Kagerou ships the benchmarked recipe as the default:
 
 ---
 
+## What It Looks Like
+
+<div align="center">
+  <img src="docs/assets/kagerou-app-live.jpg" alt="Kagerou menu bar app running Fable-5 35B live at 113.7 tok/s decode" width="440" />
+  <p><em>Actual Kagerou menu bar app running Fable-5 35B on the tuned E8 recipe — single Menpo mask, 35.5 GB weights (full PLE table in RAM), 146.1 ms TTFT, Nominal thermal, Normal memory pressure.</em></p>
+</div>
+
+---
+
 ## Verified Benchmarks
 
 Controlled apples-to-apples ablation on an **Apple M1 Max (24-core GPU, 64 GB)** running `Qwen4-35B-A3B-Fable-5-Coding-Distilled (Q4_K_M)` with a 5-layer `DFlash2` draft on **AC power** and unique cold `cache_salt` per request.
