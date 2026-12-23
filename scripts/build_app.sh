@@ -31,6 +31,8 @@ PLIST
 
 cp "$ROOT/app/Resources/Kagerou.png" "$APP/Contents/Resources/Kagerou.png"
 cp "$ROOT/app/Resources/Menpo-HD.png" "$APP/Contents/Resources/Menpo-HD.png"
+cp "$ROOT/app/Resources/ShadowWolf.png" "$APP/Contents/Resources/ShadowWolf.png"
+cp "$ROOT/app/Resources/ShadowWolfEyes.png" "$APP/Contents/Resources/ShadowWolfEyes.png"
 cp "$ROOT/recipes/recipes.json" "$APP/Contents/Resources/recipes.json"
 
 swiftc -O -framework AppKit -framework Foundation \

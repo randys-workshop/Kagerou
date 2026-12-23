@@ -46,7 +46,7 @@ Kagerou ships the benchmarked recipe as the default:
 
 <div align="center">
   <img src="docs/assets/kagerou-app-live.jpg" alt="Kagerou menu bar app running Fable-5 35B live at 113.7 tok/s decode" width="440" />
-  <p><em>Actual Kagerou menu bar app running Fable-5 35B on the tuned E8 recipe — single Menpo mask, 35.5 GB weights (full PLE table in RAM), 146.1 ms TTFT, Nominal thermal, Normal memory pressure.</em></p>
+  <p><em>Actual Kagerou menu bar app running Fable-5 35B on the tuned E8 recipe — minimal Shadow Wolf icon, 35.5 GB weights (full PLE table in RAM), 146.1 ms TTFT, Nominal thermal, Normal memory pressure.</em></p>
 </div>
 
 ---

@@ -371,51 +371,155 @@ private enum MenpoArtwork {
     }
 }
 
+private enum KagerouIconStyle: String, CaseIterable {
+    case wolf = "wolf"
+    case menpo = "menpo"
+
+    private static let key = "kagerou.iconStyle"
+
+    static var current: KagerouIconStyle {
+        get {
+            guard let raw = UserDefaults.standard.string(forKey: key),
+                  let style = KagerouIconStyle(rawValue: raw) else { return .wolf }
+            return style
+        }
+        set {
+            UserDefaults.standard.set(newValue.rawValue, forKey: key)
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .wolf: return "Shadow Wolf (minimal)"
+        case .menpo: return "Color Menpo (classic)"
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .wolf: return "pawprint.fill"
+        case .menpo: return "theatermasks.fill"
+        }
+    }
+}
+
+private enum WolfArtwork {
+    static let bodyImage: NSImage? = {
+        guard let url = Bundle.main.url(forResource: "ShadowWolf", withExtension: "png") else { return nil }
+        return NSImage(contentsOf: url)
+    }()
+
+    static let eyesMask: CGImage? = {
+        guard let url = Bundle.main.url(forResource: "ShadowWolfEyes", withExtension: "png"),
+              let img = NSImage(contentsOf: url) else { return nil }
+        var rect = NSRect(origin: .zero, size: img.size)
+        return img.cgImage(forProposedRect: &rect, context: nil, hints: nil)
+    }()
+
+    static func icon(size: CGFloat) -> NSImage {
+        let img = NSImage(size: NSSize(width: size, height: size), flipped: false) { rect in
+            if let body = bodyImage {
+                body.draw(in: rect, from: .zero, operation: .sourceOver, fraction: 1.0)
+                return true
+            }
+            return false
+        }
+        img.isTemplate = false
+        return img
+    }
+}
+
 private enum Watcher: String, CaseIterable {
     case offline = "Offline", loading = "Loading", idle = "Ready"
     case generating = "Generating", switching = "Switching", error = "Engine error"
 
-    // Render the armor once. Only the eye layer changes during animation.
-    static let symbol = MenpoArtwork.icon(size: 22, eyes: .clear)
+    // Render the base artwork once per style. Only the eye layer animates.
+    static let menpoSymbol = MenpoArtwork.icon(size: 22, eyes: .clear)
+    static let wolfSymbol = WolfArtwork.icon(size: 22)
+    static var symbol: NSImage {
+        KagerouIconStyle.current == .wolf ? wolfSymbol : menpoSymbol
+    }
 
     func image(at t: Double, awakening: Bool = false, blink: Double = 10) -> NSImage {
-        NSImage(size: Watcher.symbol.size, flipped: true) { _ in
+        let style = KagerouIconStyle.current
+        let sz = Watcher.symbol.size
+        if style == .wolf, let mask = WolfArtwork.eyesMask {
+            var light = 1.0, open = 1.0
+            let color: NSColor
+            switch self {
+            case .offline:
+                color = .lightGray
+                light = 0.55
+                open = 0.35
+            case .loading:
+                color = NSColor(srgbRed: 1, green: 0.78, blue: 0.14, alpha: 1)
+                light = 0.72 - 0.28 * cos(t * 2.5)
+                open = min(1, 0.25 + t * 0.65)
+            case .idle:
+                color = NSColor(srgbRed: 0.10, green: 0.96, blue: 0.46, alpha: 1)
+                open = min(1, abs(blink) / 0.105, awakening ? 0.12 + t * 1.1 : 1)
+            case .generating:
+                color = NSColor(srgbRed: 0.96, green: 0.16, blue: 0.18, alpha: 1)
+                light = 0.85 + 0.15 * cos(t * 7)
+            case .switching:
+                color = NSColor(srgbRed: 1, green: 0.48, blue: 0.08, alpha: 1)
+                light = 0.75 + 0.25 * cos(t * 5)
+            case .error:
+                color = .red
+                let phase = t.truncatingRemainder(dividingBy: 2.3)
+                open = min(1, min(abs(phase - 0.2), abs(phase - 0.53)) / 0.12)
+            }
+            let intensity = light * min(1, open * 3)
+            return NSImage(size: sz, flipped: false) { rect in
+                guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+                ctx.saveGState()
+                defer { ctx.restoreGState() }
+                if self != .offline {
+                    ctx.setShadow(offset: .zero, blur: 2.0, color: color.withAlphaComponent(0.9 * intensity).cgColor)
+                }
+                ctx.clip(to: rect, mask: mask)
+                ctx.setFillColor(color.withAlphaComponent(intensity).cgColor)
+                ctx.fill(rect)
+                return true
+            }
+        }
+        return NSImage(size: sz, flipped: true) { _ in
             guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
             for side in [1.0, -1.0] {
                 ctx.saveGState()
                 defer { ctx.restoreGState() }
-                if side < 0 { ctx.translateBy(x: Watcher.symbol.size.width, y: 0); ctx.scaleBy(x: -1, y: 1) }
+                if side < 0 { ctx.translateBy(x: sz.width, y: 0); ctx.scaleBy(x: -1, y: 1) }
                 var light = 1.0, open = 1.0
                 let color: NSColor
                 switch self {
                 case .offline:
                     color = .lightGray
-                    light = 0.68
+                    light = 0.55
                     open = 0.42
                 case .loading:
-                    color = NSColor(srgbRed: 1, green: 0.87, blue: 0.08, alpha: 1)
+                    color = NSColor(srgbRed: 1, green: 0.78, blue: 0.14, alpha: 1)
                     light = 0.65 - 0.35*cos(t*2.5)
                     open = min(1, 0.2 + t*0.65)
                 case .idle:
-                    color = NSColor(srgbRed: 0.05, green: 1, blue: 0.41, alpha: 1)
+                    color = NSColor(srgbRed: 0.10, green: 0.96, blue: 0.46, alpha: 1)
                     open = min(1, abs(blink)/0.105, awakening ? 0.12+t*1.1 : 1)
                 case .generating:
-                    color = NSColor(srgbRed: 1, green: 0.085, blue: 0.13, alpha: 1)
+                    color = NSColor(srgbRed: 0.96, green: 0.16, blue: 0.18, alpha: 1)
                     light = 0.80 + 0.20*cos(t*7)
                 case .switching:
-                    color = NSColor(srgbRed: 1, green: 0.48, blue: 0.02, alpha: 1)
+                    color = NSColor(srgbRed: 1, green: 0.48, blue: 0.08, alpha: 1)
                     light = 0.61 + side*0.39*cos(t*5)
                 case .error:
                     color = .red
                     let phase = t.truncatingRemainder(dividingBy: 2.3)
                     open = min(1, min(abs(phase-0.2), abs(phase-0.53))/0.12)
                 }
-                // Match the 22-point Menpō eye sockets in the 100-unit drawing.
-                let scale = Watcher.symbol.size.width / 100
+                let scale = sz.width / 100
                 ctx.scaleBy(x: scale, y: scale)
-                ctx.translateBy(x: 0, y: 50)
-                ctx.scaleBy(x: 1, y: max(0.02,open))
                 let intensity = light * min(1, open * 4)
+                // Match the 22-point Menpō eye sockets in the 100-unit drawing.
+                ctx.translateBy(x: 0, y: 50)
+                ctx.scaleBy(x: 1, y: max(0.02, open))
                 if self != .offline {
                     ctx.setShadow(offset: .zero, blur: 2.2, color: color.withAlphaComponent(0.9 * intensity).cgColor)
                 }
@@ -837,6 +941,20 @@ final class StatusController: NSObject, NSApplicationDelegate, NSWindowDelegate 
                 y += 32
             }
 
+            sectionLabel("Menu Bar Icon")
+
+            for style in KagerouIconStyle.allCases {
+                let sRow = actionRow(title: style.label, symbol: style.symbol, shortcut: nil,
+                                     checkID: "icon:" + style.rawValue, atY: y, in: doc)
+                sRow.onClick = { [weak self] in
+                    KagerouIconStyle.current = style
+                    self?.item.button?.image = Watcher.symbol
+                    self?.frame()
+                    self?.applyPerf()
+                }
+                y += 32
+            }
+
             sectionLabel("Splash-M1")
 
             let fableRow = actionRow(title: "Fable-5 35B", symbol: "cpu", shortcut: nil, checkID: "fable", atY: y, in: doc)
@@ -899,9 +1017,12 @@ final class StatusController: NSObject, NSApplicationDelegate, NSWindowDelegate 
         }
         headerDot?.layer?.backgroundColor = (ready ? NSColor.systemGreen : NSColor.systemGray).cgColor
         let activeProf = "profile:" + activeProfile().rawValue
+        let activeIcon = "icon:" + KagerouIconStyle.current.rawValue
         for (id, iv) in checkmarks {
             if id.hasPrefix("profile:") {
                 iv.isHidden = id != activeProf
+            } else if id.hasPrefix("icon:") {
+                iv.isHidden = id != activeIcon
             } else {
                 iv.isHidden = selectedID() != id
             }
