@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project": "Kagerou",
+  "engine": "Splash-M1",
+  "tested_engine_version": "1.9.1-m1",
+  "primary_model": "Qwen4-35B-A3B-Fable-5-Coding-Distilled (Q4_K_M)",
+  "profiles": {
+    "speed": {
+      "description": "Default coding & extraction profile — maximum tok/s, zero thinking overhead.",
+      "extra_flags": ["--default-reasoning-effort=none"]
+    },
+    "balanced": {
+      "description": "General assistant & debugging — light reasoning enabled.",
+      "extra_flags": ["--default-reasoning-effort=low"]
+    },
+    "reasoning": {
+      "description": "Complex math, tracing, and multi-step planning.",
+      "extra_flags": ["--default-reasoning-effort=high"]
+    },
+    "long_context": {
+      "description": "Full 1M-token repository & archive work with persistent prefix caching.",
+      "extra_flags": ["--default-reasoning-effort=none", "--persistent-cache"]
+    }
+  },
+  "memory_tiers": {
+    "64gb_m1_max_qualified": {
+      "min_ram_gb": 48,
+      "max_ram_gb": 95,
+      "flags": [
+        "--max-memory=44G",
+        "--max-context=1048576",
+        "--ple-memory=off",
+        "--kv-format=nvfp4",
+        "--state-format=bf16",
+        "--persistent-cache",
+        "--idle-release=off"
+      ],
+      "qualified_metrics": {
+        "mixed_tps": 116.46,
+        "sequence_med_tps": 205.81,
+        "code_med_tps": 178.45,
+        "json_med_tps": 143.14,
+        "prose_med_tps": 59.0,
+        "ttft_med_ms": 168.1,
+        "long_32k_cold_prefill_tps": 737.3,
+        "long_32k_warm_ttft_ms": 142.4,
+        "ram_resident_context_tokens": 1048576,
+        "disk_weights_read_bytes": 0,
+        "peak_memory_gb": 35.38
+      }
+    },
+    "32gb_draft_unverified": {
+      "min_ram_gb": 24,
+      "max_ram_gb": 47,
+      "flags": [
+        "--max-memory=24G",
+        "--max-context=262144",
+        "--ple-file-cache=on",
+        "--kv-format=nvfp4",
+        "--state-format=bf16",
+        "--persistent-cache",
+        "--idle-release=off"
+      ],
+      "note": "Draft preset for 32 GB Macs — streams PLE via macOS page cache; needs hardware benchmark before shipping."
+    },
+    "128gb_plus_draft_unverified": {
+      "min_ram_gb": 96,
+      "max_ram_gb": 1024,
+      "flags": [
+        "--max-memory=64G",
+        "--max-context=1048576",
+        "--ple-memory=off",
+        "--kv-format=nvfp4",
+        "--state-format=bf16",
+        "--persistent-cache",
+        "--idle-release=off"
+      ],
+      "note": "Draft preset for 128 GB+ Macs — full weights + PLE + 1M context with ample headroom."
+    }
+  }
+}

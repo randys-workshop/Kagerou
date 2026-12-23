@@ -1,0 +1,44 @@
+{
+  "name": "kagerou-fable5-e8-final",
+  "engine": "Splash-M1 1.9.1-m1",
+  "model": "local/qwen4-fable-5",
+  "port": 8088,
+  "flags": [
+    "--max-memory=44G",
+    "--max-context=1048576",
+    "--ple-memory=off",
+    "--kv-format=nvfp4",
+    "--state-format=bf16",
+    "--persistent-cache",
+    "--idle-release=off",
+    "--served-model-name=qwen4-fable-5",
+    "--served-model-name=local",
+    "--served-model-name=claude-sonnet-4-5",
+    "--default-reasoning-effort=none"
+  ],
+  "metrics_live_e8": {
+    "power": "AC Power",
+    "thermal": "nominal",
+    "memory_pressure": "normal",
+    "mixed_tps": 116.46,
+    "sequence_med_tps": 205.81,
+    "sequence_peak_tps": 206.19,
+    "code_med_tps": 178.45,
+    "json_med_tps": 143.14,
+    "prose_med_tps": 59.0,
+    "ttft_med_ms": 168.1,
+    "draft_acceptance_ratio": 0.4949,
+    "disk_weights_read_delta_bytes": 0,
+    "ram_resident_context_tokens": 1048576,
+    "peak_memory_gb": 35.38
+  },
+  "metrics_32k_needle_e6": {
+    "prompt_tokens": 33059,
+    "cold_prefill_tps": 737.3,
+    "cold_ttft_s": 44.84,
+    "cold_decode_tps": 63.5,
+    "warm_ttft_ms": 142.4,
+    "warm_speedup_x": 315.0,
+    "needle_ok": true
+  }
+}
