@@ -1,57 +1,134 @@
-# Kagerou (影狼)
+<div align="center">
 
-**Zero-config local AI inference for Apple Silicon** — built on [`timlikesai/splash-m1`](https://github.com/timlikesai/splash-m1) with pre-benchmarked hardware × model recipes, persistent model residency, live menu bar telemetry, and OpenAI/Anthropic-compatible endpoints.
+<img src="docs/assets/kagerou.png" alt="Kagerou 影狼 — Shadow Wolf beneath a crimson moon" width="760" style="border-radius: 16px;" />
 
-> Download a tuned model, launch Kagerou, connect your coding harness, and go. No 40-flag setup.
+<h1>Kagerou 影狼</h1>
 
-## Verified Performance (Apple M1 Max · 24-core GPU · 64 GB · AC Power)
+<p><strong>Zero-config local AI inference for Apple Silicon.</strong><br/>
+Download a tuned model, launch Kagerou, connect your coding harness, and go. No 40-flag setup.</p>
 
-Model: `Qwen4-35B-A3B-Fable-5-Coding-Distilled` (`Q4_K_M`, 5-layer `DFlash2` draft) · Engine: `Splash-M1 1.9.1-m1`
+<p>
+  <a href="https://randys-workshop.github.io/Kagerou/"><img src="https://img.shields.io/badge/Live_Site-randys--workshop.github.io-c23523?style=for-the-badge" alt="Live Site" /></a>
+  <a href="https://github.com/timlikesai/splash-m1"><img src="https://img.shields.io/badge/Engine-Splash--M1_1.9.1-d6b880?style=for-the-badge&labelColor=141210" alt="Splash-M1 1.9.1" /></a>
+  <img src="https://img.shields.io/badge/Platform-macOS_Apple_Silicon-141210?style=for-the-badge&logo=apple&logoColor=f3ece0" alt="macOS Apple Silicon" />
+  <img src="https://img.shields.io/badge/Peak_Decode-206.2_tok%2Fs-c23523?style=for-the-badge&labelColor=141210" alt="Peak Decode 206.2 tok/s" />
+  <img src="https://img.shields.io/badge/RAM_Context-1%2C048%2C576_tok-d6b880?style=for-the-badge&labelColor=141210" alt="1M Context" />
+</p>
 
-| Metric | Stock `Splash-M1` (`A0`, AC) | Kagerou `E8` (AC) | Gain |
+<p>
+  <a href="https://randys-workshop.github.io/Kagerou/">🌐 Front Page</a> ·
+  <a href="#verified-benchmarks">📊 Benchmarks</a> ·
+  <a href="#one-click-profiles">⚡ Profiles</a> ·
+  <a href="#quickstart">🚀 Quickstart</a> ·
+  <a href="bench/results/PLAN.md">📒 Full Ledger</a>
+</p>
+
+</div>
+
+---
+
+## Why Kagerou?
+
+Most local AI tools dump dozens of cryptic flags on users and hope they already understand KV quantization, n-gram table caching, speculative decoding, and unified-memory budgets. Even on the exact same M1 Max and model weights, factory defaults left **double-digit throughput**, **350K tokens of context**, and **SSD-free decode** on the table.
+
+Kagerou ships the benchmarked recipe as the default:
+
+| | Feature | What Kagerou Does Automatically |
+| :---: | :--- | :--- |
+| 🧠 | **Auto RAM-Tier Recipes** | Detects physical unified memory (`hw.memsize`) and applies the matching `recipes.json` preset — pinning the full **11.52 GB PLE table** in RAM instead of streaming from SSD. |
+| ⚡ | **Native `nvfp4` KV + `bf16` State** | Enables Qwen4's native 4-bit KV cache (**−42% page bytes**) and `bf16` recurrent state (**−37% lane bytes**) so the full **1,048,576-token** window fits in RAM. |
+| 🖥️ | **Native macOS Menu Bar App** | Live AppKit popover with animated Menpo status icon, decode/prefill tok/s, TTFT, draft acceptance, cache reuse, thermal state, memory pressure, and one-click profiles. |
+| 🔁 | **Persistent Prefix Cache** | Keeps the 32 GiB SSD prefix cache across restarts (`--persistent-cache`), turning a **33K-token** cold prompt (`44.84 s`) into a **`142.4 ms`** warm replay (**315×**). |
+
+---
+
+## Verified Benchmarks
+
+Controlled apples-to-apples ablation on an **Apple M1 Max (24-core GPU, 64 GB)** running `Qwen4-35B-A3B-Fable-5-Coding-Distilled (Q4_K_M)` with a 5-layer `DFlash2` draft on **AC power** and unique cold `cache_salt` per request.
+
+```text
+SEQUENTIAL DECODE
+  Stock Splash-M1  █████████████████████████████░  203.3 tok/s
+  Kagerou E8       ██████████████████████████████  205.8 tok/s  (peak 206.2)
+
+STRUCTURED JSON
+  Stock Splash-M1  ██████████████████░░░░░░░░░░░░  122.7 tok/s
+  Kagerou E8       █████████████████████░░░░░░░░░  143.1 tok/s  (+16.7% | Q1: 148.9)
+
+MIXED WORKLOAD
+  Stock Splash-M1  ███████████████░░░░░░░░░░░░░░░  105.1 tok/s
+  Kagerou E8       █████████████████░░░░░░░░░░░░░  116.5 tok/s  (+10.8%)
+```
+
+| Metric | Stock `Splash-M1` (`A0`, AC) | **Kagerou `E8` (AC)** | Gain |
 | :--- | :---: | :---: | :---: |
-| **Mixed throughput** | `105.13 tok/s` | **`116.46 tok/s`** (`A1`: `113.92`) | **+8.4% – +10.8%** |
+| **Mixed throughput** | `105.13 tok/s` | **`116.46 tok/s`** | **+10.8%** |
 | **Sequential (peak)** | `203.26 tok/s` | **`205.81 tok/s`** (`206.19` pk) | **+1.3%** |
-| **JSON generation** | `122.70 tok/s` | **`143.14 tok/s`** (`Q1`: `148.93`) | **+16.7% – +21.4%** |
+| **JSON median** | `122.70 tok/s` | **`143.14 tok/s`** (`Q1`: `148.93`) | **+16.7% (+21.4% Q1)** |
 | **Draft acceptance** | `42.57%` | **`49.49%`** (`Q1`: `50.38%`) | **+6.9 – +7.8 pts** |
 | **SSD weight reads / req** | `157–804 KB` | **`0 bytes`** | **−100%** |
 | **PLE table in RAM** | `208 MB` (1.8%) | **`11.52 GB` (100%)** | **Full residency** |
 | **RAM-resident context** | `696,305` tok | **`1,048,576` tok** | **+50.6% (Full 1M)** |
 | **32K needle warm replay** | — | **`44.84 s` → `142.4 ms`** | **315× (`ok=True`)** |
 
-*Measured cold with unique `cache_salt` per request via `bench/bench.py` on AC power. See `bench/results/PLAN.md` for full A/B ledger and caveats.*
+> All numbers above are reproducible via `bench/bench.py`. Full per-run telemetry lives in [`bench/results/ledger.jsonl`](bench/results/ledger.jsonl) and [`bench/results/PLAN.md`](bench/results/PLAN.md).
 
-## Winning 64 GB M1 Max Flags (`recipes/recipes.json`)
+---
+
+## One-Click Profiles
+
+Switch modes directly from **Models & Options** in the Kagerou menu bar popover — no plist editing or terminal commands:
+
+| Profile | Mode | Best For |
+| :--- | :--- | :--- |
+| **Speed** | No extra thinking overhead | Autocomplete, fast edits, extraction |
+| **Balanced** | Low reasoning effort | Everyday coding, tracing, debugging |
+| **Reasoning** | High reasoning effort | Complex math, architecture, planning |
+| **Long Context** | Full `1M` window + persistent SSD cache | Large repos, archives, multi-turn sessions |
+
+---
+
+## Winning 64 GB M1 Max Recipe
 
 ```text
 --max-memory=44G --max-context=1048576 --ple-memory=off --kv-format=nvfp4 --state-format=bf16 --persistent-cache --idle-release=off --default-reasoning-effort=none
 ```
 
-- **`--ple-memory=off` + `--max-memory=44G`**: Keeps the entire `11.52 GB` PLE n-gram table resident in RAM instead of streaming from SSD (`208 MB` cache → `0 B` SSD reads).
-- **`--kv-format=nvfp4`**: Native 4-bit KV format Qwen4-35B-A3B was trained with (−42% KV page bytes).
-- **`--state-format=bf16`**: Halves recurrent state footprint (−37% lane state bytes).
-- **`--persistent-cache`**: Keeps the 32 GiB SSD prefix cache across restarts.
+Defined in [`recipes/recipes.json`](recipes/recipes.json) alongside draft presets for `32 GB` and `128 GB+` Macs.
 
-## Repository Layout
+---
 
-- `app/` — Native macOS AppKit menu bar app (`main.swift`, `KagerouMasks.swift`, `Menpo.swift`, `Resources/`)
-- `recipes/recipes.json` — Hardware RAM-tier presets & `speed` / `balanced` / `reasoning` / `long_context` profiles
-- `bench/` — Reproducible benchmark harness (`bench.py`), ephemeral challenger runner (`bench_challenger.py`), and `results/`
-- `scripts/build_app.sh` — Builds standalone `build/Kagerou.app`
-
-## Build & Benchmark
+## Quickstart
 
 ```bash
-# Build standalone Kagerou.app
+git clone https://github.com/randys-workshop/Kagerou.git
+cd Kagerou
+
+# Build standalone menu bar app (build/Kagerou.app)
 bash scripts/build_app.sh
 
-# Benchmark the live server on :8088
+# Benchmark your live :8088 server
 python3 bench/bench.py --label my-run --repeats 2 --with-long
 
-# Ephemeral challenger test (download -> bench -> delete; leaves :8088 untouched)
+# Ephemeral challenger test (download → bench → delete; leaves :8088 untouched)
 python3 bench/bench_challenger.py --model OWNER/REPO:VARIANT
 ```
 
+---
+
+## Repository Layout
+
+```text
+Kagerou/
+├── app/                   # Native AppKit menu bar app (main.swift, Menpo, KagerouMasks, Resources/)
+├── docs/                  # Live GitHub Pages front page (index.html + assets/)
+├── recipes/recipes.json   # Hardware RAM-tier presets & one-click profiles
+├── bench/                 # Reproducible bench.py, bench_challenger.py, run_exp.sh & results/
+└── scripts/build_app.sh   # Compiles standalone build/Kagerou.app
+```
+
+---
+
 ## Attribution
 
-Kagerou provides the curated configuration recipes, benchmarking suite, and native macOS menu bar layer. Underlying inference kernels are powered by [`timlikesai/splash-m1`](https://github.com/timlikesai/splash-m1) (community Apple7/8 port of Inco's Splash). Model weights by the Qwen team (`Qwen4-35B-A3B`) and community coding distillation (`Fable-5`).
+Kagerou provides the curated recipes, benchmarking suite, and native macOS menu bar layer. Underlying inference kernels are powered by [`timlikesai/splash-m1`](https://github.com/timlikesai/splash-m1) (Apple7/8 community port of Inco's Splash). Model weights by the Qwen team (`Qwen4-35B-A3B`) and community coding distillation (`Fable-5`).
