@@ -84,6 +84,18 @@ MIXED WORKLOAD
 
 ---
 
+## Challenger Models Tested (Matched `E8`, AC Power)
+
+Every candidate model tested on the same M1 Max (64 GB, `Splash-M1 1.9.1-m1`, `E8` recipe, AC power) is logged here and in [`bench/ledger.jsonl`](bench/ledger.jsonl):
+
+| Model / Quant | Mixed | Seq | Code | JSON | Prose | 15K Decode | Draft Accept | Peak RAM | Report |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`Fable-5 Q4_K_M`** (live) | **`116.32`** | **`205.31`** | **`148.93`** | **`177.22`** | **`61.27`** | `63.59` | **`50.38%`** | `36.08 GB` | [PLAN](bench/results/PLAN.md) |
+| **`Agent-Venus-35BA3B Q4_K_M`** | `107.55` | `203.69` | `120.27` | `113.76` | `59.70` | **`86.39`** | `45.76%` | `38.16 GB` | [Report](bench/results/AGENT-VENUS-35BA3B.md) |
+| **`Fable-5 Q3_K_M`** | `82.93` | `190.83` | `151.70` | `115.09` | `44.20` | `69.61` | `41.51%` | **`31.20 GB`** | [Phase 3](bench/results/PHASE3.md) |
+
+---
+
 ## Historical 7-Model Archive (Pre-E8)
 
 Before the new `E8` Kagerou recipe and standalone app, **429 test records across 7 models** (and both `Splash-M1 1.7.6` vs `1.9.1`) were extracted directly into browsable per-model folders under [`bench/historical/`](bench/historical/README.md) (SHA-256 verified via [`SHA256SUMS`](bench/historical/SHA256SUMS)):
