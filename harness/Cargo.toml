@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/kagerou-core",
+    "crates/kagerou-providers",
+    "crates/kagerou-tools",
+    "crates/kagerou-harnessd",
+    "crates/kagerou-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Randy's Workshop"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+ureq = { version = "2", features = ["json"] }
+thiserror = "1"
+chrono = { version = "0.4", features = ["serde"] }
+kagerou-core = { path = "crates/kagerou-core" }
+kagerou-providers = { path = "crates/kagerou-providers" }
+kagerou-tools = { path = "crates/kagerou-tools" }
+kagerou-harnessd = { path = "crates/kagerou-harnessd" }

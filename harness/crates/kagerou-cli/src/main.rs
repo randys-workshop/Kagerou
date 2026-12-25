@@ -1,0 +1,113 @@
+use kagerou_core::{AuditLog, KagerouConfig, PermissionTier};
+use kagerou_harnessd::run_agent;
+use kagerou_providers::{OpenAICompatibleAdapter, ProviderAdapter};
+use kagerou_tools::ToolRegistry;
+use std::env;
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = env::args().collect();
+    if args.len() < 2 {
+        eprintln!("Usage: kagerou <health|config|run> [options] [prompt]");
+        return ExitCode::FAILURE;
+    }
+
+    let home = KagerouConfig::home_dir();
+    let cfg = match KagerouConfig::load_or_default(&home.join("config.toml")) {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("config error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+
+    match args[1].as_str() {
+        "config" => {
+            println!("{}", serde_json::to_string_pretty(&cfg).unwrap());
+            ExitCode::SUCCESS
+        }
+        "health" => {
+            let url = args.get(2).cloned().unwrap_or(cfg.default_provider_url);
+            match OpenAICompatibleAdapter::local(&url).and_then(|a| a.health()) {
+                Ok(true) => {
+                    println!("OK: {url} is healthy");
+                    ExitCode::SUCCESS
+                }
+                Ok(false) => {
+                    eprintln!("UNHEALTHY: {url}");
+                    ExitCode::FAILURE
+                }
+                Err(e) => {
+                    eprintln!("ERROR: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "run" => {
+            let mut url = cfg.default_provider_url.clone();
+            let mut model = cfg.default_model.clone();
+            let mut perm = cfg.default_permission;
+            let mut workspace = env::current_dir().unwrap_or_else(|_| ".".into());
+            let mut max_steps = cfg.max_steps;
+            let mut max_tokens = cfg.max_tokens;
+            let mut prompt_parts: Vec<String> = Vec::new();
+
+            let mut i = 2;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--url" if i + 1 < args.len() => { url = args[i + 1].clone(); i += 2; }
+                    "--model" if i + 1 < args.len() => { model = args[i + 1].clone(); i += 2; }
+                    "--workspace" if i + 1 < args.len() => { workspace = args[i + 1].clone().into(); i += 2; }
+                    "--max-steps" if i + 1 < args.len() => { max_steps = args[i + 1].parse().unwrap_or(max_steps); i += 2; }
+                    "--max-tokens" if i + 1 < args.len() => { max_tokens = args[i + 1].parse().unwrap_or(max_tokens); i += 2; }
+                    "--perm" if i + 1 < args.len() => {
+                        perm = match args[i + 1].as_str() {
+                            "workspace_write" => PermissionTier::WorkspaceWrite,
+                            "shell_approved" => PermissionTier::ShellApproved,
+                            "shell_auto" => PermissionTier::ShellAuto,
+                            _ => PermissionTier::ReadOnly,
+                        };
+                        i += 2;
+                    }
+                    other => { prompt_parts.push(other.to_string()); i += 1; }
+                }
+            }
+            let prompt = prompt_parts.join(" ");
+            if prompt.is_empty() {
+                eprintln!("Usage: kagerou run [--url URL] [--model MODEL] [--perm read_only|workspace_write|shell_auto] [--workspace DIR] <prompt>");
+                return ExitCode::FAILURE;
+            }
+
+            let adapter = match OpenAICompatibleAdapter::local(&url) {
+                Ok(a) => a,
+                Err(e) => { eprintln!("provider error: {e}"); return ExitCode::FAILURE; }
+            };
+            let tools = ToolRegistry::new(&workspace, perm);
+            let audit = match AuditLog::new(home.join("audit.log")) {
+                Ok(a) => a,
+                Err(e) => { eprintln!("audit error: {e}"); return ExitCode::FAILURE; }
+            };
+            let mut system = "You are Kagerou, a concise local-first engineering assistant. Use provided tools when asked to inspect files or git state.".to_string();
+            if let Some(agents) = tools.load_agents_md() {
+                system.push_str("\n\n");
+                system.push_str(&agents);
+            }
+
+            match run_agent(&adapter, &tools, &audit, &model, &system, &prompt, max_steps, max_tokens, Some(home.join("sessions"))) {
+                Ok(res) => {
+                    println!("{}", res.final_text);
+                    eprintln!("[kagerou] session={} steps={} tool_calls={}", res.session_id, res.steps, res.tool_calls_executed);
+                    ExitCode::SUCCESS
+                }
+                Err(e) => {
+                    eprintln!("run error: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        other => {
+            eprintln!("Unknown subcommand: {other}");
+            ExitCode::FAILURE
+        }
+    }
+}

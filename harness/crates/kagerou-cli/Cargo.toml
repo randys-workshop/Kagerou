@@ -1,0 +1,16 @@
+[package]
+name = "kagerou-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kagerou"
+path = "src/main.rs"
+
+[dependencies]
+kagerou-core.workspace = true
+kagerou-providers.workspace = true
+kagerou-tools.workspace = true
+kagerou-harnessd.workspace = true
+serde_json.workspace = true
