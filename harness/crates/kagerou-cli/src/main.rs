@@ -3,13 +3,14 @@ use kagerou_harnessd::run_agent;
 use kagerou_memory::MemoryStore;
 use kagerou_providers::{OpenAICompatibleAdapter, ProviderAdapter};
 use kagerou_tools::ToolRegistry;
+use kagerou_workflows::BotRegistry;
 use std::env;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        eprintln!("Usage: kagerou <health|config|memory|run> [options] [prompt]");
+        eprintln!("Usage: kagerou <health|config|bots|memory|run> [options] [prompt]");
         return ExitCode::FAILURE;
     }
 
@@ -43,6 +44,19 @@ fn main() -> ExitCode {
                     ExitCode::FAILURE
                 }
             }
+        }
+        "bots" => {
+            let reg = match BotRegistry::load(&home.join("bots")) {
+                Ok(r) => r,
+                Err(e) => { eprintln!("bots error: {e}"); return ExitCode::FAILURE; }
+            };
+            for b in reg.list() {
+                println!(
+                    "{:<11} workflow={:<22} model={:<26} perm={:?} scope={}",
+                    b.name, b.workflow, b.primary_model, b.permission, b.memory_scope
+                );
+            }
+            ExitCode::SUCCESS
         }
         "memory" => {
             let store = match MemoryStore::open(&home.join("memory.sqlite")) {
@@ -90,13 +104,20 @@ fn main() -> ExitCode {
             let mut workspace = env::current_dir().unwrap_or_else(|_| ".".into());
             let mut max_steps = cfg.max_steps;
             let mut max_tokens = cfg.max_tokens;
+            let mut bot_name: Option<String> = None;
+            let mut workflow_slug: Option<String> = None;
+            let mut perm_override = false;
+            let mut url_override = false;
+            let mut model_override = false;
             let mut prompt_parts: Vec<String> = Vec::new();
 
             let mut i = 2;
             while i < args.len() {
                 match args[i].as_str() {
-                    "--url" if i + 1 < args.len() => { url = args[i + 1].clone(); i += 2; }
-                    "--model" if i + 1 < args.len() => { model = args[i + 1].clone(); i += 2; }
+                    "--bot" if i + 1 < args.len() => { bot_name = Some(args[i + 1].clone()); i += 2; }
+                    "--workflow" if i + 1 < args.len() => { workflow_slug = Some(args[i + 1].clone()); i += 2; }
+                    "--url" if i + 1 < args.len() => { url = args[i + 1].clone(); url_override = true; i += 2; }
+                    "--model" if i + 1 < args.len() => { model = args[i + 1].clone(); model_override = true; i += 2; }
                     "--workspace" if i + 1 < args.len() => { workspace = args[i + 1].clone().into(); i += 2; }
                     "--max-steps" if i + 1 < args.len() => { max_steps = args[i + 1].parse().unwrap_or(max_steps); i += 2; }
                     "--max-tokens" if i + 1 < args.len() => { max_tokens = args[i + 1].parse().unwrap_or(max_tokens); i += 2; }
@@ -107,14 +128,40 @@ fn main() -> ExitCode {
                             "shell_auto" => PermissionTier::ShellAuto,
                             _ => PermissionTier::ReadOnly,
                         };
+                        perm_override = true;
                         i += 2;
                     }
                     other => { prompt_parts.push(other.to_string()); i += 1; }
                 }
             }
+
+            let mut system = "You are Kagerou, a concise local-first engineering assistant. Use provided tools when asked to inspect files or git state.".to_string();
+            if bot_name.is_some() || workflow_slug.is_some() {
+                let reg = match BotRegistry::load(&home.join("bots")) {
+                    Ok(r) => r,
+                    Err(e) => { eprintln!("bots error: {e}"); return ExitCode::FAILURE; }
+                };
+                let profile = if let Some(ref bn) = bot_name {
+                    reg.by_name(bn)
+                } else {
+                    reg.by_workflow(workflow_slug.as_deref().unwrap())
+                };
+                match profile {
+                    Ok(b) => {
+                        if !url_override { url = b.provider_url.clone(); }
+                        if !model_override { model = b.primary_model.clone(); }
+                        if !perm_override { perm = b.permission; }
+                        max_steps = b.max_steps;
+                        max_tokens = b.max_tokens;
+                        system = b.system_prompt.clone();
+                        eprintln!("[kagerou] bot={} workflow={} model={} perm={:?} scope={}", b.name, b.workflow, model, perm, b.memory_scope);
+                    }
+                    Err(e) => { eprintln!("{e}"); return ExitCode::FAILURE; }
+                }
+            }
             let prompt = prompt_parts.join(" ");
             if prompt.is_empty() {
-                eprintln!("Usage: kagerou run [--url URL] [--model MODEL] [--perm read_only|workspace_write|shell_auto] [--workspace DIR] <prompt>");
+                eprintln!("Usage: kagerou run [--bot NAME | --workflow SLUG] [--url URL] [--model MODEL] [--perm read_only|workspace_write|shell_auto] [--workspace DIR] <prompt>");
                 return ExitCode::FAILURE;
             }
 
@@ -127,7 +174,6 @@ fn main() -> ExitCode {
                 Ok(a) => a,
                 Err(e) => { eprintln!("audit error: {e}"); return ExitCode::FAILURE; }
             };
-            let mut system = "You are Kagerou, a concise local-first engineering assistant. Use provided tools when asked to inspect files or git state.".to_string();
             if let Some(agents) = tools.load_agents_md() {
                 system.push_str("\n\n");
                 system.push_str(&agents);

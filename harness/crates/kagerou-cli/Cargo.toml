@@ -13,5 +13,6 @@ kagerou-core.workspace = true
 kagerou-providers.workspace = true
 kagerou-tools.workspace = true
 kagerou-memory.workspace = true
+kagerou-workflows.workspace = true
 kagerou-harnessd.workspace = true
 serde_json.workspace = true

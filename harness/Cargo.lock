@@ -391,6 +391,7 @@ dependencies = [
  "kagerou-memory",
  "kagerou-providers",
  "kagerou-tools",
+ "kagerou-workflows",
  "serde_json",
 ]
 
@@ -449,6 +450,17 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
+]
+
+[[package]]
+name = "kagerou-workflows"
+version = "0.1.0"
+dependencies = [
+ "kagerou-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml",
 ]
 
 [[package]]
