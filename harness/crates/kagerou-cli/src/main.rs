@@ -1,5 +1,6 @@
 use kagerou_core::{AuditLog, KagerouConfig, PermissionTier};
 use kagerou_harnessd::run_agent;
+use kagerou_memory::MemoryStore;
 use kagerou_providers::{OpenAICompatibleAdapter, ProviderAdapter};
 use kagerou_tools::ToolRegistry;
 use std::env;
@@ -8,7 +9,7 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        eprintln!("Usage: kagerou <health|config|run> [options] [prompt]");
+        eprintln!("Usage: kagerou <health|config|memory|run> [options] [prompt]");
         return ExitCode::FAILURE;
     }
 
@@ -39,6 +40,45 @@ fn main() -> ExitCode {
                 }
                 Err(e) => {
                     eprintln!("ERROR: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        "memory" => {
+            let store = match MemoryStore::open(&home.join("memory.sqlite")) {
+                Ok(s) => s,
+                Err(e) => { eprintln!("memory error: {e}"); return ExitCode::FAILURE; }
+            };
+            let sub = args.get(2).map(|s| s.as_str()).unwrap_or("help");
+            match sub {
+                "add" if args.len() >= 6 => {
+                    let source = args.get(6).map(|s| s.as_str()).unwrap_or("user");
+                    match store.add(&args[3], &args[4], &args[5], source) {
+                        Ok(id) => { println!("{id}"); ExitCode::SUCCESS }
+                        Err(e) => { eprintln!("{e}"); ExitCode::FAILURE }
+                    }
+                }
+                "list" if args.len() >= 4 => match store.list(&args[3]) {
+                    Ok(rows) => { println!("{}", serde_json::to_string_pretty(&rows).unwrap()); ExitCode::SUCCESS }
+                    Err(e) => { eprintln!("{e}"); ExitCode::FAILURE }
+                },
+                "search" if args.len() >= 5 => match store.search(&args[3], &args[4]) {
+                    Ok(rows) => { println!("{}", serde_json::to_string_pretty(&rows).unwrap()); ExitCode::SUCCESS }
+                    Err(e) => { eprintln!("{e}"); ExitCode::FAILURE }
+                },
+                "delete" if args.len() >= 4 => {
+                    let Ok(id) = args[3].parse::<i64>() else { eprintln!("invalid id"); return ExitCode::FAILURE; };
+                    match store.delete(id) {
+                        Ok(n) => { println!("deleted {n}"); ExitCode::SUCCESS }
+                        Err(e) => { eprintln!("{e}"); ExitCode::FAILURE }
+                    }
+                }
+                "export" if args.len() >= 4 => match store.export_json(&args[3]) {
+                    Ok(j) => { println!("{j}"); ExitCode::SUCCESS }
+                    Err(e) => { eprintln!("{e}"); ExitCode::FAILURE }
+                },
+                _ => {
+                    eprintln!("Usage: kagerou memory <add <scope> <key> <content> [source]|list <scope>|search <scope> <query>|delete <id>|export <scope>>");
                     ExitCode::FAILURE
                 }
             }

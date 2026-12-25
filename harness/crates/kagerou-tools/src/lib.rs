@@ -217,6 +217,28 @@ impl ToolRegistry {
         let p = self.workspace_root.join("AGENTS.md");
         fs::read_to_string(p).ok()
     }
+
+    /// Loads `SKILL.md` files from `<skills_dir>/<skill>/SKILL.md` or `<skills_dir>/*.md`.
+    pub fn load_skills(skills_dir: &Path) -> Vec<(String, String)> {
+        let mut out = Vec::new();
+        let Ok(entries) = fs::read_dir(skills_dir) else {
+            return out;
+        };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            let skill_md = if path.is_dir() {
+                path.join("SKILL.md")
+            } else {
+                continue;
+            };
+            if let Ok(content) = fs::read_to_string(&skill_md) {
+                let name = entry.file_name().to_string_lossy().to_string();
+                out.push((name, content));
+            }
+        }
+        out.sort_by(|a, b| a.0.cmp(&b.0));
+        out
+    }
 }
 
 #[cfg(test)]

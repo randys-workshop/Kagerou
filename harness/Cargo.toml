@@ -4,6 +4,7 @@ members = [
     "crates/kagerou-core",
     "crates/kagerou-providers",
     "crates/kagerou-tools",
+    "crates/kagerou-memory",
     "crates/kagerou-harnessd",
     "crates/kagerou-cli",
 ]
@@ -24,4 +25,6 @@ chrono = { version = "0.4", features = ["serde"] }
 kagerou-core = { path = "crates/kagerou-core" }
 kagerou-providers = { path = "crates/kagerou-providers" }
 kagerou-tools = { path = "crates/kagerou-tools" }
+kagerou-memory = { path = "crates/kagerou-memory" }
 kagerou-harnessd = { path = "crates/kagerou-harnessd" }
+rusqlite = { version = "0.32", features = ["bundled"] }
