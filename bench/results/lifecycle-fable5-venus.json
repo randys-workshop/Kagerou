@@ -1,0 +1,69 @@
+{
+  "power": "Now drawing from 'AC Power'",
+  "engine": "Splash-M1 1.9.1-m1 (E8)",
+  "events": [
+    {
+      "step": "baseline_fable5",
+      "first_req_ms": 175.4,
+      "reply": "OK",
+      "status": {
+        "current_bytes": 0,
+        "target_weights_bytes": 33051935744,
+        "streamed_table_bytes": 0,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "kv_format": "nvfp4",
+        "state_format": "bf16"
+      }
+    },
+    {
+      "step": "switch_fable5_to_venus",
+      "unload_ms": 567.2,
+      "load_ready_ms": 44696.1,
+      "total_switch_ms": 45266.3,
+      "first_req_ms": 150.3,
+      "reply": "OK",
+      "status": {
+        "current_bytes": 0,
+        "target_weights_bytes": 35602547712,
+        "streamed_table_bytes": 0,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "kv_format": "nvfp4",
+        "state_format": "bf16"
+      }
+    },
+    {
+      "step": "warm_reload_venus",
+      "unload_ms": 272.1,
+      "load_ready_ms": 12440.0,
+      "first_req_ms": 134.0,
+      "status": {
+        "current_bytes": 0,
+        "target_weights_bytes": 35602547712,
+        "streamed_table_bytes": 0,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "kv_format": "nvfp4",
+        "state_format": "bf16"
+      }
+    },
+    {
+      "step": "switch_venus_to_fable5",
+      "unload_ms": 257.3,
+      "load_ready_ms": 25727.7,
+      "total_switch_ms": 26132.9,
+      "first_req_ms": 134.9,
+      "reply": "OK",
+      "status": {
+        "current_bytes": 0,
+        "target_weights_bytes": 33051935744,
+        "streamed_table_bytes": 0,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "kv_format": "nvfp4",
+        "state_format": "bf16"
+      }
+    }
+  ]
+}
