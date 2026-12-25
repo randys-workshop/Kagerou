@@ -90,9 +90,14 @@ Every candidate model tested on the same M1 Max (64 GB, `Splash-M1 1.9.1-m1`, `E
 
 | Model / Quant | Mixed | Seq | Code | JSON | Prose | 15K Decode | Draft Accept | Peak RAM | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`Fable-5 Q4_K_M`** (live) | **`116.32`** | **`205.31`** | **`148.93`** | **`177.22`** | **`61.27`** | `63.59` | **`50.38%`** | `36.08 GB` | [PLAN](bench/results/PLAN.md) |
-| **`Agent-Venus-35BA3B Q4_K_M`** | `107.55` | `203.69` | `120.27` | `113.76` | `59.70` | **`86.39`** | `45.76%` | `38.16 GB` | [Report](bench/results/AGENT-VENUS-35BA3B.md) |
-| **`Fable-5 Q3_K_M`** | `82.93` | `190.83` | `151.70` | `115.09` | `44.20` | `69.61` | `41.51%` | **`31.20 GB`** | [Phase 3](bench/results/PHASE3.md) |
+| **`Sage-A1.5 Q4_K_M`** | **`144.20`** | **`218.70`** | **`189.85`**\* | `155.36` | **`81.33`** | `71.81` | `61.49%` | `23.03 GB` | [Report](bench/results/SAGE-A1.5.md) |
+| **`Fable-5 Q4_K_M`** (live) | `116.32` | `205.31` | `148.93` | **`177.22`** | `61.27` | `63.59` | `50.38%` | `36.08 GB` | [PLAN](bench/results/PLAN.md) |
+| **`Cyber-Frost-35B APEX-IQ`** | `112.38` | `202.33` | `164.33` | `131.87` | `56.93` | **`89.59`** | `47.31%` | `37.12 GB` | [Report](bench/results/CYBER-FROST-35B.md) |
+| **`Agent-Venus-35BA3B Q4_K_M`** | `107.55` | `203.69` | `120.27` | `113.76` | `59.70` | `86.39` | `45.76%` | `38.16 GB` | [Report](bench/results/AGENT-VENUS-35BA3B.md) |
+| **`Fable-5 Q3_K_M`** | `82.93` | `190.83` | `151.70` | `115.09` | `44.20` | `69.61` | `41.51%` | `31.20 GB` | [Phase 3](bench/results/PHASE3.md) |
+| **`Muse Glimmer 1.5 30B Q4_K`** | `43.22` | `57.78` | `51.55`\* | `38.81` | `20.05` | `22.05` | **`68.68%`** | **`19.21 GB`** | [Report](bench/results/MUSE-GLIMMER-15-30B.md) |
+
+*\*Passed `code` (`merge_intervals`) correctness check (`ok=True`). `Muse Glimmer 1.5 30B` passed `ok=True` on every check.*
 
 ---
 
