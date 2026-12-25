@@ -3,14 +3,14 @@ use kagerou_harnessd::run_agent;
 use kagerou_memory::MemoryStore;
 use kagerou_providers::{OpenAICompatibleAdapter, ProviderAdapter};
 use kagerou_tools::ToolRegistry;
-use kagerou_workflows::BotRegistry;
+use kagerou_workflows::{parse_handoff_chain, route_task, BotRegistry};
 use std::env;
 use std::process::ExitCode;
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
     if args.len() < 2 {
-        eprintln!("Usage: kagerou <health|config|bots|memory|run> [options] [prompt]");
+        eprintln!("Usage: kagerou <health|config|bots|route|handoff|memory|run> [options] [prompt]");
         return ExitCode::FAILURE;
     }
 
@@ -190,6 +190,206 @@ fn main() -> ExitCode {
                     ExitCode::FAILURE
                 }
             }
+        }
+        "route" => {
+            let prompt = args[2..].join(" ");
+            if prompt.trim().is_empty() {
+                eprintln!("Usage: kagerou route <prompt>");
+                return ExitCode::FAILURE;
+            }
+            let reg = match BotRegistry::load(&home.join("bots")) {
+                Ok(r) => r,
+                Err(e) => { eprintln!("bots error: {e}"); return ExitCode::FAILURE; }
+            };
+            let decision = route_task(&prompt, &reg);
+            let bot = match reg.by_name(&decision.bot) {
+                Ok(b) => b,
+                Err(e) => { eprintln!("route error: {e}"); return ExitCode::FAILURE; }
+            };
+            let payload = serde_json::json!({
+                "bot": decision.bot,
+                "workflow": decision.workflow,
+                "permission": bot.permission,
+                "memory_scope": bot.memory_scope,
+                "reason": decision.reason,
+                "confidence": decision.confidence,
+                "alternatives": decision.alternatives,
+            });
+            println!("{}", serde_json::to_string_pretty(&payload).unwrap());
+            ExitCode::SUCCESS
+        }
+        "handoff" => {
+            let mut chain_arg: Option<String> = None;
+            let mut workspace = env::current_dir().unwrap_or_else(|_| ".".into());
+            let mut dry_run = false;
+            let mut url_override: Option<String> = None;
+            let mut model_override: Option<String> = None;
+            let mut prompt_parts: Vec<String> = Vec::new();
+
+            let mut i = 2;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--chain" if i + 1 < args.len() => { chain_arg = Some(args[i + 1].clone()); i += 2; }
+                    "--workspace" if i + 1 < args.len() => { workspace = args[i + 1].clone().into(); i += 2; }
+                    "--url" if i + 1 < args.len() => { url_override = Some(args[i + 1].clone()); i += 2; }
+                    "--model" if i + 1 < args.len() => { model_override = Some(args[i + 1].clone()); i += 2; }
+                    "--dry-run" => { dry_run = true; i += 1; }
+                    other => { prompt_parts.push(other.to_string()); i += 1; }
+                }
+            }
+
+            let prompt = prompt_parts.join(" ");
+            let Some(chain_raw) = chain_arg else {
+                eprintln!("Usage: kagerou handoff --chain <bot1,bot2,...> [--workspace DIR] [--dry-run] [--url URL] [--model MODEL] <prompt>");
+                return ExitCode::FAILURE;
+            };
+            if prompt.trim().is_empty() {
+                eprintln!("Usage: kagerou handoff --chain <bot1,bot2,...> [--workspace DIR] [--dry-run] [--url URL] [--model MODEL] <prompt>");
+                return ExitCode::FAILURE;
+            }
+
+            let reg = match BotRegistry::load(&home.join("bots")) {
+                Ok(r) => r,
+                Err(e) => { eprintln!("bots error: {e}"); return ExitCode::FAILURE; }
+            };
+            let chain = match parse_handoff_chain(&chain_raw, &reg) {
+                Ok(c) => c,
+                Err(e) => { eprintln!("handoff error: {e}"); return ExitCode::FAILURE; }
+            };
+
+            if dry_run {
+                let steps: Vec<serde_json::Value> = chain
+                    .iter()
+                    .enumerate()
+                    .map(|(idx, b)| {
+                        let url = url_override.as_deref().unwrap_or(&b.provider_url);
+                        let model = model_override.as_deref().unwrap_or(&b.primary_model);
+                        let prev = if idx == 0 {
+                            None
+                        } else {
+                            Some(chain[idx - 1].name.as_str())
+                        };
+                        serde_json::json!({
+                            "step": idx + 1,
+                            "bot": b.name,
+                            "workflow": b.workflow,
+                            "model": model,
+                            "provider_url": url,
+                            "permission": b.permission,
+                            "memory_scope": b.memory_scope,
+                            "max_steps": b.max_steps,
+                            "max_tokens": b.max_tokens,
+                            "receives_context_from": prev,
+                        })
+                    })
+                    .collect();
+                let plan = serde_json::json!({
+                    "dry_run": true,
+                    "workspace": workspace.display().to_string(),
+                    "prompt": prompt,
+                    "steps": steps,
+                });
+                println!("{}", serde_json::to_string_pretty(&plan).unwrap());
+                return ExitCode::SUCCESS;
+            }
+
+            let audit = match AuditLog::new(home.join("audit.log")) {
+                Ok(a) => a,
+                Err(e) => { eprintln!("audit error: {e}"); return ExitCode::FAILURE; }
+            };
+
+            let mut results: Vec<serde_json::Value> = Vec::with_capacity(chain.len());
+            let mut prior_outputs: Vec<String> = Vec::new();
+
+            for (idx, b) in chain.iter().enumerate() {
+                let url = url_override.as_deref().unwrap_or(&b.provider_url);
+                let model = model_override.as_deref().unwrap_or(&b.primary_model);
+                let adapter = match OpenAICompatibleAdapter::local(url) {
+                    Ok(a) => a,
+                    Err(e) => { eprintln!("provider error (step {} {}): {e}", idx + 1, b.name); return ExitCode::FAILURE; }
+                };
+                let tools = ToolRegistry::new(&workspace, b.permission);
+                let mut system = format!(
+                    "{}\n\nActive memory scope: {} (permission tier: {:?}).",
+                    b.system_prompt, b.memory_scope, b.permission
+                );
+                if let Some(agents) = tools.load_agents_md() {
+                    system.push_str("\n\n");
+                    system.push_str(&agents);
+                }
+
+                let step_prompt = if prior_outputs.is_empty() {
+                    prompt.clone()
+                } else {
+                    format!(
+                        "Original task:\n{prompt}\n\nStructured handoff context from prior specialists:\n{}\n\nContinue the task as {} ({}) within your permission tier ({:?}) and memory scope ({}).",
+                        prior_outputs.join("\n\n"),
+                        b.name,
+                        b.workflow,
+                        b.permission,
+                        b.memory_scope
+                    )
+                };
+
+                eprintln!(
+                    "[kagerou handoff] step={}/{} bot={} workflow={} model={} perm={:?} scope={}",
+                    idx + 1,
+                    chain.len(),
+                    b.name,
+                    b.workflow,
+                    model,
+                    b.permission,
+                    b.memory_scope
+                );
+
+                match run_agent(
+                    &adapter,
+                    &tools,
+                    &audit,
+                    model,
+                    &system,
+                    &step_prompt,
+                    b.max_steps,
+                    b.max_tokens,
+                    Some(home.join("sessions")),
+                ) {
+                    Ok(res) => {
+                        prior_outputs.push(format!(
+                            "[Step {} | bot={} | workflow={} | memory_scope={} | session={}]\n{}",
+                            idx + 1,
+                            b.name,
+                            b.workflow,
+                            b.memory_scope,
+                            res.session_id,
+                            res.final_text
+                        ));
+                        results.push(serde_json::json!({
+                            "step": idx + 1,
+                            "bot": b.name,
+                            "workflow": b.workflow,
+                            "permission": b.permission,
+                            "memory_scope": b.memory_scope,
+                            "session_id": res.session_id,
+                            "steps": res.steps,
+                            "tool_calls_executed": res.tool_calls_executed,
+                            "output": res.final_text,
+                        }));
+                    }
+                    Err(e) => {
+                        eprintln!("handoff step {} ({}) error: {e}", idx + 1, b.name);
+                        return ExitCode::FAILURE;
+                    }
+                }
+            }
+
+            let output = serde_json::json!({
+                "dry_run": false,
+                "workspace": workspace.display().to_string(),
+                "prompt": prompt,
+                "steps": results,
+            });
+            println!("{}", serde_json::to_string_pretty(&output).unwrap());
+            ExitCode::SUCCESS
         }
         other => {
             eprintln!("Unknown subcommand: {other}");
