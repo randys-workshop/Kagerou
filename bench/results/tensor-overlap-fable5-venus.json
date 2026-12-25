@@ -1,0 +1,112 @@
+{
+  "model_a": "/Users/randy/Models/Qwen4-Fable5-Splash/splash-split",
+  "model_b": "/Users/randy/Models/Agent-Venus-35BA3B/Agent-Venus-35BA3B-Q4_K_M.gguf",
+  "tensors_a": 912,
+  "tensors_b": 912,
+  "common_names": 912,
+  "only_a": 0,
+  "only_b": 0,
+  "layout_mismatch": 382,
+  "layout_matched": 530,
+  "layout_matched_bytes": 14194679296,
+  "identical_tensors": 26,
+  "identical_bytes": 7168,
+  "total_bytes_a": 33582923264,
+  "total_bytes_b": 36118576640,
+  "overlap_pct_of_a": 0.0,
+  "overlap_pct_of_b": 0.0,
+  "identical_sample": [
+    "blk.0.ssm_dt.bias",
+    "blk.12.ssm_dt.bias",
+    "blk.16.ssm_dt.bias",
+    "blk.17.ssm_dt.bias",
+    "blk.17.ssm_norm.weight",
+    "blk.18.ssm_dt.bias",
+    "blk.20.ssm_dt.bias",
+    "blk.21.ssm_dt.bias",
+    "blk.21.ssm_norm.weight",
+    "blk.22.ssm_dt.bias",
+    "blk.22.ssm_norm.weight",
+    "blk.24.ssm_dt.bias",
+    "blk.26.ssm_dt.bias",
+    "blk.26.ssm_norm.weight",
+    "blk.28.ssm_norm.weight",
+    "blk.29.ssm_norm.weight",
+    "blk.30.ssm_dt.bias",
+    "blk.30.ssm_norm.weight",
+    "blk.32.ssm_dt.bias",
+    "blk.32.ssm_norm.weight"
+  ],
+  "diff_sample": [
+    {
+      "name": "blk.0.attn_qkv_gate.weight",
+      "reason": "layout_mismatch",
+      "a_type": 14,
+      "b_type": 8,
+      "a_bytes": 20643840,
+      "b_bytes": 26738688
+    },
+    {
+      "name": "blk.0.ffn_down_exps.weight",
+      "reason": "layout_mismatch",
+      "a_type": 14,
+      "b_type": 13,
+      "a_bytes": 220200960,
+      "b_bytes": 184549376
+    },
+    {
+      "name": "blk.0.ffn_down_shexp.weight",
+      "reason": "layout_mismatch",
+      "a_type": 14,
+      "b_type": 8,
+      "a_bytes": 860160,
+      "b_bytes": 1114112
+    },
+    {
+      "name": "blk.0.ffn_gate_exps.weight",
+      "reason": "digest_diff",
+      "bytes": 150994944,
+      "a_type": 12
+    },
+    {
+      "name": "blk.0.ffn_gate_inp.weight",
+      "reason": "digest_diff",
+      "bytes": 2097152,
+      "a_type": 0
+    },
+    {
+      "name": "blk.0.ffn_gate_inp_shexp.weight",
+      "reason": "digest_diff",
+      "bytes": 8192,
+      "a_type": 0
+    },
+    {
+      "name": "blk.0.ffn_gate_shexp.weight",
+      "reason": "layout_mismatch",
+      "a_type": 12,
+      "b_type": 8,
+      "a_bytes": 589824,
+      "b_bytes": 1114112
+    },
+    {
+      "name": "blk.0.ffn_up_exps.weight",
+      "reason": "digest_diff",
+      "bytes": 150994944,
+      "a_type": 12
+    },
+    {
+      "name": "blk.0.ffn_up_shexp.weight",
+      "reason": "layout_mismatch",
+      "a_type": 12,
+      "b_type": 8,
+      "a_bytes": 589824,
+      "b_bytes": 1114112
+    },
+    {
+      "name": "blk.0.hc_attn_down_inject.weight",
+      "reason": "digest_diff",
+      "bytes": 2263040,
+      "a_type": 8
+    }
+  ]
+}
